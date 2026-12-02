@@ -162,7 +162,11 @@
                     </Grind>
                 </If>
                 <If condition="not HuntSubEntryCompleted(2, ClassJobType.Conjurer, 1, 0)">
-                    <GetTo ZoneId="148" xyz="246.0932, -30.34545, 403.0329" />
+                    <!-- High-priority flight can hold the hotspot approach after a kill while nearby attackers are still active. Stage at Bentbranch, then let normal combat interrupt local travel. -->
+                    <If Condition="not IsOnMap(148)">
+                        <GetTo ZoneId="148" XYZ="19.51524, -1.214701, 41.4199" />
+                    </If>
+                    <MoveTo XYZ="246.0932, -30.34545, 403.0329" UseMesh="True" />
                     <Grind while="not HuntSubEntryCompleted(2, ClassJobType.Conjurer, 1, 0)">
                         <GrindArea name="Conjurer_2_1">
                             <HotSpots>
