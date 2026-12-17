@@ -45,13 +45,13 @@
 					<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 					<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>					
 				</If>
-				<MoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
+				<MoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
 				<RunCode name="EnterBozjan"/>				
 			</If>
 		</While>
 		<If Condition="HasAtLeast(31576,6)">
-			<If condition="DutyManager.InInstance">
-				<LLLeaveDuty/>
+			<If condition="DutyManager.InInstance and IsOnMap(920)">
+        <LLLeaveDuty/>
 			</If>	
 			<If Condition="not IsOnMap(915)">	
 			  <If Condition="not IsOnMap(759)">

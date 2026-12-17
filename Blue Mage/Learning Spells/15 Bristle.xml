@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="WildBoar">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="50" xyz="-340.268463,6.489924,59.973782" />
 					<Hotspot radius="50" xyz="-262.7883, 5.049257, 104.5922" />

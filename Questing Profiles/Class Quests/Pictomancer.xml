@@ -154,26 +154,12 @@
         <TalkTo NpcId="1049807" XYZ="14.419739, 2.2207584, -132.25" QuestId="70395" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70395) == 2">
-        <If condition="not IsOnMap(1234)">
-          <GetTo ZoneId="148" XYZ="15.809302, 2.59822, -134.1571" />
-        </If>
-        <Hook Name="PCTSelectString" Operation="A" Location="TreeStart" />
-        <SimpleDuty InteractNpcId="1049807" XYZ="15.809302, 2.59822, -134.1571" QuestId="70395" StepId="2">
-          <HotSpots>
-            <HotSpot Radius="90" XYZ="0,8,-349" />
-          </HotSpots>
-          <TargetMobs>
-            <TargetMob Id="13037" Weight="1" /> <!-- Janquetilaque's Portrait -->
-            <TargetMob Id="13035" Weight="1" /> <!-- Flight of the Griffin -->
-          </TargetMobs>
-        </SimpleDuty>
-        <Hook Name="PCTSelectString" Operation="R" Location="TreeStart" />
+        <UserDialog QuestId="70395" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Somewhere Only She Knows manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70395) == 3">
         <WaitWhile condition="GetQuestStep(70395) == 3" />
       </If>
       <If Condition="GetQuestStep(70395) == 255">
-        <Hook Name="PCTSelectString" Operation="R" Location="TreeStart" />
         <GetTo ZoneId="148" XYZ="17.292809, 2.6199913, -134.8319" />
         <TurnIn QuestId="70395" NpcId="1049808" XYZ="17.013733, 2.0418286, -129.83911" />
       </If>
@@ -223,15 +209,6 @@
 	        return false;
 			]]>
 		</CodeChunk>
-    <CodeChunk Type="Hook" Name="PCTSelectString">
-  <![CDATA[
-    if (SelectString.IsOpen && QuestLogManager.HasQuest(70395) && QuestLogManager.GetQuestById(70395).Step == 2)
-    {
-        SelectString.ClickSlot(0);
-    }
 
-    return false;
-  ]]>
-  </CodeChunk>
   </CodeChunks>
 </Profile>

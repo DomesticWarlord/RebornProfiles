@@ -423,7 +423,7 @@ Authors:  Sodimm, TuckMeIntoBread
         <If Condition="not IsOnMap(820)">
           <GetTo ZoneId="820" XYZ="12.98615, 5.999998, 33.60206"/>
         </If>
-        <WaitTimer Time="10000"/>
+        <WaitTimer WaitTime="10"/>
         <RunCode Name="68822"/>
         <WaitWhile Condition="not GetQuestStep(68822) == 8"/>
       </If>
@@ -978,7 +978,7 @@ Authors:  Sodimm, TuckMeIntoBread
 		<WaitTimer waitTime="1" />
 		<RunCode Name="AutoEquip"/>
 		<WaitTimer waitTime="1" />
-        <LLoadProfile Path="../Trust/[71] Holminster Switch.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Holminster Switch manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(68836) == 255">
         <If Condition="not IsOnMap(813)">
@@ -1083,7 +1083,7 @@ Authors:  Sodimm, TuckMeIntoBread
         <If Condition="not IsOnMap(819)">
           <GetTo ZoneId="819" XYZ="-29.38691, -0.65, -50.29358"/>
         </If>
-        <WaitTimer Time="10000"/>
+        <WaitTimer WaitTime="10"/>
         <RunCode Name="68839"/>
         <WaitWhile Condition="not GetQuestStep(68839) == 255"/>
       </If>
@@ -1425,7 +1425,7 @@ Authors:  Sodimm, TuckMeIntoBread
 		<WaitTimer waitTime="1" />
 		<RunCode Name="AutoEquip"/>
 		<WaitTimer waitTime="1" />
-        <LLoadProfile Path="../Trust/[73] Dohn Mheg.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Dohn Mheg manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(68848) == 255">
         <GetTo ZoneId="816" XYZ="-298.1156, 1.205296, 180.5444"/>
@@ -1786,7 +1786,7 @@ Authors:  Sodimm, TuckMeIntoBread
         </If>
         <If Condition="not WorldManager.HasAetheryteId(132)">
           <GetTo ZoneId="813" XYZ="685.8023, 13.26635, 217.5488"/>
-          <NoCombatMoveTo ZoneId="813" XYZ="751.4609, 21.38111, -2.731445"/>
+          <NoCombatMoveTo XYZ="751.4609, 21.38111, -2.731445"/>
           <RunCode Name="68858_Learn_Aetheryte"/>
         </If>
         <TurnIn QuestId="68858" NpcId="1029167" XYZ="751.4609, 21.38111, -2.731445"/>
@@ -2580,7 +2580,7 @@ Authors:  Sodimm, TuckMeIntoBread
 		<WaitTimer waitTime="1" />
 		<RunCode Name="AutoEquip"/>
 		<WaitTimer waitTime="1" />
-        <LLoadProfile Path="../Trust/[75] The Qitana Ravel.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete The Qitana Ravel manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(68876) == 255">
         <If Condition="not IsOnMap(617)">
@@ -3165,7 +3165,7 @@ Authors:  Sodimm, TuckMeIntoBread
         <If Condition="not IsOnMap(815)">
           <GetTo ZoneId="815" XYZ="-419.2111, 11.97827, 181.4144"/>
         </If>
-        <UseObject ItemId="2002562" NpcIds="2010274,2010275,2010276,2010277,2010279,2010281,2010283" QuestId="69153" StepId="4">
+        <UseObject NpcIds="2010274,2010275,2010276,2010277,2010279,2010281,2010283" QuestId="69153" StepId="4">
           <HotSpots>
             <HotSpot XYZ="-419.2111, 11.97827, 181.4144" Radius="10"/>
             <HotSpot XYZ="-503.0747, 10.66602, 191.8516" Radius="10"/>
@@ -3285,7 +3285,7 @@ Authors:  Sodimm, TuckMeIntoBread
 		<WaitTimer waitTime="1" />
 		<RunCode Name="AutoEquip"/>
 		<WaitTimer waitTime="1" />
-        <LLoadProfile Path="../Trust/[77] Malikah's Well.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Malikah's Well manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(69157) == 255">
         <If Condition="not IsOnMap(815)">
@@ -3845,7 +3845,7 @@ Authors:  Sodimm, TuckMeIntoBread
 		<WaitTimer waitTime="1" />
 		<RunCode Name="AutoEquip"/>
 		<WaitTimer waitTime="1" />
-        <LLoadProfile Path="../Trust/[79] Mt. Gulg.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Mt. Gulg manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(69179) == 5">
         <If Condition="not IsOnMap(880)">
@@ -4090,16 +4090,16 @@ Authors:  Sodimm, TuckMeIntoBread
       <If Condition="not IsQuestCompleted(68784) and not IsQuestCompleted(68808) and not IsQuestCompleted(68814) and not IsQuestCompleted(69164)">
         <!--Role Quest Load-->
 		<If Condition="ClassName == ClassJobType.Astrologian or ClassName == ClassJobType.Scholar or ClassName == ClassJobType.WhiteMage and not IsQuestCompleted(68808) and Core.Player.ClassLevel &lt; 80">
-			<LLoadProfile Path="[Orderbot] Healer Role Quests.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete the required role story using the standalone Shadowbringers Role Quests file. Then resume the numbered 5.x MSQ profile." />
 		</If>
 		<If Condition="ClassName == ClassJobType.BlackMage or ClassName == ClassJobType.Summoner or ClassName == ClassJobType.RedMage and not IsQuestCompleted(69164) and Core.Player.ClassLevel &lt; 80">
-			<LLoadProfile Path="[Orderbot] Magical DPS Role Quests.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete the required role story using the standalone Shadowbringers Role Quests file. Then resume the numbered 5.x MSQ profile." />
 		</If>
 		<If Condition="ClassName == ClassJobType.Monk or ClassName == ClassJobType.Dragoon or ClassName == ClassJobType.Ninja or ClassName == ClassJobType.Samurai or ClassName == ClassJobType.Bard or ClassName == ClassJobType.Machinist or ClassName == ClassJobType.Dancer and not IsQuestCompleted(68814) and Core.Player.ClassLevel &lt; 80">
-			<LLoadProfile Path="[Orderbot] Physical DPS Role Quests.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete the required role story using the standalone Shadowbringers Role Quests file. Then resume the numbered 5.x MSQ profile." />
 		</If>
 		<If Condition="ClassName == ClassJobType.Paladin or ClassName == ClassJobType.Warrior or ClassName == ClassJobType.DarkKnight or ClassName == ClassJobType.Gunbreaker and not IsQuestCompleted(68784) and Core.Player.ClassLevel &lt; 80">
-			<LLoadProfile Path="[Orderbot] Tank Role Quests.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete the required role story using the standalone Shadowbringers Role Quests file. Then resume the numbered 5.x MSQ profile." />
 		</If>
 		<RunCode Name="Role_Quests"/>
       </If>
@@ -4290,7 +4290,7 @@ Authors:  Sodimm, TuckMeIntoBread
         <If Condition="not IsOnMap(818)">
           <GetTo ZoneId="818" XYZ="-421.7408, -229.0648, 844.2729"/>
         </If>
-        <!--<LLoadProfile Path="../Trust/[80] Amaurot.xml"/>-->
+        <!--<UserDialog IsBotContinueAllowed="False" DialogText="Complete Amaurot manually, leave the instance and restart this profile." />-->
         <RunCode Name="Announce_Manual_Completion"/>
       </If>
       <If Condition="GetQuestStep(69190) == 9">
@@ -4872,7 +4872,7 @@ Authors:  Sodimm, TuckMeIntoBread
           <FlyTo XYZ="-538.424, 63.73028, 737.2299" Land="True"/>
           <NoCombatMoveTo XYZ="-538.424, 63.73028, 737.2299" UseMesh="False"/>
         </If>
-        <LLoadProfile Path="../Trust/[80] Anamnesis Anyder.xml"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Anamnesis Anyder manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(69305) == 255">
         <TurnIn QuestId="69305" NpcId="1032549" XYZ="-1.907471, -200, -425.1011"/>
@@ -4967,13 +4967,13 @@ Authors:  Sodimm, TuckMeIntoBread
       <TalkTo NpcId="1033807" XYZ="761.2573, 25.95656, 417.9902" QuestId="69308" StepId="1"/>
     </If>
     <If Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 0">
-      <FlyTo ZoneId="813" XYZ="686.146, 6.878385, 496.3295" land="True"/>
+      <FlyTo XYZ="686.146, 6.878385, 496.3295" land="True"/>
       <SoUseItem ItemId="2003001" InCombat="False" NpcIds="2011079" XYZ="685.5725, 6.881775, 497.1235"  Radius="25"  QuestId="69308" StepId="2" Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 0" UseTimes="1" BlacklistAfter="true"/>
       <WaitTimer WaitTime="3"/>
       <WaitWhile Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 0"/>
     </If>
     <If Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 1">
-      <FlyTo ZoneId="813" XYZ="753.6814, 16.05424, 276.0833" land="True"/>
+      <FlyTo XYZ="753.6814, 16.05424, 276.0833" land="True"/>
       <SoUseItem ItemId="2003001" InCombat="False" NpcIds="2011078" XYZ="754.4517, 15.88458, 273.8842"  Radius="25"  QuestId="69308" StepId="2" Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 1" UseTimes="1" BlacklistAfter="true"/>
       <WaitTimer WaitTime="3"/>
       <WaitWhile Condition="GetQuestStep(69308) == 2 and GetQuestById(69308).GetTodoArgs(2, 0).Item1 == 1"/>     
@@ -5019,7 +5019,7 @@ Authors:  Sodimm, TuckMeIntoBread
       <UseObject NpcIds="2011080" XYZ="-11.39856, 1.449585, -6.942932"  Radius="25"  QuestId="69309" StepId="3"/>    
     </If>	
     <If Condition="GetQuestStep(69309) == 255">
-      <FlyTo ZoneId="351" XYZ="-0.8783, 0, -7.3048"/>
+      <FlyTo XYZ="-0.8783, 0, -7.3048"/>
       <TurnIn QuestId="69309" NpcId="1033817" XYZ="-3.03656, 0.01804012, -8.1026"/>
     </If>
     <!-- Food for the Soul (Level 80) -->
@@ -5056,7 +5056,7 @@ Authors:  Sodimm, TuckMeIntoBread
       </If>	
       <If Condition="IsQuestAcceptQualified(69311) and not HasQuest(69311)">
         <RunCode Name="69311_Manual_Pickup"/>
-        <!-- <PickupQuest NpcId="1033823" QuestId="69310"/> -->
+        <!-- <PickupQuest NpcId="1033823" QuestId="69311"/> -->
       </If>
     </If>
     <If Condition="GetQuestStep(69311) == 1">
@@ -5176,11 +5176,11 @@ Authors:  Sodimm, TuckMeIntoBread
       <RunCode Name="Announce_Manual_Completion"/>	
     </If>
     <If Condition="GetQuestStep(69313) == 5">
-      <FlyTo ZoneId="813" XYZ="289.5783, 10.08115, 151.0817"/>
+      <FlyTo XYZ="289.5783, 10.08115, 151.0817"/>
       <TalkTo NpcId="1033850" XYZ="291.493, 9.905236, 153.2157" QuestId="69313" StepId="5"/>
     </If>  
     <If Condition="GetQuestStep(69313) == 6">
-      <FlyTo ZoneId="813" XYZ="572.9271, 8.706078, 336.0672"/>
+      <FlyTo XYZ="572.9271, 8.706078, 336.0672"/>
       <TalkTo NpcId="1033852" XYZ="574.9751, 8.563855, 336.8734" QuestId="69313" StepId="6"/>
     </If>
     <If Condition="GetQuestStep(69313) == 255">
@@ -5307,19 +5307,19 @@ Authors:  Sodimm, TuckMeIntoBread
     </If>
     <RunCode Name="Use_And_Open_Items"/>	
 	<If Condition="IsQuestCompleted(69179) and Core.Player.ClassLevel &lt; 80">
-		<LLoadProfile Path="../Trust/[79] Mt. Gulg.xml"/>
+		<UserDialog IsBotContinueAllowed="False" DialogText="Complete Mt. Gulg manually, leave the instance and restart this profile." />
 	</If>
 	<If Condition="IsQuestCompleted(69157) and Core.Player.ClassLevel &lt; 79">
-		<LLoadProfile Path="../Trust/[77] Malikah's Well.xml"/>
+		<UserDialog IsBotContinueAllowed="False" DialogText="Complete Malikah's Well manually, leave the instance and restart this profile." />
 	</If>		
 	<If Condition="IsQuestCompleted(68876) and Core.Player.ClassLevel &lt; 77">
-		<LLoadProfile Path="../Trust/[75] The Qitana Ravel.xml"/>
+		<UserDialog IsBotContinueAllowed="False" DialogText="Complete The Qitana Ravel manually, leave the instance and restart this profile." />
 	</If>
 	<If Condition="IsQuestCompleted(68848) and Core.Player.ClassLevel &lt; 75">
-		<LLoadProfile Path="../Trust/[73] Dohn Mheg.xml"/>
+		<UserDialog IsBotContinueAllowed="False" DialogText="Complete Dohn Mheg manually, leave the instance and restart this profile." />
 	</If>
 	<If Condition="IsQuestCompleted(68836) and Core.Player.ClassLevel &lt; 73">
-		<LLoadProfile Path="../Trust/[71] Holminster Switch.xml"/>
+		<UserDialog IsBotContinueAllowed="False" DialogText="Complete Holminster Switch manually, leave the instance and restart this profile." />
 	</If>
 	<If Condition="IsQuestCompleted(69189)">
 		<LLoadProfile Path="[OrderBot] ShB Aether Currents.xml"/>
@@ -6761,7 +6761,7 @@ Authors:  Sodimm, TuckMeIntoBread
     </CodeChunk>
     <CodeChunk Name="Wait_For_Enemies">
       <![CDATA[
-        await Coroutine.Wait(50000, () => GameObjectManager.GameObjects.Count(x => x.CanAttack && x.IsVisible && x.IsTargetable && x.Distance() < 40f) > 0)
+        await Coroutine.Wait(50000, () => GameObjectManager.GameObjects.Count(x => x.CanAttack && x.IsVisible && x.IsTargetable && x.Distance() < 40f) > 0);
       ]]>
     </CodeChunk>
     <CodeChunk Name="68441_Move_1">

@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Marauder -->
 		<If Condition="not IsQuestCompleted(65846) and Core.Me.Levels[ClassJobType.Marauder] == 0">
 			<LLToast Message="Beginning Marauder class quest 'Way of the Marauder'" />
@@ -149,22 +148,9 @@
 				<GetTo ZoneId="135" XYZ="130.8461, 35.99597, 28.51904" />
 				<UseObject NpcId="2000284" XYZ="130.8461, 35.99597, 28.51904" Radius="10" QuestId="65849" StepId="9" />
 			</If>
-			<While Condition="GetQuestStep(65849) == 10">
-				<GetTo ZoneId="135" XYZ="160.4721, 33.63541, 77.49911" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty XYZ="156.9653, 33.93878, 91.02407" QuestId="65849" StepId="10">
-					<HotSpots>
-						<HotSpot XYZ="155.6387, 34.26702, 95.90092" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="825" Weight="2000" /> <!-- Molting Megalocrab -->
-						<TargetMob Id="827" Weight="1000" /> <!-- Island Megalocrab -->
-					</TargetMobs>
-				</LLSimpleDuty>
-			</While>
+			<If Condition="GetQuestStep(65849) == 10">
+			  <UserDialog QuestId="65849" StepId="10" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Axe in the Stone manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(65849) == 255">
 				<GetTo ZoneId="128" XYZ="-1.205505, 44.99989, -255.8786" />
 				<TurnIn QuestId="65849" NpcId="1000927" XYZ="-1.205505, 44.99989, -255.8786" />
@@ -346,19 +332,7 @@
 				</If>
 			</While>
 			<If Condition="GetQuestStep(65853) == 6">
-				<GetTo ZoneId="138" XYZ="299.1836, 0.713913, 86.10657" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1002684" ItemIds="2000525,2000526" GuardianNPCId="824" XYZ="299.1836, 0.713913, 86.10657" QuestId="65853" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="296.9577, 0.8551753, 85.03024" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="835" Weight="2000" /> <!-- Pack Jackal -->
-						<TargetMob Id="834" Weight="1000" /> <!-- Scarred Jackal -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65853" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Mountain That Strides manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65853) == 7">
 				<GetTo ZoneId="135" XYZ="547.0516, 89.28905, -70.09987" />
@@ -389,27 +363,7 @@
 				<TalkTo NpcId="1002682" XYZ="-86.93073, 40.99999, -153.9178" QuestId="65854" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(65854) == 2">
-				<GetTo ZoneId="135" XYZ="-235.34, -0.2863688, 675.349" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1002685" XYZ="-235.34, -0.2863688, 675.349" QuestId="65854" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-235.34, -0.2863688, 675.349" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Moraby Hedgemole -->
-						<TargetMob Id="967" Weight="5000" />
-						<!-- Able-bodied Ambusher -->
-						<TargetMob Id="838" Weight="4000" />
-						<!-- Nameless Attacker -->
-						<TargetMob Id="839" Weight="3000" />
-						<!-- Someone Familiar -->
-						<TargetMob Id="1314" Weight="2000" />
-						<!-- Familiar Marauder -->
-						<TargetMob Id="837" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65854" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Bleeder of the Pack manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65854) == 255">
 				<GetTo ZoneId="128" XYZ="-1.205505, 44.99989, -255.8786" />
@@ -458,19 +412,7 @@
 				<UseObject NpcId="2000298" XYZ="566.8268, 85.52673, -320.8209" Radius="10" QuestId="65855" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(65855) == 6">
-				<GetTo ZoneId="135" XYZ="574.0901, 90.44019, -429.0684" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000299" XYZ="574.0901, 90.44019, -429.0684" QuestId="65855" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="570.3771, 94.71164, -468.037" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="968" Weight="2000" /> <!-- Red Jackal -->
-						<TargetMob Id="906" Weight="1000" /> <!-- Kujata -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65855" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Bringing Down the Mountain manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65855) == 7">
 				<GetTo ZoneId="135" XYZ="566.4302, 86.2767, -364.9501" />
@@ -508,22 +450,7 @@
 				<TalkTo NpcId="1006761" XYZ="520.2562, 17.62488, 470.5118" QuestId="66585" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(66585) == 2">
-				<GetTo ZoneId="137" XYZ="494.9568, 11.45066, 329.7626" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1006763" XYZ="494.9568, 11.45066, 329.7626" QuestId="66585" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="494.9568, 11.45066, 329.7626" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1939" Weight="4000" /> <!-- Crazed Sprite -->
-						<TargetMob Id="361" Weight="3000" /> <!-- Bloodshore Bell -->
-						<TargetMob Id="1936" Weight="2000" /> <!-- Crazed Archelon -->
-						<TargetMob Id="1937" Weight="1000" /> <!-- Crazed Notochelon -->
-					</TargetMobs>
-				</LLSimpleDuty>
-				<WaitWhile Condition="ff14bot.Managers.QuestLogManager.InCutscene" />
+			  <UserDialog QuestId="66585" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Pride and Duty (Will Take You from the Mountain) manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66585) == 3">
 				<GetTo ZoneId="137" XYZ="494.1635, 12.30589, 337.2701" />
@@ -747,20 +674,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66590) == 1">
-				<GetTo ZoneId="137" XYZ="89.82983, 66.04188, 18.75323" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1006771" XYZ="89.82983, 66.04188, 18.75323" QuestId="66590" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="89.82983, 66.04188, 18.75323" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1863" Weight="3000" /> <!-- Restless Raptor -->
-						<TargetMob Id="1941" Weight="2000" /> <!-- Cliffdiver -->
-						<TargetMob Id="1391" Weight="1000" /> <!-- Curious Gorge -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66590" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for How to Quit You manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66590) == 2">
 				<GetTo ZoneId="137" XYZ="-11.36798, 69.20081, 30.25854" />
@@ -788,19 +702,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66122) == 1">
-				<GetTo ZoneId="155" XYZ="531.3344, 348.4968, -737.4227" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014199" IgnoreNpcIds="1393" XYZ="531.3344, 348.4968, -737.4227" QuestId="66122" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="537.9774, 348.9204, -746.598" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1392" Weight="2000" /> <!-- Inner Fury -->
-						<TargetMob Id="1391" Weight="1000" /> <!-- Curious Gorge -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66122" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Duty and the Beast manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66122) == 255">
 				<GetTo ZoneId="139" XYZ="425.3033, 7.909938, 24.62533" />
@@ -1041,24 +943,7 @@
 				<TalkTo QuestId="66137" StepId="3" NpcId="1006614" XYZ="65.87317, -3.118188, 61.41748" />
 			</If>
 			<If Condition="GetQuestStep(66137) == 4">
-				<GetTo ZoneId="138" XYZ="-118.8831, -25.50067, 42.37427" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013312" XYZ="-118.8831, -25.50067, 42.37427" QuestId="66137" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-134.8337, -26.55252, 18.04902" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4161" Weight="7000" /> <!-- Floortooth Sahagin -->
-						<TargetMob Id="4159" Weight="6000" /> <!-- Floorclaw Sahagin -->
-						<TargetMob Id="4158" Weight="5000" /> <!-- Floorspine Sahagin -->
-						<TargetMob Id="4160" Weight="4000" /> <!-- Floorscale Sahagin -->
-						<TargetMob Id="1392" Weight="3000" /> <!-- Inner Fury -->
-						<TargetMob Id="4154" Weight="2000" /> <!-- Makara -->
-						<TargetMob Id="4162" Weight="1000" /> <!-- Zell the Adamantine -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66137" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for And My Axe manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66137) == 255">
 				<GetTo ZoneId="138" XYZ="-109.9718, -24.72433, 63.55383" />
@@ -1081,23 +966,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(68436) == 1">
-				<!-- Broken Mountain -->
-				<GetTo ZoneId="135" XYZ="217.3036, 7.999984, 686.427" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1023885" XYZ="217.3036, 7.999984, 686.427" QuestId="68436" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="145.0882, 3.198056, -14.93516" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6331" Weight="5000" /> <!-- Muscular Marauder -->
-						<TargetMob Id="6330" Weight="4000" /> <!-- Someone Familiar -->
-						<TargetMob Id="6329" Weight="3000" /> <!-- Fetching Fighter -->
-						<TargetMob Id="6328" Weight="2000" /> <!-- Somewhat-familiar Marauder -->
-						<TargetMob Id="6333" Weight="1000" /> <!-- Dorgono the Bedeviled -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68436" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Curious Gorge Meets His Match manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68436) == 2">
 				<WaitWhile Condition="GetQuestStep(68436) == 2" />
@@ -1261,20 +1130,7 @@
 				<EmoteNPC NpcId="1022836" Emote="slap" XYZ="525.1088, -19.50681, 403.3722" Radius="10" QuestId="68440" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(68440) == 6">
-				<GetTo ZoneId="622" XYZ="233.3867, 23.09482, -234.577" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022840" XYZ="233.3867, 23.09482, -234.577" QuestId="68440" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="222.443, 23.08527, -233.9424" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6323" Weight="5000" /> <!-- Chaghan Mammoth -->
-						<TargetMob Id="6322" Weight="2000" /> <!-- Chaghan Warrior -->
-						<TargetMob Id="6321" Weight="1000" /> <!-- Nayaga the Taken -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68440" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Heart of the Problem manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68440) == 7">
 				<WaitWhile Condition="GetQuestStep(68440) == 7" />

@@ -3,20 +3,12 @@
   Profile:
   Authors: DomesticWarlord86
 -->
-<!DOCTYPE Profile [
-  <!-- Profile Settings -->
-  <!ENTITY GoToBarracks "True">
-]>
 <Profile>
   <Name>Syrcus Tower</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
 
-    <While condition="True">
-
-      <LoadPandaProfile ProfileName="Syrcus Tower" GoToBarracks="&GoToBarracks;" QueueType="0" />
-
-    </While>
+    <UserDialog IsBotContinueAllowed="False" DialogText="Complete Syrcus Tower manually for the required drops. Then restart the Resistance Weapons Start.xml for your variant." />
 
   </Order>
   <GrindAreas>

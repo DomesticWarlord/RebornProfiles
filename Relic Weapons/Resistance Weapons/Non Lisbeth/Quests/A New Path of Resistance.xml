@@ -22,7 +22,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>	
-      <GetTo ZonId="915" SubZonId="0" XYZ="0.4522509, 3.071334, -57.42433"/>
+      <GetTo ZoneId="915" XYZ="0.4522509, 3.071334, -57.42433"/>
       <If Condition="IsQuestAcceptQualified(69576)">
         <RunCode name="NewPath"/>
         <LLSmallTalk/>
@@ -97,7 +97,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>	  
-        <GetTo ZonId="915" SubZonId="0" XYZ="-7.906094, 3.498878, -64.64737"/>
+        <GetTo ZoneId="915" XYZ="-7.906094, 3.498878, -64.64737"/>
         <While Condition="GetQuestStep(69576) == 255 and HasAtLeast(32959,15)">
           <LLToast message="Please turn in 'A New Path of Resistance' and choose your weapon stats."/>
 		  <WaitTimer WaitTime="26" />

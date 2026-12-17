@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="GoblinFisher">
-				<minLevel>4</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>4</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="50" xyz="93.66135 , 48.53702 , 11.90981" />
 				</Hotspots>

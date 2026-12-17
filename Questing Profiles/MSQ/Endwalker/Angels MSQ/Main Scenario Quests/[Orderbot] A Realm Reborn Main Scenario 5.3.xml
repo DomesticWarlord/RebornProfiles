@@ -228,18 +228,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(65981) and not IsQuestCompleted(65981) and GetQuestStep(65981) == 1">
-      <GetTo ZoneId="148" XYZ="322.448, 0.3238037, -307.288"/>
-      <SimpleDuty InteractNpcId="2000953" XYZ="323.5979, 0.3508911, -309.5598" QuestId="65981" StepId="1">
-        <HotSpots>
-          <HotSpot XYZ="322.2876, -1.286943, -320.6963" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="937" Weight="3000"/>
-          <TargetMob Id="938" Weight="2000"/>
-          <TargetMob Id="939" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(65981) and not IsQuestCompleted(65981) and not GetQuestStep(65981) == 3"/>
+      <UserDialog QuestId="65981" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65981 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65981) and not IsQuestCompleted(65981) and GetQuestStep(65981) == 3">
       <GetTo ZoneId="148" XYZ="320.5017, -0.1016255, -307.2021"/>
@@ -362,16 +351,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1000516" XYZ="285.6335, 21.60632, 186.3584" QuestId="65665"/>
     </If>
     <If Condition="HasQuest(65665) and not IsQuestCompleted(65665) and GetQuestStep(65665) == 3">
-      <GetTo ZoneId="148" XYZ="260.1815, 24, 192.2179"/>
-      <SimpleDuty InteractNpcId="1000740" XYZ="260.1815, 24, 192.2179" QuestId="65665" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="255.7714, 24.00002, 191.2379" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="30"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(65665) and not IsQuestCompleted(65665) and not GetQuestStep(65665) == 5"/>
+      <UserDialog QuestId="65665" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65665 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65665) and not IsQuestCompleted(65665) and GetQuestStep(65665) == 5">
       <GetTo ZoneId="148" XYZ="298.6343, 9.999998, 119.0356"/>
@@ -633,16 +613,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1000471" XYZ="-60.47156, 0.2, 6.301941" QuestId="65697" StepId="2"/>
     </If>
     <If Condition="HasQuest(65697) and not IsQuestCompleted(65697) and GetQuestStep(65697) == 3">
-      <GetTo ZoneId="148" XYZ="-189.1356, -26.69049, 295.5214"/>
-      <SimpleDuty InteractNpcId="1003002" XYZ="-189.1356, -26.69049, 295.5214" QuestId="65697" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="-175.5081, -27.44501, 290.7683" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="186" Weight="2000"/>
-          <TargetMob Id="185" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="65697" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65697 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65697) and not IsQuestCompleted(65697) and GetQuestStep(65697) == 4">
       <GetTo ZoneId="148" XYZ="-189.1356, -26.69049, 295.5214"/>
@@ -680,22 +651,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <HandOver ItemId="2000249" NpcId="1003061" XYZ="-0.01531982, 0.500025, -4.379395" QuestId="65983" StepId="1"/>
     </If>
     <If Condition="HasQuest(65983) and not IsQuestCompleted(65983) and GetQuestStep(65983) == 2">
-      <GetTo ZoneId="148" XYZ="-303.5172, 21.90235, 127.4586"/>
-      <SimpleDuty InteractNpcId="1000456" XYZ="-303.5172, 21.90235, 127.4586" QuestId="65983" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-299.5021, 20.99179, 161.2377" Radius="200"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="947" Weight="7000"/>
-          <TargetMob Id="194" Weight="6000"/>
-          <TargetMob Id="193" Weight="5000"/>
-          <TargetMob Id="946" Weight="4000"/>
-          <TargetMob Id="945" Weight="3000"/>
-          <TargetMob Id="980" Weight="2000"/>
-          <TargetMob Id="617" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(65983) and not IsQuestCompleted(65983) and not GetQuestStep(65983) == 255"/>
+      <UserDialog QuestId="65983" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65983 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65983) and not IsQuestCompleted(65983) and GetQuestStep(65983) == 255">
       <GetTo ZoneId="132" XYZ="232.0438, 1.999974, 45.57861"/>
@@ -793,7 +749,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <UseTransport NpcId="1003597" InteractDistance="3.0" DialogOption="0" XYZ="8.194031, 39.99998, 17.74622"/>
       </If>
       <If Condition="IsOnMap(128) and IsOnSubMap(725) and ((Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-12.40326, 92.00001, 11.40404)) &lt; 15) or (Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-26.22043, 91.99999, 4.798211)) &lt; 5))">
-        <UseTransport Name="Arrivals Attendant" NpcId="1002703" InteractDistance="3.0" XYZ="-12.37512, 91.49999, -0.5340576"/>
+        <UseTransport NpcId="1002703" InteractDistance="3.0" XYZ="-12.37512, 91.49999, -0.5340576"/>
       </If>
       <TalkTo NpcId="1002693" XYZ="-6.515625, 91.49997, -13.65692" QuestId="66043" StepId="4"/>
     </If>
@@ -1075,18 +1031,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(66079) and not IsQuestCompleted(66079) and GetQuestStep(66079) == 1">
-      <GetTo ZoneId="134" XYZ="-58.6405, 27.14575, -141.7716"/>
-      <SimpleDuty InteractNpcId="2001582" XYZ="-58.6405, 27.14575, -141.7716" QuestId="66079" Step="1">
-        <HotSpots>
-          <HotSpot XYZ="-57.98938, 26.02087, -128.232" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="404" Weight="3000"/>
-          <TargetMob Id="940" Weight="2000"/>
-          <TargetMob Id="941" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66079) and not IsQuestCompleted(66079) and not GetQuestStep(66079) == 255"/>
+      <UserDialog QuestId="66079" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66079 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66079) and not IsQuestCompleted(66079) and GetQuestStep(66079) == 255">
       <GetTo ZoneId="134" XYZ="207.2633, 112.8604, -222.4308"/>
@@ -1241,16 +1186,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1002646" XYZ="-58.76251, 12.53711, -410.9407" QuestId="66005" StepId="3"/>
     </If>
     <If Condition="HasQuest(66005) and not IsQuestCompleted(66005) and GetQuestStep(66005) == 4">
-      <GetTo ZoneId="134" XYZ="-34.86688, 10.90226, -432.1508"/>
-      <SimpleDuty InteractNpcId="1002647" XYZ="-34.86688, 10.90226, -432.1508" QuestId="66005" StepId="4">
-        <HotSpots>
-          <HotSpot XYZ="-20.73982, 11.56289, -443.2011" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="30"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66005) and not IsQuestCompleted(66005) and not GetQuestStep(66005) == 6"/>
+      <UserDialog QuestId="66005" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66005 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66005) and not IsQuestCompleted(66005) and GetQuestStep(66005) == 6">
       <GetTo ZoneId="134" XYZ="207.2633, 112.8604, -222.4308"/>
@@ -1448,19 +1384,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1002651" XYZ="107.6523, 54.64391, 674.9523" QuestId="65950" StepId="2"/>
     </If>
     <If Condition="HasQuest(65950) and not IsQuestCompleted(65950) and GetQuestStep(65950) == 3">
-      <GetTo ZoneId="135" XYZ="167.5593, 14.09592, 683.9244"/>
-      <SimpleDuty QuestId="65950" StepId="3" InteractNpcId="1002237" XYZ="167.5593, 14.09592, 683.9244">
-        <HotSpots>
-          <HotSpot XYZ="171.2825, 12.12707, 632.7764" Radius="30"/>
-          <HotSpot XYZ="188.6472, 8.973654, 610.4677" Radius="30"/>
-          <HotSpot XYZ="239.0246, 14.09609, 613.6759" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="817" Weight="3000"/>
-          <TargetMob Id="812" Weight="2000"/>
-          <TargetMob Id="811" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="65950" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65950 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65950) and not IsQuestCompleted(65950) and GetQuestStep(65950) == 4">
       <GetTo ZoneId="135" XYZ="247.364, 14.02301, 611.9325"/>
@@ -1493,23 +1417,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <HandOver ItemId="2000519" QuestId="66080" StepId="1" NpcId="1003282" XYZ="-3.03656, 48.168, -261.7075"/>
     </If>
     <If Condition="HasQuest(66080) and not IsQuestCompleted(66080) and GetQuestStep(66080) == 2">
-      <GetTo ZoneId="138" XYZ="668.0552, 7.297715, 533.1654"/>
-      <SimpleDuty QuestId="66080" StepId="2" InteractNpcId="1003283" XYZ="668.0552, 7.297715, 533.1654">
-        <HotSpots>
-          <HotSpot XYZ="663.422, 9.025163, 514.186" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="976" Weight="8000"/>
-          <TargetMob Id="975" Weight="7000"/>
-          <TargetMob Id="978" Weight="6000"/>
-          <TargetMob Id="977" Weight="5000"/>
-          <TargetMob Id="1373" Weight="4000"/>
-          <TargetMob Id="945" Weight="3000"/>
-          <TargetMob Id="980" Weight="2000"/>
-          <TargetMob Id="617" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66080) and not IsQuestCompleted(66080) and not GetQuestStep(66080) == 255"/>
+      <UserDialog QuestId="66080" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66080 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66080) and not IsQuestCompleted(66080) and GetQuestStep(66080) == 255">
       <GetTo ZoneId="128" XYZ="-3.03656, 48.168, -261.7075"/>
@@ -1888,17 +1796,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(66086) and not IsQuestCompleted(66086) and GetQuestStep(66086) == 1">
-      <GetTo ZoneId="141" XYZ="202.655, 14.13686, 536.8885"/>
-      <SimpleDuty InteractNpcId="1003996" XYZ="202.655, 14.13686, 536.8885" QuestId="66086" Step="1">
-        <HotSpots>
-          <HotSpot XYZ="174.3953, 9.110283, 545.4642" Radius="10"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="942" Weight="2000"/>
-          <TargetMob Id="945" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66086) and not IsQuestCompleted(66086) and not GetQuestStep(66086) == 255"/>
+      <UserDialog QuestId="66086" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66086 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66086) and not IsQuestCompleted(66086) and GetQuestStep(66086) == 255">
       <GetTo ZoneId="141" XYZ="75.33374, 2.135708, 316.3347"/>
@@ -2069,16 +1967,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <SoTalkTo NpcId="1002947" XYZ="-95.71985, -11.35, -44.44952" QuestId="65856" StepId="3"/>
     </If>
     <If Condition="HasQuest(65856) and not IsQuestCompleted(65856) and GetQuestStep(65856) == 4">
-      <GetTo ZoneId="141" XYZ="-228.4734, -30.85365, 117.296"/>
-      <SimpleDuty InteractNpcId="1002955" XYZ="-228.4734, -30.85365, 117.296" QuestId="65856" Step="4">
-        <HotSpots>
-          <HotSpot XYZ="-224.7553, -31.75006, 111.4229" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="30"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(65856) and not IsQuestCompleted(65856) and not GetQuestStep(65856) == 6"/>
+      <UserDialog QuestId="65856" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65856 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65856) and not IsQuestCompleted(65856) and GetQuestStep(65856) == 6">
       <GetTo ZoneId="141" XYZ="-95.71985, -11.35, -44.44952"/>
@@ -2240,18 +2129,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(65872) and not IsQuestCompleted(65872) and GetQuestStep(65872) == 1">
-      <GetTo ZoneId="140" XYZ="-235.2178, 15.91047, -293.1411"/>
-      <SimpleDuty InteractNpcId="1003816" XYZ="-235.2178, 15.91047, -293.1411" QuestId="65872" StepId="1">
-        <HotSpots>
-          <HotSpot XYZ="-238.4305, 15.1995, -270.3536" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="1277" Weight="3000"/>
-          <TargetMob Id="1380" Weight="2000"/>
-          <TargetMob Id="1381" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(65872) and not IsQuestCompleted(65872) and not GetQuestStep(65872) == 255"/>
+      <UserDialog QuestId="65872" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65872 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65872) and not IsQuestCompleted(65872) and GetQuestStep(65872) == 255">
       <GetTo ZoneId="140" XYZ="59.61694, 45.14532, -215.9"/>
@@ -2283,23 +2161,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <HandOver ItemId="2000398" QuestId="66087" StepId="1" NpcId="1004002" XYZ="1.052795, 0.01480778, -1.66333"/>
     </If>
     <If Condition="HasQuest(66087) and not IsQuestCompleted(66087) and GetQuestStep(66087) == 2">
-      <GetTo ZoneId="141" XYZ="246.9366, -17.10541, -131.4871"/>
-      <SimpleDuty InteractNpcId="2001427" XYZ="246.9366, -17.10541, -131.4871" QuestId="66087" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="259.9012, -19.71835, -129.405" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="972" Weight="8000"/>
-          <TargetMob Id="971" Weight="7000"/>
-          <TargetMob Id="974" Weight="6000"/>
-          <TargetMob Id="973" Weight="5000"/>
-          <TargetMob Id="949" Weight="4000"/>
-          <TargetMob Id="945" Weight="3000"/>
-          <TargetMob Id="980" Weight="2000"/>
-          <TargetMob Id="617" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66087) and not IsQuestCompleted(66087) and not GetQuestStep(66087) == 255"/>
+      <UserDialog QuestId="66087" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66087 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66087) and not IsQuestCompleted(66087) and GetQuestStep(66087) == 255">
       <If Condition="not IsOnMap(210)">
@@ -2571,18 +2433,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <RunCode Name="Announce_Manual_Completion"/>
     </If>
     <If Condition="HasQuest(66196) and not IsQuestCompleted(66196) and GetQuestStep(66196) == 4">
-      <GetTo ZoneId="130" XYZ="23.11737, 6.999991, -86.53394"/>
-      <SimpleDuty InteractNpcId="1004621" XYZ="23.11737, 6.999991, -86.53394" QuestId="66196" StepId="4">
-        <HotSpots>
-          <HotSpot XYZ="37.64392, 4, -140.4899" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="991" Weight="3000"/>
-          <TargetMob Id="990" Weight="2000"/>
-          <TargetMob Id="989" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66196) and not IsQuestCompleted(66196) and not GetQuestStep(66196) == 255"/>
+      <UserDialog QuestId="66196" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66196 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66196) and not IsQuestCompleted(66196) and GetQuestStep(66196) == 255">
       <GetTo ZoneId="130" XYZ="21.54825, 6.999996, -80.60168"/>
@@ -2862,19 +2713,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1004584" XYZ="-360.8301, -55.35, 145.4948" QuestId="65879" StepId="1"/>
     </If>
     <If Condition="HasQuest(65879) and not IsQuestCompleted(65879) and GetQuestStep(65879) == 2">
-      <GetTo ZoneId="145" XYZ="-356.7101, -10.422, -242.5117"/>
-      <SimpleDuty InteractNpcId="2001592" XYZ="-356.7101, -10.422, -242.5117" QuestId="65879" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-328.7862, -11.4, -243.7629" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="251" Weight="4000"/>
-          <TargetMob Id="256" Weight="3000"/>
-          <TargetMob Id="248" Weight="2000"/>
-          <TargetMob Id="992" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="not IsOnSubMap(255)"/>
+      <UserDialog QuestId="65879" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65879 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65879) and not IsQuestCompleted(65879) and GetQuestStep(65879) == 3">
       <If Condition="not IsOnSubMap(255)">
@@ -2965,20 +2804,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <SoTalkTo NpcId="1002388" XYZ="95.68933, 40.25029, 74.54028" QuestId="66217" StepId="1"/>
     </If>
     <If Condition="HasQuest(66217) and not IsQuestCompleted(66217) and GetQuestStep(66217) == 2">
-      <GetTo ZoneId="135" XYZ="389.6217, 78.09978, -346.5833"/>
-      <SimpleDuty InteractNpcId="1004888" XYZ="389.2423, 78.36028, -349.0502" QuestId="66217" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="389.2423, 78.36028, -349.0502" Radius="100"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="997" Weight="5000"/>
-          <TargetMob Id="998" Weight="4000"/>
-          <TargetMob Id="995" Weight="3000"/>
-          <TargetMob Id="996" Weight="2000"/>
-          <TargetMob Id="269" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66217) and not IsQuestCompleted(66217) and not GetQuestStep(66217) == 255"/>
+      <UserDialog QuestId="66217" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66217 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66217) and not IsQuestCompleted(66217) and GetQuestStep(66217) == 255">
       <GetTo ZoneId="128" XYZ="94.01343, 40.27537, 74.67204"/>
@@ -3240,20 +3066,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1000580" XYZ="25.65039, -3.708008, 209.9794" QuestId="66260" StepId="2"/>
     </If>
     <If Condition="HasQuest(66260) and not IsQuestCompleted(66260) and GetQuestStep(66260) == 3">
-      <GetTo ZoneId="152" XYZ="-283.9246, 12.24529, -39.38361"/>
-      <SimpleDuty InteractNpcId="1002998" XYZ="-283.9246, 12.24529, -39.38361" QuestId="66260" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="-282.5572, 12.15982, -37.81455" Radius="50"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="68" Weight="5000"/>
-          <TargetMob Id="67" Weight="4000"/>
-          <TargetMob Id="69" Weight="3000"/>
-          <TargetMob Id="583" Weight="2000"/>
-          <TargetMob Id="2063" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66260) and not IsQuestCompleted(66260) and not GetQuestStep(66260) == 255"/>
+      <UserDialog QuestId="66260" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66260 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66260) and not IsQuestCompleted(66260) and GetQuestStep(66260) == 255">
       <GetTo ZoneId="152" XYZ="25.65039, -3.708008, 209.9794"/>
@@ -3400,20 +3213,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1006201" XYZ="-65.56805, 4.332286, -26.93219" QuestId="69398" StepId="3"/>
     </If>
     <If Condition="HasQuest(69398) and not IsQuestCompleted(69398) and GetQuestStep(69398) == 4">
-      <GetTo ZoneId="153" XYZ="32.70007, 10.69212, -12.98547"/>
-      <SimpleDuty InteractNpcId="1006203" XYZ="32.70007, 10.69212, -12.98547" QuestId="69398" StepId="4">
-        <HotSpots>
-          <HotSpot XYZ="40.19068, 7.806957, -9.134789" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2065" Weight="5000"/>
-          <TargetMob Id="2066" Weight="4000"/>
-          <TargetMob Id="546" Weight="3000"/>
-          <TargetMob Id="57" Weight="2000"/>
-          <TargetMob Id="2064" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(69398) and not IsQuestCompleted(69398) and not GetQuestStep(69398) == 255"/>
+      <UserDialog QuestId="69398" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 69398 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(69398) and not IsQuestCompleted(69398) and GetQuestStep(69398) == 255">
       <GetTo ZoneId="153" XYZ="-167.4839, 9.869229, -80.15215"/>
@@ -3630,10 +3430,10 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     <If Condition="IsQuestCompleted(66298) and not HasQuest(66299) and not IsQuestCompleted(66299)">
       <If Condition="not IsOnMap(212)">
         <GetTo ZoneId="140" XYZ="-480.9186, 17.99036, -386.862"/>
-        <UseTransport Name="Waking Sands Entrance" InteractDistance="3.0" NpcId="2001711" XYZ="-480.9186, 17.99036, -386.862"/>
+        <UseTransport InteractDistance="3.0" NpcId="2001711" XYZ="-480.9186, 17.99036, -386.862"/>
       </If>
       <If Condition="IsOnMap(212) and IsOnSubMap(356)">
-        <UseTransport Name="Entrance to the Solar" InteractDistance="3.0" NpcId="2001715" XYZ="23.23944, 2.090454, -0.01531982"/>
+        <UseTransport InteractDistance="3.0" NpcId="2001715" XYZ="23.23944, 2.090454, -0.01531982"/>
       </If>
       <If Condition="IsQuestAcceptQualified(66299)">
         <PickupQuest NpcId="1006688" QuestId="66299" XYZ="39.29187, 1.214808, 0.8086548"/>
@@ -3813,21 +3613,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <HandOver ItemId="2000973,2000974" QuestId="66318" StepId="2" NpcId="1006215" XYZ="-227.3442, 26.16842, -352.9869"/>
     </If>
     <If Condition="HasQuest(66318) and not IsQuestCompleted(66318) and GetQuestStep(66318) == 3">
-      <GetTo ZoneId="146" XYZ="34.89734, 3.396969, -343.7095"/>
-      <SimpleDuty InteractNpcId="1006230" XYZ="34.89734, 3.396969, -343.7095" QuestId="66318" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="37.64392, 4, -140.4899" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="1126" Weight="6000"/>
-          <TargetMob Id="253" Weight="5000"/>
-          <TargetMob Id="245" Weight="4000"/>
-          <TargetMob Id="2202" Weight="3000"/>
-          <TargetMob Id="2068" Weight="2000"/>
-          <TargetMob Id="2067" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66318) and not IsQuestCompleted(66318) and not GetQuestStep(66318) == 255"/>
+      <UserDialog QuestId="66318" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66318 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66318) and not IsQuestCompleted(66318) and GetQuestStep(66318) == 255">
       <GetTo ZoneId="146" XYZ="-227.3442, 26.16842, -352.9869"/>
@@ -4110,18 +3896,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(66347) and not IsQuestCompleted(66347) and GetQuestStep(66347) == 1">
-      <GetTo ZoneId="135" XYZ="703.5171, 65.78333, -288.777"/>
-      <SimpleDuty InteractNpcId="1006265" XYZ="703.5171, 65.78333, -288.777" QuestId="66347" StepId="1">
-        <HotSpots>
-          <HotSpot XYZ="704.4213, 65.78333, -290.6796" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="1385" Weight="3000"/>
-          <TargetMob Id="2074" Weight="2000"/>
-          <TargetMob Id="2073" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(66347) and not IsQuestCompleted(66347) and not GetQuestStep(66347) == 255"/>
+      <UserDialog QuestId="66347" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66347 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66347) and not IsQuestCompleted(66347) and GetQuestStep(66347) == 255">
       <GetTo ZoneId="137" XYZ="560.3571, 20.75329, 455.8937"/>
@@ -4941,24 +4716,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1006384" XYZ="263.5996, 303.1, -199.9695" QuestId="66448" StepId="2"/>
     </If>
     <If Condition="HasQuest(66448) and not IsQuestCompleted(66448) and GetQuestStep(66448) == 3">
-      <GetTo ZoneId="155" XYZ="445.0598, 304.9332, -258.5641"/>
-      <SoSimpleDuty InteractNpcId="1006416" XYZ="445.0598, 304.9332, -258.5641" QuestId="66448" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="457.38, 303.0278, -264.6741" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2077" Weight="7000"/>
-          <TargetMob Id="2078" Weight="6000"/>
-          <TargetMob Id="2076" Weight="5000"/>
-          <TargetMob Id="2079" Weight="4000"/>
-          <TargetMob Id="2080" Weight="3000"/>
-          <TargetMob Id="1454" Weight="2000"/>
-          <TargetMob Id="656" Weight="1000"/>
-        </TargetMobs>
-        <InteractObjects>
-          <InteractObject Name="Draconian Rosary" NpcId="2002279"/>
-        </InteractObjects>
-      </SoSimpleDuty>
+      <UserDialog QuestId="66448" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66448 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66448) and not IsQuestCompleted(66448) and GetQuestStep(66448) == 255">
       <GetTo ZoneId="155" XYZ="260.2953, 303.1, -199.883"/>
@@ -5184,18 +4942,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(66477) and not IsQuestCompleted(66477) and GetQuestStep(66477) == 1">
-      <GetTo ZoneId="155" XYZ="-886.2593, 228.3064, 1.602173"/>
-      <SimpleDuty InteractNpcId="1006469" XYZ="-886.2593, 228.3064, 1.602173" QuestId="66477" StepId="1">
-        <HotSpots>
-          <HotSpot XYZ="-886.058, 228.2876, 1.46117" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="1293" Weight="4000"/>
-          <TargetMob Id="656" Weight="3000"/>
-          <TargetMob Id="2083" Weight="2000"/>
-          <TargetMob Id="2084" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="66477" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66477 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66477) and not IsQuestCompleted(66477) and GetQuestStep(66477) == 255">
       <GetTo ZoneId="155" XYZ="-437.9492, 211.17, -245.7771"/>
@@ -5465,25 +5212,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1007716" XYZ="-312.0317, -41.36315, 682.7039" QuestId="66503" StepId="2"/>
     </If>
     <If Condition="HasQuest(66503) and not IsQuestCompleted(66503) and GetQuestStep(66503) == 3">
-      <If Condition="not IsOnMap(138)">
-        <GetTo ZoneId="138" XYZ="317.4333, -36.325, 352.8649"/>
-      </If>
-      <If Condition="IsOnMap(138) and not (IsOnSubMap(461) or IsOnSubMap(173) or IsOnSubMap(228))">
-        <UseTransport NpcId="1003584" DialogOption="2" InteractDistance="3.0" XYZ="317.4333, -36.325, 352.8649"/>
-      </If>
-      <SimpleDuty InteractNpcId="2002189" XYZ="-307.7592, -41.67242, 695.3993" QuestId="66503" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="-309.6553, -42.27719, 714.1775" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2197" Weight="5000"/>
-          <TargetMob Id="2199" Weight="4000"/>
-          <TargetMob Id="2200" Weight="3000"/>
-          <TargetMob Id="2198" Weight="2000"/>
-          <TargetMob Id="2196" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="IsOnMap(138) and not (IsOnSubMap(461) or IsOnSubMap(173) or IsOnSubMap(228))"/>
+      <UserDialog QuestId="66503" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66503 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66503) and not IsQuestCompleted(66503) and GetQuestStep(66503) == 4">
       <If Condition="not IsOnMap(138)">
@@ -5525,7 +5254,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>	
     <If Condition="HasQuest(69406) and not IsQuestCompleted(69406) and GetQuestStep(69406) == 2">
       <GetTo ZoneId="148" XYZ="-528.0995, 26.26074, -239.6124"/>
-      <UseItem NpcId="2002195" ItemId="2003019" InteractDistance="5" XYZ="-528.0995, 26.26074, -239.6124" QuestId="69406" StepId="2"/>
+      <UseItem NpcId="2002195" ItemId="2003019" UseDistance="5" XYZ="-528.0995, 26.26074, -239.6124" QuestId="69406" StepId="2"/>
     </If>
     <If Condition="HasQuest(69406) and not IsQuestCompleted(69406) and GetQuestStep(69406) == 255">
       <GetTo ZoneId="133" XYZ="-123.7355, 7.042648, -149.981"/>
@@ -5767,19 +5496,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1006522" XYZ="-694.4229, 300.9693, 372.1521" QuestId="66519" StepId="1"/>
     </If>
     <If Condition="HasQuest(66519) and not IsQuestCompleted(66519) and GetQuestStep(66519) == 2">
-      <GetTo ZoneId="155" XYZ="-478.3551, 288.4877, 168.017"/>
-      <SimpleDuty InteractNpcId="1006525" XYZ="-478.3551, 288.4877, 168.017" QuestId="66519" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-498.8875, 286.8939, 167.4388" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2088" Weight="5000"/>
-          <TargetMob Id="2087" Weight="4000"/>
-          <TargetMob Id="1810" Weight="3000"/>
-          <TargetMob Id="2089" Weight="2000"/>
-          <TargetMob Id="269" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="66519" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66519 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66519) and not IsQuestCompleted(66519) and GetQuestStep(66519) == 255">
       <GetTo ZoneId="155" XYZ="-699.5193, 242.184, 373.495"/>
@@ -5922,31 +5639,14 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <SoEmoteNpc NpcId="1006709" Emote="imperialsalute" XYZ="-428.7938, -6.623729, -528.6183" QuestId="66540" StepId="1"/>
     </If>
     <If Condition="HasQuest(66540) and not IsQuestCompleted(66540) and GetQuestStep(66540) == 2">
-      <GetTo ZoneId="156" XYZ="-154.6501, -0.1790416, -640.8011"/>
-      <MoveTo Distance="1" UseMesh="False" XYZ="-159.5489, 2.520941, -635.6184"/>
-      <MoveTo Distance="1" UseMesh="False" XYZ="-162.4342, 7.829698, -626.2077"/>
-      <MoveTo Distance="1" UseMesh="False" XYZ="-167.1872, 12.7937, -614.0298"/>
-      <MoveTo Distance="2" UseMesh="False" XYZ="-169.2041, 13.65242, -610.9516"/>
-      <SoSimpleDuty ItemId="2000771" UseItem="True" InteractNpcId="2002329" XYZ="-169.8482, 14.1145, -609.4606" QuestId="66540" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-127.5754, -2.656147, -630.685" Radius="30"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2090" Weight="5000"/>
-          <TargetMob Id="2088" Weight="4000"/>
-          <TargetMob Id="1811" Weight="3000"/>
-          <TargetMob Id="1809" Weight="2000"/>
-          <TargetMob Id="2092" Weight="1000"/>
-        </TargetMobs>
-      </SoSimpleDuty>
-      <WaitWhile Condition="HasQuest(66540) and not IsQuestCompleted(66540) and not GetQuestStep(66540) == 255"/>
+      <UserDialog QuestId="66540" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66540 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66540) and not IsQuestCompleted(66540) and GetQuestStep(66540) == 255">
       <If Condition="not IsOnMap(156)">
         <GetTo ZoneId="156" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <If Condition="IsOnMap(156) and not IsOnSubMap(0)">
-        <UseTransport Name="Slafborn" NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
+        <UseTransport NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <TurnIn QuestId="66540" NpcId="1006555" XYZ="-2.761902, -158.5813, -1.632751"/>
     </If>
@@ -5956,7 +5656,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <GetTo ZoneId="156" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <If Condition="IsOnMap(156) and not IsOnSubMap(0)">
-        <UseTransport Name="Slafborn" NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
+        <UseTransport NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <If Condition="IsQuestAcceptQualified(66541)">
         <PickupQuest NpcId="1006555" QuestId="66541" XYZ="-2.761902, -158.5813, -1.632751"/>
@@ -6033,25 +5733,14 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <SoEmoteNpc NpcId="1006561" Emote="welcome" XYZ="-59.31189, 3.32667, -637.7814" QuestId="66541" StepId="9"/>
     </If>
     <If Condition="HasQuest(66541) and not IsQuestCompleted(66541) and GetQuestStep(66541) == 10">
-      <GetTo ZoneId="156" XYZ="-60.13586, 3.101152, -641.3519"/>
-      <SimpleDuty InteractNpcId="1006560" XYZ="-60.13586, 3.101152, -641.3519" QuestId="66541" StepId="10">
-        <HotSpots>
-          <HotSpot XYZ="-78.43369, 1.886822, -627.7307" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="1812" Weight="4000"/>
-          <TargetMob Id="1811" Weight="3000"/>
-          <TargetMob Id="1810" Weight="2000"/>
-          <TargetMob Id="2089" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="66541" StepId="10" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66541 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66541) and not IsQuestCompleted(66541) and GetQuestStep(66541) == 255">
       <If Condition="not IsOnMap(156)">
         <GetTo ZoneId="156" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <If Condition="IsOnMap(156) and not IsOnSubMap(0)">
-        <UseTransport Name="Slafborn" NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
+        <UseTransport NpcId="1006530" InteractDistance="3.0" XYZ="21.92719, 20.74698, -682.063"/>
       </If>
       <TurnIn QuestId="66541" NpcId="1006555" XYZ="-2.761902, -158.5813, -1.632751"/>
     </If>
@@ -6097,31 +5786,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <HandOver ItemId="2000773" QuestId="66057" StepId="4" NpcId="1006562" XYZ="-495.964, -3.767937, -288.1667"/>
     </If>
     <If Condition="HasQuest(66057) and not IsQuestCompleted(66057) and GetQuestStep(66057) == 5">
-      <GetTo ZoneId="156" XYZ="-427.7562, -0.7781982, -273.8232"/>
-      <SoSimpleDuty InteractNpcId="2002376" XYZ="-427.7562, -0.7781982, -273.8232" QuestId="66057" StepId="5" IgnoreNpcIds="2089">
-        <HotSpots>
-          <HotSpot XYZ="-395.089, -1.58974, -271.3207" Radius="90"/>
-          <HotSpot XYZ="-429.1104, -3.989142, -246.2309" Radius="20"/>
-          <HotSpot XYZ="-463.3994, -3.999748, -296.2639" Radius="20"/>
-          <HotSpot XYZ="-491.305, -3.867867, -213.2082" Radius="20"/>
-          <HotSpot XYZ="-486.6409, -3.216822, -262.4395" Radius="30"/>
-        </HotSpots>
-        <InteractObjects>
-          <InteractObject Name="Rope Bonds" NpcId="2002428"/>
-        </InteractObjects>
-        <TargetMobs>
-          <TargetMob Id="2094" Weight="9000"/>
-          <TargetMob Id="3378" Weight="8000"/>
-          <TargetMob Id="3379" Weight="7000"/>
-          <TargetMob Id="2090" Weight="6000"/>
-          <TargetMob Id="1813" Weight="5000"/>
-          <TargetMob Id="1811" Weight="4000"/>
-          <TargetMob Id="2093" Weight="3000"/>
-          <TargetMob Id="1809" Weight="2000"/>
-          <TargetMob Id="297" Weight="1000"/>
-        </TargetMobs>
-      </SoSimpleDuty>
-      <WaitWhile Condition="HasQuest(66057) and not IsQuestCompleted(66057) and not GetQuestStep(66057) == 255"/>
+      <UserDialog QuestId="66057" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66057 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66057) and not IsQuestCompleted(66057) and GetQuestStep(66057) == 255">
       <If Condition="not IsOnMap(130) and not IsOnSubMap(654)">
@@ -6209,20 +5874,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
 			<TalkTo NpcId="1006633" XYZ="-396.7804, 27.88318, -739.3149" QuestId="70057" StepId="2"/>
 		</If>
 		<If Condition="HasQuest(70057) and not IsQuestCompleted(70057) and GetQuestStep(70057) == 3">
-			<GetTo ZoneId="140" XYZ="-662.3484, 63.67578, -805.478"/>
-			<SimpleDuty InteractNpcId="2002252" XYZ="-662.2568,62.33301,-805.478" QuestId="70057" StepId="3">
-				<Hotspots>
-					<Hotspot Radius="90" XYZ="-697.5956, 65.80833, -816.4688" name="Name"/>
-				</Hotspots>
-				<TargetMobs>
-					<!-- Rhitahtyn sas Arvina -->
-					<TargetMob Id="2160" Weight="1"/>
-					<!-- Imperial Pilus Prior -->
-					<TargetMob Id="11276" Weight="1"/>
-					<!-- Imperial Centurion -->
-					<TargetMob Id="11275" Weight="1"/>
-				</TargetMobs>
-			</SimpleDuty>
+		  <UserDialog QuestId="70057" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70057 manually, then restart this profile." />
 		</If>
 		<If Condition="HasQuest(70057) and not IsQuestCompleted(70057) and GetQuestStep(70057) == 4">
 			<WaitWhile condition="not GetQuestStep(70057) == 255"/>
@@ -6310,30 +5962,19 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
 			<LLTalkTo NpcId="1006668" XYZ="-115.1904, 47.37241, 28.67163" QuestId="70058" StepId="1"/>
 		</If>
 		<If Condition="HasQuest(70058) and not IsQuestCompleted(70058) and GetQuestStep(70058) == 2">
-			<LLoadProfile Path="Dungeons/The Praetorium.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete The Praetorium manually, leave the instance and restart this profile." />
 		</If>
 		<If Condition="HasQuest(70058) and not IsQuestCompleted(70058) and GetQuestStep(70058) == 3">
 			<WaitWhile condition="GetQuestStep(70058) == 3"/>
 		</If>
 		<If Condition="HasQuest(70058) and not IsQuestCompleted(70058) and GetQuestStep(70058) == 4">
-			<LLoadProfile Path="Dungeons/The Porta Decumana.xml"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Complete The Porta Decumana manually, leave the instance and restart this profile." />
 		</If>
 		<If Condition="HasQuest(70058) and not IsQuestCompleted(70058) and GetQuestStep(70058) == 5">
 			<WaitWhile condition="GetQuestStep(70058) == 5"/>
 		</If>
 		<If Condition="GetQuestStep(70058) == 6">
-			<MoveTo XYZ="-702.0517, -185.7564, 479.8221"/>
-			<SimpleDuty InteractNpcId="1039201" XYZ="-704.0055,-185.6604,479.9724" QuestId="70058" StepId="6">
-				<Hotspots>
-					<Hotspot Radius="90" XYZ="-697.5956, 65.80833, -816.4688" name="Name"/>
-				</Hotspots>
-				<TargetMobs>
-					<!-- Lahabrea -->
-					<TargetMob Id="2143" Weight="1"/>
-					<!-- Arcane Sphere -->
-					<TargetMob Id="11355" Weight="10"/>
-				</TargetMobs>
-			</SimpleDuty>
+		  <UserDialog QuestId="70058" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70058 manually, then restart this profile." />
 		</If>
 		<If Condition="HasQuest(70058) and not IsQuestCompleted(70058) and GetQuestStep(70058) == 7">
 			<WaitWhile condition="GetQuestStep(70058) == 7"/>
@@ -7430,19 +7071,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1008980" XYZ="8.712891, 0.009977885, -3.891113" QuestId="66992" StepId="1"/>
     </If>
     <If Condition="HasQuest(66992) and not IsQuestCompleted(66992) and GetQuestStep(66992) == 2">
-      <If Condition="IsOnMap(351)">	  
-        <UseTransport InteractDistance="3.0" NpcId="2002879" XYZ="-0.01531982, 2.975464, 27.48145"/>
-      </If>
-      <LisbethTravel ZoneId="156" XYZ="132.9518, -2.204463, -556.2372"/>
-      <SimpleDuty InteractNpcId="1009282" XYZ="132.9518, -2.204463, -556.2372" QuestId="66992" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="130.6932, -5.360226, -544.574" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="2873"/>
-          <TargetMob Id="2872"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="66992" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 66992 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(66992) and not IsQuestCompleted(66992) and GetQuestStep(66992) == 255">
       <If Condition="not IsOnMap(156) and not IsOnMap(351)">
@@ -8300,24 +7929,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1010533" XYZ="47.2876, 4, 453.9711" QuestId="65624" StepId="2"/>
     </If>
     <If Condition="HasQuest(65624) and not IsQuestCompleted(65624) and GetQuestStep(65624) == 3">
-      <LisbethTravel ZoneId="147" XYZ="-140.1236, 58.3273, -82.07831"/>
-      <SimpleDuty InteractNpcId="1010046" XYZ="-140.1236, 58.3273, -82.07831" QuestId="65624" StepId="3">
-        <HotSpots>
-          <HotSpot XYZ="130.6932, -5.360226, -544.574" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="3111" Weight="10000"/>
-          <TargetMob Id="3117" Weight="9000"/>
-          <TargetMob Id="3115" Weight="8000"/>
-          <TargetMob Id="3114" Weight="7000"/>
-          <TargetMob Id="2120" Weight="6000"/>
-          <TargetMob Id="3110" Weight="5000"/>
-          <TargetMob Id="3118" Weight="4000"/>
-          <TargetMob Id="3116" Weight="3000"/>
-          <TargetMob Id="3113" Weight="2000"/>
-          <TargetMob Id="3112" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
+      <UserDialog QuestId="65624" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 65624 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(65624) and not IsQuestCompleted(65624) and GetQuestStep(65624) == 255">
       <LisbethTravel ZoneId="147" XYZ="-207.5685, 71.61736, -132.5247"/>

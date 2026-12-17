@@ -124,7 +124,7 @@
             <EmoteNPC Emote="rally" NpcId="2004120" XYZ="39.56665, 0.5950317, -132.1584" QuestId="66973" StepId="5" />
           </If>
           <If Condition="IsQuestCompleted(66218)">
-            <GetTo AllowedVariance="1" ZoneId="145" XYZ="-324.2905, -7.068995, -213.6194" />
+            <GetTo ZoneId="145" XYZ="-324.2905, -7.068995, -213.6194" />
             <EmoteNPC Emote="joy" NpcId="2004122" XYZ="-320.1495, -5.996826, -209.0028" QuestId="66973" StepId="5" />
           </If>
           <!-- rope ANd wooD aCross thE gully -->

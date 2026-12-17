@@ -21,9 +21,9 @@
 	<Name>[O] Class and Job Quests (v5.0.0)</Name>
 	<KillRadius>90</KillRadius>
 	<Order>
-	
+
 		<RunCode Name="Enable_Flight"/>
-		
+
 		<ChangeClass Job="Archer" />
 		<ChangeClass Job="Bard" />
 		<WaitTimer WaitTime="2"/>
@@ -80,17 +80,17 @@
 							<While Condition="GetQuestStep(65582) == 1">
 								<GetTo ZoneId="132" XYZ="190.3214, -2.516354, 73.04102" /> <!-- Archery Butt -->
 								<MoveTo Name="Archery Butt" XYZ="190.3214, -2.516354, 73.04102" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000925" XYZ="187.1824, -2.731445, 79.08752" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000925" XYZ="187.1824, -2.731445, 79.08752" QuestId="65582" StepId="1" />
 								<MoveTo Name="Archery Butt" XYZ="110.7479, 0.005405426, 63.85984" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000926" XYZ="109.3253, 0.2060947, 56.10126" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000926" XYZ="109.3253, 0.2060947, 56.10126" QuestId="65582" StepId="1" />
 								<MoveTo Name="Archery Butt" XYZ="42.82807, 2.549917, 17.4497" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000931" XYZ="36.45374, 7.248047, 10.87964" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000931" XYZ="36.45374, 7.248047, 10.87964" QuestId="65582" StepId="1" />
 								<MoveTo Name="Archery Butt" XYZ="-0.752174, -3.01932, 25.87292" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000929" XYZ="-5.752686, 2.059875, 30.65527" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000929" XYZ="-5.752686, 2.059875, 30.65527" QuestId="65582" StepId="1" />
 								<MoveTo Name="Archery Butt" XYZ="33.34235, -0.964977, 66.4301" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000928" XYZ="33.24939, 5.447388, 70.63391" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000928" XYZ="33.24939, 5.447388, 70.63391" QuestId="65582" StepId="1" />
 								<MoveTo Name="Archery Butt" XYZ="63.19635, -5.65181, 92.28159" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000930" XYZ="56.5957, -3.738525, 96.97107" QuestId="65582" StepId="1" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000930" XYZ="56.5957, -3.738525, 96.97107" QuestId="65582" StepId="1" />
 							</While>
 							<If Condition="GetQuestStep(65582) == 2">
 								<GetTo ZoneId="132" XYZ="209.5521, 0.9999819, 35.01941" /> <!-- Luciane -->
@@ -131,16 +131,16 @@
 							</If>
 							<While Condition="GetQuestStep(65603) == 2">
 								<GetTo ZoneId="148" XYZ="-28.69578, 0.443454, -152.8492" /> <!-- Archery Butt -->
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2001174" XYZ="-25.92511, -2.639893, -155.5963" QuestId="65603" StepId="2" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000936" XYZ="-36.66742, 5.53894, -158.4039" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2001174" XYZ="-25.92511, -2.639893, -155.5963" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000936" XYZ="-36.66742, 5.53894, -158.4039" QuestId="65603" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-88.95346, -3.975917, -76.66283" />
-								<LLUseSpell Distance="15" SpellId="97" NpcId="2001173" XYZ="-88.24298, 3.768982, -88.24298" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="15" SpellId="97" NpcId="2001173" XYZ="-88.24298, 3.768982, -88.24298" QuestId="65603" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-116.2865, -3.682212, -63.99775" />
-								<LLUseSpell Distance="15" SpellId="97" NpcId="2001171" XYZ="-115.5872, -3.402832, -51.07196" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="15" SpellId="97" NpcId="2001171" XYZ="-115.5872, -3.402832, -51.07196" QuestId="65603" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-154.7968, -0.3608802, -64.02232" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000940" XYZ="-143.3281, -0.4120483, -58.88464" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000940" XYZ="-143.3281, -0.4120483, -58.88464" QuestId="65603" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-150.6393, 4.784497, -136.8705" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000939" XYZ="-159.7474, 3.950336, -134.3872" QuestId="65603" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000939" XYZ="-159.7474, 3.950336, -134.3872" QuestId="65603" StepId="2" />
 							</While>
 							<If Condition="GetQuestStep(65603) == 3">
 								<GetTo ZoneId="132" XYZ="211.139, 1.502782E-05, 28.58008" /> <!-- Leih Aliapoh -->
@@ -185,16 +185,16 @@
 							</If>
 							<While Condition="GetQuestStep(65670) == 2">
 								<GetTo ZoneId="148" XYZ="-25.92511, -2.639893, -155.5963" /> <!-- Archery Butt -->
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2001178" XYZ="-25.92511, -2.639893, -155.5963" QuestId="65670" StepId="2" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000955" XYZ="-36.66742, 5.53894, -158.4039" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2001178" XYZ="-25.92511, -2.639893, -155.5963" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000955" XYZ="-36.66742, 5.53894, -158.4039" QuestId="65670" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-88.95346, -3.975917, -76.66283" />
-								<LLUseSpell Distance="15" SpellId="97" NpcId="2001177" XYZ="-88.24298, 3.768982, -88.24298" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="15" SpellId="97" NpcId="2001177" XYZ="-88.24298, 3.768982, -88.24298" QuestId="65670" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-116.2865, -3.682212, -63.99775" />
-								<LLUseSpell Distance="15" SpellId="97" NpcId="2001175" XYZ="-115.5872, -3.402832, -51.07196" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="15" SpellId="97" NpcId="2001175" XYZ="-115.5872, -3.402832, -51.07196" QuestId="65670" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-154.7968, -0.3608802, -64.02232" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000959" XYZ="-143.3281, -0.4120483, -58.88464" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000959" XYZ="-143.3281, -0.4120483, -58.88464" QuestId="65670" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-150.6393, 4.784497, -136.8705" />
-								<LLUseSpell Distance="20" SpellId="97" NpcId="2000958" XYZ="-159.7474, 3.950336, -134.3872" QuestId="65670" StepId="2" />
+								<LLUseSpell UseDistance="20" SpellId="97" NpcId="2000958" XYZ="-159.7474, 3.950336, -134.3872" QuestId="65670" StepId="2" />
 							</While>
 							<If Condition="GetQuestStep(65670) == 3">
 								<If Condition="not IsOnMap(132)">
@@ -243,36 +243,24 @@
 							<While Condition="GetQuestStep(65604) == 2">
 								<GetTo ZoneId="152" XYZ="-294.8734, 0.2634137, 257.7264" /> <!-- Archery Butt -->
 								<MoveTo Name="Archery Butt" XYZ="-294.8734, 0.2634137, 257.7264" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2001179" XYZ="-297.2916, 5.996765, 250.9651" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2001179" XYZ="-297.2916, 5.996765, 250.9651" QuestId="65604" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-273.4749, -2.071945, 245.7643" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000946" XYZ="-269.0013, 4.226685, 230.4569" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000946" XYZ="-269.0013, 4.226685, 230.4569" QuestId="65604" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-332.781, 4.054853, 300.7027" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000943" XYZ="-330.7393, 9.262146, 290.1808" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000943" XYZ="-330.7393, 9.262146, 290.1808" QuestId="65604" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-326.8647, 8.898, 321.8404" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000944" XYZ="-330.129, 16.70856, 329.671" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000944" XYZ="-330.129, 16.70856, 329.671" QuestId="65604" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-350.3452, 6.267966, 305.1577" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000945" XYZ="-364.5533, 14.48077, 307.6066" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000945" XYZ="-364.5533, 14.48077, 307.6066" QuestId="65604" StepId="2" />
 								<MoveTo Name="Archery Butt" XYZ="-378.4444, 4.169621, 277.9274" />
-								<LLUseSpell Distance="25" SpellId="97" NpcId="2000942" XYZ="-378.5306, 9.048584, 262.6841" QuestId="65604" StepId="2" />
+								<LLUseSpell UseDistance="25" SpellId="97" NpcId="2000942" XYZ="-378.5306, 9.048584, 262.6841" QuestId="65604" StepId="2" />
 							</While>
 							<If Condition="GetQuestStep(65604) == 3">
 								<GetTo ZoneId="132" XYZ="226.337, 1.999909, 29.06836" /> <!-- Silvairre -->
 								<LLTalkTo NpcId="1000204" XYZ="226.337, 1.999909, 29.06836" QuestId="65604" StepId="3" />
 							</If>
 							<If Condition="GetQuestStep(65604) == 4">
-								<GetTo ZoneId="154" XYZ="288.5634, -11.30695, 52.38416" /> <!-- Destination -->
-								<SimpleDuty InteractNpcId="2000962" XYZ="288.5634, -11.30695, 52.38416" QuestId="65604" StepId="4">
-									<HotSpots>
-										<HotSpot XYZ="330.0963, -7.740931, 38.75335" Radius="90" />
-										<HotSpot XYZ="393.3066, -5.87889, 75.15659" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="194" Weight="4000" /> <!-- Ixali Slowbeak -->
-										<TargetMob Id="193" Weight="3000" /> <!-- Ixali Lostwing -->
-										<TargetMob Id="192" Weight="2000" /> <!-- Ixali Dulltalon -->
-										<TargetMob Id="597" Weight="1000" /> <!-- Nezul Cattlan the Violator -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="65604" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Violators Will Be Shot manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(65604) == 5">
 								<GetTo ZoneId="132" XYZ="226.337, 1.999909, 29.06836" /> <!-- Silvairre -->
@@ -329,20 +317,7 @@
 								<UseObject NpcId="2001105" XYZ="-173.022, 9.872559, -78.6908" Radius="10" QuestId="65606" StepId="3" />
 							</While>
 							<If Condition="GetQuestStep(65606) == 4">
-								<If Condition="not IsOnMap(153)">
-									<GetTo ZoneId="153" XYZ="-295.8572, 23.57513, -192.34" />
-								</If>
-								<NoCombatMoveTo Name="Faint Footprints" XYZ="-295.8572, 23.57513, -192.34" />
-								<SimpleDuty InteractNpcId="2000136" XYZ="-295.8572, 23.57513, -192.34" QuestId="65606" StepId="4">
-									<HotSpots>
-										<HotSpot XYZ="-296.4583, 22.86201, -189.2987" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="1907" Weight="3000" /> <!-- Coeurlclaw Healer -->
-										<TargetMob Id="139" Weight="2000" /> <!-- Coeurlclaw Hunter -->
-										<TargetMob Id="140" Weight="1000" /> <!-- Coeurlclaw Poacher -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="65606" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for To Catch a Poacher manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(65606) == 5">
 								<If Condition="not IsOnMap(153)">
@@ -398,19 +373,7 @@
 								<UseObject NpcId="2000951" XYZ="-1.815857, 6.912292, -93.0343" Radius="10" QuestId="65607" StepId="3" />
 							</If>
 							<If Condition="GetQuestStep(65607) == 4">
-								<If Condition="not IsOnMap(148)">
-									<GetTo ZoneId="148" XYZ="134.4777, -7, -69.99316" />
-								</If>
-								<NoCombatMoveTo Name="Leih Aliapoh" XYZ="134.4777, -7, -69.99316" />
-								<SimpleDuty InteractNpcId="1000534" XYZ="134.4777, -7, -69.99316" QuestId="65607" StepId="4">
-									<HotSpots>
-										<HotSpot XYZ="134.8309, -7, -73.4105" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="602" Weight="2000" /> <!-- Hunting Falcon -->
-										<TargetMob Id="598" Weight="1000" /> <!-- Leih Aliapoh -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="65607" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Homecoming manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(65607) == 255">
 								<If Condition="not IsOnMap(132)">
@@ -438,39 +401,10 @@
 						</If>
 						<If Condition="HasQuest(65612)">
 							<If Condition="GetQuestStep(65612) == 1">
-								<If Condition="not IsOnMap(153)">
-									<GetTo ZoneId="153" XYZ="278.6144, 8.346143, -38.22394" />
-								</If>
-								<NoCombatMoveTo Name="Silvairre" XYZ="278.6144, 8.346143, -38.22394" />
-								<SimpleDuty InteractNpcId="1000795" XYZ="278.6144, 8.346143, -38.22394" QuestId="65612" StepId="1">
-									<HotSpots>
-										<HotSpot XYZ="281.1918, 8.232793, -37.9794" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="1907" Weight="4000" /> <!-- Coeurlclaw Healer -->
-										<TargetMob Id="602" Weight="3000" /> <!-- Hunting Falcon -->
-										<TargetMob Id="550" Weight="2000" /> <!-- Coeurlclaw Trapper -->
-										<TargetMob Id="601" Weight="1000" /> <!-- Coeurlclaw Falconer -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="65612" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The One That Got Away manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(65612) == 2">
-								<If Condition="not IsOnMap(153)">
-									<GetTo ZoneId="153" XYZ="-90.74542, 0.01519775, 61.08191" />
-								</If>
-								<NoCombatMoveTo Name="Destination" XYZ="-90.74542, 0.01519775, 61.08191" />
-								<SimpleDuty InteractNpcId="2000709" XYZ="-90.74542, 0.01519775, 61.08191" QuestId="65612" StepId="2">
-									<HotSpots>
-										<HotSpot XYZ="-91.351, -0.224, 61.2887" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="1907" Weight="5000" /> <!-- Coeurlclaw Healer -->
-										<TargetMob Id="1935" Weight="4000" /> <!-- Coeurlclaw Hag -->
-										<TargetMob Id="139" Weight="3000" /> <!-- Coeurlclaw Hunter -->
-										<TargetMob Id="140" Weight="2000" /> <!-- Coeurlclaw Poacher -->
-										<TargetMob Id="600" Weight="1000" /> <!-- Pawah Mujuuk the Ghost -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="65612" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The One That Got Away manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(65612) == 255">
 								<If Condition="not IsOnMap(132)">
@@ -573,11 +507,11 @@
 									<GetTo ZoneId="137" XYZ="-147.3813, 56.5485, 601.304" />
 								</If>
 								<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-									<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+									<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 								</If>
 								<!-- <NoCombatMoveTo Name="Destination" XYZ="-143.0534, 68.1925, 586.1448" />-->
 								<NoCombatMoveTo Name="Destination" XYZ="-147.3813, 56.5485, 601.304" />
-								<ClimbHill Name="Rock Face" Start="-147.3813, 56.5485, 601.304" End="-145.9675, 60.04568, 598.5966" />
+								<ClimbHill Start="-147.3813, 56.5485, 601.304" End="-145.9675, 60.04568, 598.5966" />
 								<UseObject NpcId="2002366" XYZ="-143.0534, 68.1925, 586.1448" Radius="10" QuestId="66622" StepId="1" />
 							</While>
 							<If Condition="GetQuestStep(66622) == 255">
@@ -638,22 +572,7 @@
 						</If>
 						<If Condition="HasQuest(66624)">
 							<If Condition="GetQuestStep(66624) == 1">
-								<If Condition="not IsOnMap(154)">
-									<GetTo ZoneId="154" XYZ="104.3259, -21.77466, 171.0078" />
-								</If>
-								<NoCombatMoveTo Name="Destination" XYZ="104.3259, -21.77466, 171.0078" />
-								<Dismount />
-								<ExtendedDuty InteractNpcId="2002367" XYZ="104.3259, -21.77466, 171.0078" QuestId="66624" StepId="1">
-									<HotSpots>
-										<HotSpot XYZ="84.90596, -20.37475, 175.783" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="105" Weight="4000" /> <!-- Ixali Fogcaller -->
-										<TargetMob Id="1946" Weight="3000" /> <!-- Scout Wolf -->
-										<TargetMob Id="104" Weight="2000" /> <!-- Ixali Swiftbeak -->
-										<TargetMob Id="2149" Weight="1000" /> <!-- Ixali Sabreur -->
-									</TargetMobs>
-								</ExtendedDuty>
+							  <UserDialog QuestId="66624" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Doing It the Bard Way manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(66624) == 255">
 								<If Condition="not IsOnMap(153)">
@@ -697,7 +616,7 @@
 										<GetTo ZoneId="138" XYZ="-153.2514, -22.90211, 39.08057" />
 									</If>
 									<NoCombatMoveTo Name="Frayed Sack" XYZ="-153.2514, -22.90211, 39.08057" />
-									<ClimbHill Name="Coral" Start="-153.2514, -22.90211, 39.08057" End="-158.3203, -21.86581, 41.20146" />
+									<ClimbHill Start="-153.2514, -22.90211, 39.08057" End="-158.3203, -21.86581, 41.20146" />
 									<UseObject NpcId="2002527" XYZ="-168.2918, -21.5, 44.14429" Radius="10" UseTimes="1" QuestId="66625" StepId="1" />
 								</While>
 								<If Condition="not IsTodoChecked(66625, 1, 2)">
@@ -741,23 +660,7 @@
 						</If>
 						<If Condition="HasQuest(66626)">
 							<If Condition="GetQuestStep(66626) == 1">
-								<If Condition="not IsOnMap(155)">
-									<GetTo ZoneId="155" XYZ="72.09875, 227.1915, 380.8499" />
-								</If>
-								<NoCombatMoveTo Name="Destination" XYZ="72.09875, 227.1915, 380.8499" />
-								<Dismount />
-								<ExtendedDuty InteractNpcId="2002373" XYZ="72.09875, 227.1915, 380.8499" QuestId="66626" StepId="1">
-									<HotSpots>
-										<HotSpot XYZ="72.09875, 227.1915, 380.8499" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="653" Weight="5000" /> <!-- Snow Wolf -->
-										<TargetMob Id="1901" Weight="4000" /> <!-- Yotoli Hueloc the Austere -->
-										<TargetMob Id="104" Weight="3000" /> <!-- Ixali Swiftbeak -->
-										<TargetMob Id="103" Weight="2000" /> <!-- Ixali Boldwing -->
-										<TargetMob Id="436" Weight="1000" /> <!-- Ixali Windtalon -->
-									</TargetMobs>
-								</ExtendedDuty>
+							  <UserDialog QuestId="66626" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Requiem for the Fallen manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(66626) == 255">
 								<If Condition="not IsOnMap(155)">
@@ -796,7 +699,7 @@
 									<GetTo ZoneId="132" XYZ="232.0438, 1.999974, 45.57861" />
 								</If>
 								<If Condition="not IsOnMap(204)">
-									<UseTransport Name="Gods' Quiver Bow" InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
+									<UseTransport InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
 								</If>
 								<MoveTo Name="Jehantel" XYZ="1.235901, 0.5000253, -1.083435" />
 								<LLTalkTo NpcId="1014203" XYZ="1.235901, 0.5000253, -1.083435" QuestId="67249" StepId="2" />
@@ -806,7 +709,7 @@
 									<GetTo ZoneId="132" XYZ="232.0438, 1.999974, 45.57861" />
 								</If>
 								<If Condition="not IsOnMap(204)">
-									<UseTransport Name="Gods' Quiver Bow" InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
+									<UseTransport InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
 								</If>
 								<MoveTo Name="Jehantel" XYZ="1.235901, 0.5000253, -1.083435" />
 								<LLTalkTo NpcId="1014203" XYZ="1.235901, 0.5000253, -1.083435" QuestId="67249" StepId="3" />
@@ -993,21 +896,7 @@
 						</If>
 						<If Condition="HasQuest(67252)">
 							<If Condition="GetQuestStep(67252) == 1">
-								<If Condition="not IsOnMap(398)">
-									<GetTo ZoneId="398" XYZ="218.4329, -104.7503, 592.0042" />
-								</If>
-								<NoCombatMoveTo Name="Sanson" XYZ="218.4329, -104.7503, 592.0042" />
-								<SimpleDuty InteractNpcId="1014248" XYZ="218.4329, -104.7503, 592.0042" QuestId="67252" StepId="1">
-									<HotSpots>
-										<HotSpot XYZ="287.892, -94.5907, 606.653" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="4319" Weight="4000" /> <!-- Reinforcement Steeldrone -->
-										<TargetMob Id="4316" Weight="3000" /> <!-- Gnath Low Patron -->
-										<TargetMob Id="4318" Weight="2000" /> <!-- Patronguard Firedrone -->
-										<TargetMob Id="4317" Weight="1000" /> <!-- Patronguard Steeldrone -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="67252" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for When Gnaths Cry manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(67252) == 2">
 								<If Condition="not IsOnMap(398)">
@@ -1278,17 +1167,7 @@
 								<LLTalkTo NpcId="1022520" XYZ="-610.956, 125.9273, -424.5823" QuestId="68428" StepId="2" />
 							</If>
 							<If Condition="GetQuestStep(68428) == 3">
-                    			<GetTo ZoneId="612" XYZ="214.8622, 45.93671, -360.6165" /> <!-- Guydelot -->
-								<SimpleDuty InteractNpcId="1022522" XYZ="214.8622, 45.93671, -360.6165" QuestId="68428" StepId="3">
-									<HotSpots>
-										<HotSpot XYZ="190.0285, 44.22522, -328.5953" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="6688" Weight="3000" /> <!-- Old Guard Bow -->
-										<TargetMob Id="6687" Weight="2000" /> <!-- Old Guard Spear -->
-										<TargetMob Id="6686" Weight="1000" /> <!-- Nourval of the Branching Path -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="68428" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for One Autumn's Secret manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(68428) == 4">
 								<WaitWhile Condition="GetQuestStep(68428) == 4" />
@@ -1362,19 +1241,7 @@
 								<LLTalkTo NpcId="1000168" XYZ="-75.48645, -0.5013741, -5.081299" QuestId="68430" StepId="2" />
 							</If>
 							<If Condition="GetQuestStep(68430) == 3">
-                    			<GetTo ZoneId="154" XYZ="-248.5237, -75.63651, 426.9015" /> <!-- Guydelot -->
-								<SimpleDuty InteractNpcId="1022529" XYZ="-248.5237, -75.63651, 426.9015" QuestId="68430" StepId="3">
-									<HotSpots>
-										<HotSpot XYZ="-271.5597, 10.421, 31.86492" Radius="90" />
-									</HotSpots>
-									<TargetMobs>
-										<TargetMob Id="6689" Weight="5000" /> <!-- Binding -->
-										<TargetMob Id="6685" Weight="4000" /> <!-- Old Guard Staff -->
-										<TargetMob Id="6688" Weight="3000" /> <!-- Old Guard Bow -->
-										<TargetMob Id="6687" Weight="2000" /> <!-- Old Guard Spear -->
-										<TargetMob Id="6686" Weight="1000" /> <!-- Nourval of the Branching Path -->
-									</TargetMobs>
-								</SimpleDuty>
+							  <UserDialog QuestId="68430" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Sweet Dreams Are Made of Peace manually, then restart this profile." />
 							</If>
 							<If Condition="GetQuestStep(68430) == 4">
 								<WaitWhile Condition="GetQuestStep(68430) == 4" />
@@ -1394,11 +1261,11 @@
 						</If>
 					</If>
 				</If>
-				
+
 			</If>
-			
+
 		</If>
-		
+
 		<ChangeClass Job="Machinist" />
 		<WaitTimer WaitTime="2"/>
 		<If Condition="ClassName == ClassJobType.Machinist">
@@ -1422,25 +1289,7 @@
 					</If>
 					<If Condition="HasQuest(67233)">
 						<If Condition="GetQuestStep(67233) == 1">
-							<If Condition="not IsOnMap(180)">
-								<GetTo ZoneId="180" XYZ="-230.3044, 63.88775, -257.4655" />
-							</If>
-							<NoCombatMoveTo Name="Rostnsthal" XYZ="-230.3044, 63.88775, -257.4655" />
-							<SimpleDuty InteractNpcId="1014742" XYZ="-230.3044, 63.88775, -257.4655" IgnoreNpcIds="106" QuestId="67233" StepId="1">
-								<HotSpots>
-									<HotSpot XYZ="-326.3487, 50.94748, -293.0001" Radius="90" /> <!-- Basalt Golems -->
-									<HotSpot XYZ="-311.4613, 63.40054, -325.6452" Radius="90" /> <!-- Training Incendiaries -->
-									<HotSpot XYZ="-302.0219, 32.44505, -438.1323" Radius="90" /> <!-- Docile Miacids & Docile Tigers -->
-									<HotSpot XYZ="-292.2504, 4.416262, -591.8564" Radius="20" /> <!-- Rostnsthal the Reborn -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4196" /> <!-- Docile Tiger -->
-									<TargetMob Id="4195" /> <!-- Docile Miacid -->
-									<TargetMob Id="4194" /> <!-- Training Incendiary -->
-									<TargetMob Id="4192" /> <!-- Rostnsthal the Reborn -->
-									<TargetMob Id="365" /> <!-- Basalt Golem -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="67233" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Master of Marksmanship manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67233) == 255">
 							<If Condition="not IsOnMap(418)">
@@ -1472,7 +1321,7 @@
 								<GetTo ZoneId="137" XYZ="-205.829, 45.80396, 517.2045" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Rostnsthal" XYZ="-205.829, 45.80396, 517.2045" />
 							<LLTalkTo NpcId="1014745" XYZ="-205.829, 45.80396, 517.2045" QuestId="67234" StepId="1" />
@@ -1482,7 +1331,7 @@
 								<GetTo ZoneId="137" XYZ="-233.5089, 44.33062, 519.0966" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Stephanivien" XYZ="-233.5089, 44.33062, 519.0966" />
 							<LLTalkTo NpcId="1014748" XYZ="-233.5089, 44.33062, 519.0966" QuestId="67234" StepId="2" />
@@ -1493,7 +1342,7 @@
 								<GetTo ZoneId="137" XYZ="-234.0276, 44.33062, 539.8184" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Joye" XYZ="-234.0276, 44.33062, 539.8184" />
 							<LLTalkTo NpcId="1014749" XYZ="-234.0276, 44.33062, 539.8184" QuestId="67234" StepId="3" />
@@ -1504,7 +1353,7 @@
 								<GetTo ZoneId="137" XYZ="-205.829, 45.80396, 517.2045" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Rostnsthal" XYZ="-205.829, 45.80396, 517.2045" />
 							<LLTalkTo NpcId="1014745" XYZ="-205.829, 45.80396, 517.2045" QuestId="67234" StepId="4" />
@@ -1515,7 +1364,7 @@
 								<GetTo ZoneId="137" XYZ="-205.829, 45.80396, 517.2045" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Rostnsthal" XYZ="-205.829, 45.80396, 517.2045" />
 							<LLTalkTo NpcId="1014745" XYZ="-205.829, 45.80396, 517.2045" QuestId="67234" StepId="5" />
@@ -1525,7 +1374,7 @@
 								<GetTo ZoneId="137" XYZ="-233.5089, 44.33062, 519.0966" />
 							</If>
 							<If Condition="IsOnMap(137) and (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
+								<UseTransport InteractDistance="3.0" NpcId="1003588" XYZ="344.6859, 31.88946, 89.37195" />
 							</If>
 							<NoCombatMoveTo Name="Stephanivien" XYZ="-233.5089, 44.33062, 519.0966" />
 							<LLHandOver ItemId="2001814" QuestId="67234" StepId="6" NpcId="1014748" XYZ="-233.5089, 44.33062, 519.0966" />
@@ -1592,11 +1441,11 @@
 								<GetTo ZoneId="418" XYZ="-155.5963, 16.97958, -38.37653" />
 							</If>
 							<NoCombatMoveTo Name="Sharp-eyed Loiterer" XYZ="-155.5963, 16.97958, -38.37653" />
-							<LLUseSpell SpellId="2872" NpcId="1014752" XYZ="-155.5963, 16.97958, -38.37653" UseTimes="1" QuestId="67236" StepId="2" />
+							<LLUseSpell SpellId="2872" NpcId="1014752" XYZ="-155.5963, 16.97958, -38.37653" QuestId="67236" StepId="2" />
 							<MoveTo Name="Squinty-eyed Loiterer" XYZ="52.99451, 24.07172, -25.07062" />
-							<LLUseSpell SpellId="2872" NpcId="1014753" XYZ="52.99451, 24.07172, -25.07062" UseTimes="1" QuestId="67236" StepId="2" />
+							<LLUseSpell SpellId="2872" NpcId="1014753" XYZ="52.99451, 24.07172, -25.07062" QuestId="67236" StepId="2" />
 							<MoveTo Name="Shifty-eyed Loiterer" XYZ="114.1832, -7.146736, 83.66516" />
-							<LLUseSpell SpellId="2872" NpcId="1014754" XYZ="114.1832, -7.146736, 83.66516" UseTimes="1" QuestId="67236" StepId="2" />
+							<LLUseSpell SpellId="2872" NpcId="1014754" XYZ="114.1832, -7.146736, 83.66516" QuestId="67236" StepId="2" />
 						</While>
 						<If Condition="GetQuestStep(67236) == 3">
 							<If Condition="not IsOnMap(418)">
@@ -1606,21 +1455,7 @@
 							<LLTalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="67236" StepId="3" />
 						</If>
 						<If Condition="GetQuestStep(67236) == 4">
-							<If Condition="not IsOnMap(155)">
-								<GetTo ZoneId="155" XYZ="232.6543, 251.8195, 127.2145" />
-							</If>
-							<NoCombatMoveTo Name="Stephanivien" XYZ="232.6543, 251.8195, 127.2145" />
-							<SimpleDuty InteractNpcId="1014760" XYZ="232.6543, 251.8195, 127.2145" QuestId="67236" StepId="4">
-								<HotSpots>
-									<HotSpot XYZ="227.4021, 252.2051, 121.2458" Radius="250" /> <!-- Svara -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4202" Weight="4000" /> <!-- Unstoppable Dragonfly -->
-									<TargetMob Id="4201" Weight="3000" /> <!-- Unstoppable Aevis -->
-									<TargetMob Id="4200" Weight="2000" /> <!-- Unstoppable Wyvern -->
-									<TargetMob Id="1440" Weight="1000" /> <!-- Svara -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="67236" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Securing the Locks manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67236) == 5">
 							<If Condition="not IsOnMap(155)">
@@ -1708,23 +1543,7 @@
 							<LLHandOver ItemId="2001815" QuestId="67238" StepId="3" NpcId="1014770" XYZ="-16.28143, 16.00967, -6.668213" />
 						</If>
 						<If Condition="GetQuestStep(67238) == 4">
-							<If Condition="not IsOnMap(137)">
-								<GetTo ZoneId="137" XYZ="427.0542, 15.1703, 706.7216" />
-							</If>
-							<If Condition="IsOnMap(137) and not (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-								<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003589" XYZ="20.46234, 34.07887, 222.156" />
-							</If>
-							<NoCombatMoveTo Name="Stephanivien" XYZ="427.0542, 15.1703, 706.7216" />
-							<SimpleDuty InteractNpcId="1014772" XYZ="427.0542, 15.1703, 706.7216" QuestId="67238" StepId="4">
-								<HotSpots>
-									<HotSpot XYZ="427.0542, 15.1703, 706.7216" Radius="90" /> <!-- The Thing from the Deep -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4207" Weight="3000" /> <!-- Peckish Bell -->
-									<TargetMob Id="4206" Weight="2000" /> <!-- Peckish Snipper -->
-									<TargetMob Id="4208" Weight="1000" /> <!-- The Thing from the Deep -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="67238" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Blood on the Sands manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67238) == 255">
 							<If Condition="not IsOnMap(418)">
@@ -1770,11 +1589,11 @@
 								<GetTo ZoneId="418" XYZ="-133.8369, 18.94346, -12.1004" />
 							</If>
 							<MoveTo Name="Sharp-eyed Loiterer" XYZ="-133.8369, 18.94346, -12.1004" />
-							<LLUseSpell SpellId="2872" NpcId="1014777" XYZ="-133.8369, 18.94346, -12.1004" UseTimes="1" QuestId="67239" StepId="3" />
+							<LLUseSpell SpellId="2872" NpcId="1014777" XYZ="-133.8369, 18.94346, -12.1004" QuestId="67239" StepId="3" />
 							<MoveTo Name="Shifty-eyed Loiterer" XYZ="-94.31604, 19.0083, -16.495" />
-							<LLUseSpell SpellId="2872" NpcId="1014779" XYZ="-94.31604, 19.0083, -16.495" UseTimes="1" QuestId="67239" StepId="3" />
+							<LLUseSpell SpellId="2872" NpcId="1014779" XYZ="-94.31604, 19.0083, -16.495" QuestId="67239" StepId="3" />
 							<MoveTo Name="Squinty-eyed Loiterer" XYZ="-160.3571, 26.37823, -88.9754" />
-							<LLUseSpell SpellId="2872" NpcId="1014778" XYZ="-160.3571, 26.37823, -88.9754" UseTimes="1" QuestId="67239" StepId="3" />
+							<LLUseSpell SpellId="2872" NpcId="1014778" XYZ="-160.3571, 26.37823, -88.9754" QuestId="67239" StepId="3" />
 						</While>
 						<If Condition="GetQuestStep(67239) == 4">
 							<If Condition="not IsOnMap(418)">
@@ -1823,29 +1642,7 @@
 							<LLTalkTo NpcId="1014784" XYZ="224.2924, 302, -276.8445" QuestId="67240" StepId="1" />
 						</If>
 						<If Condition="GetQuestStep(67240) == 2">
-							<If Condition="not IsOnMap(155)">
-								<GetTo ZoneId="155" XYZ="224.2924, 302, -276.8445" />
-							</If>
-							<NoCombatMoveTo Name="Stephanivien" XYZ="224.2924, 302, -276.8445" />
-							<ExtendedDuty InteractNpcId="1014784" XYZ="224.2924, 302, -276.8445" QuestId="67240" StepId="2">
-								<HotSpots>
-									<HotSpot XYZ="224.9279, 302.0623, -289.6067" Radius="90" /> <!-- Black Standard -->
-									<HotSpot XYZ="223.1152, 302.4795, -166.6133" Radius="90" /> <!-- Crimson Standard -->
-									<HotSpot XYZ="269.8252, 302.9373, -190.8752" Radius="90" /> <!-- Ambush Site -->
-									<HotSpot XYZ="215.0148, 311.9706, -233.4478" Radius="90" /> <!-- Signal Mortar -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4213" Weight="9000" /> <!-- House Durendaire Chirurgeon -->
-									<TargetMob Id="4217" Weight="8000" /> <!-- House Dzemael Archer -->
-									<TargetMob Id="4214" Weight="7000" /> <!-- House Durendaire Banneret -->
-									<TargetMob Id="4216" Weight="6000" /> <!-- House Dzemael Banneret -->
-									<TargetMob Id="2086" Weight="5000" /> <!-- House Durendaire Knight -->
-									<TargetMob Id="4218" Weight="4000" /> <!-- House Dzemael Knight -->
-									<TargetMob Id="4219" Weight="3000" /> <!-- Hardheel Marcheterre -->
-									<TargetMob Id="4215" Weight="2000" /> <!-- Rochedalaix of the Van -->
-									<TargetMob Id="4211" Weight="1000" /> <!-- Crimson Standard -->
-								</TargetMobs>
-							</ExtendedDuty>
+						  <UserDialog QuestId="67240" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Power of a Tourney manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67240) == 3">
 							<If Condition="not IsOnMap(155)">
@@ -2008,20 +1805,7 @@
 							<LLUseSpell SpellId="2872" NpcId="1014810" XYZ="117.174, -22.01733, 32.79163" QuestId="67243" StepId="3" />
 						</If>
 						<If Condition="GetQuestStep(67243) == 4">
-							<If Condition="not IsOnMap(397)">
-								<GetTo ZoneId="397" XYZ="319.6917, 161.108, 147.4479" />
-							</If>
-							<NoCombatMoveTo Name="Rostnsthal" XYZ="319.6917, 161.108, 147.4479" />
-							<SimpleDuty InteractNpcId="1014811" XYZ="319.6917, 161.108, 147.4479" QuestId="67243" StepId="4">
-								<HotSpots>
-									<HotSpot XYZ="342.5803, 161.108, 86.93054" Radius="90" /> <!-- Black Iron Bridge -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4220" Weight="3000" /> <!-- Assault Aevis -->
-									<TargetMob Id="4221" Weight="2000" /> <!-- Assault Biast -->
-									<TargetMob Id="4222" Weight="1000" /> <!-- Assault Dragon -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="67243" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Joye-ful Reunion manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67243) == 5">
 							<If Condition="not IsOnMap(397)">
@@ -2138,7 +1922,7 @@
 								<GetTo ZoneId="419" XYZ="147.3258, -12.63491, -12.40564" />
 							</If>
 							<If Condition="IsOnMap(419)">
-								<UseTransport Name="L'khonebb" InteractDistance="3.0" NpcId="1011212" XYZ="147.3258, -12.63491, -12.40564" />
+								<UseTransport InteractDistance="3.0" NpcId="1011212" XYZ="147.3258, -12.63491, -12.40564" />
 							</If>
 							<NoCombatMoveTo Name="Locked Basket" XYZ="305.0736, 71.06128, -413.4432" />
 							<UseObject NpcIds="2006274,2006275" QuestId="67246" StepId="2">
@@ -2241,21 +2025,7 @@
 							<LLTalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="67248" StepId="2" />
 						</If>
 						<If Condition="GetQuestStep(67248) == 3">
-							<If Condition="not IsOnMap(397)">
-								<GetTo ZoneId="397" XYZ="-631.281, 96.94948, -461.6312" />
-							</If>
-							<NoCombatMoveTo Name="Stephanivien" XYZ="-631.281, 96.94948, -461.6312" />
-							<SimpleDuty InteractNpcId="1014841" XYZ="-631.281, 96.94948, -461.6312" QuestId="67248" StepId="3">
-								<HotSpots>
-									<HotSpot XYZ="-643.6691, 97.27626, -453.7558" Radius="90" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="4225" Weight="4000" /> <!-- Assault Dragonfly -->
-									<TargetMob Id="4220" Weight="3000" /> <!-- Assault Aevis -->
-									<TargetMob Id="3339" Weight="2000" /> <!-- Assault Wyvern -->
-									<TargetMob Id="4224" Weight="1000" /> <!-- Veri Selen -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="67248" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Rise of the Machinists manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(67248) == 255">
 							<If Condition="not IsOnMap(418)">
@@ -2356,17 +2126,7 @@
 							<LLTalkTo NpcId="1022157" XYZ="-323.9643, 239.9684, 372.9152" QuestId="68443" StepId="1" />
 						</If>
 						<If Condition="GetQuestStep(68443) == 2">
-                    		<GetTo ZoneId="155" XYZ="-395.9564, 240.1496, 340.5966" /> <!-- Symme -->
-							<SimpleDuty InteractNpcId="1022163" XYZ="-395.9564, 240.1496, 340.5966" QuestId="68443" StepId="2">
-								<HotSpots>
-									<HotSpot XYZ="-398.5793, 234.0653, 323.0976" Radius="90" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="6365" Weight="3000" /> <!-- Bandit Musketman -->
-									<TargetMob Id="6364" Weight="2000" /> <!-- Bandit Axeman -->
-									<TargetMob Id="6366" Weight="1000" /> <!-- Battle Torama -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="68443" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Release the Hounds manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(68443) == 4">
 							<GetTo ZoneId="155" XYZ="-385.3666, 232.2334, 314.6563" /> <!-- Rostnsthal -->
@@ -2436,20 +2196,7 @@
 							<LLTalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="68445" StepId="1" />
 						</If>
 						<If Condition="GetQuestStep(68445) == 2">
-                    		<GetTo ZoneId="418" XYZ="12.31396, -12.02088, 40.26843" /> <!-- Hilda -->
-							<SimpleDuty InteractNpcId="1012251" XYZ="12.31396, -12.02088, 40.26843" QuestId="68445" StepId="2">
-								<HotSpots>
-									<HotSpot XYZ="101.2243, -20.02087, 68.80534" Radius="90" />
-									<HotSpot XYZ="19.16391, 1.268871, 97.71813" Radius="90" /> <!-- Baroness Melisie -->
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="6374" Weight="5000" /> <!-- Dragonfire -->
-									<TargetMob Id="6370" Weight="4000" /> <!-- Turned Inquisitor -->
-									<TargetMob Id="6372" Weight="3000" /> <!-- Turned Knight -->
-									<TargetMob Id="6371" Weight="2000" /> <!-- High-handed Knight -->
-									<TargetMob Id="6373" Weight="1000" /> <!-- Baroness Melisie -->
-								</TargetMobs>
-							</SimpleDuty>
+						  <UserDialog QuestId="68445" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Mongrel and the Knight manually, then restart this profile." />
 						</If>
 						<If Condition="GetQuestStep(68445) == 255">
 							<GetTo ZoneId="418" XYZ="12.31396, -12.02088, 40.26843" /> <!-- Hilda -->
@@ -2460,13 +2207,13 @@
 			</If>
 
 		</If>
-		
+
 		<ChangeClass Job="Dancer" />
 		<WaitTimer WaitTime="2"/>
 		<If Condition="ClassName == ClassJobType.Dancer">
-		
+
 			<!-- Gamboling for Gil (Level 60) -->
-			
+
 			<If Condition="IsQuestCompleted(68785) and not HasQuest(68786) and not IsQuestCompleted(68786)">
 				<GetTo ZoneId="129" XYZ="-105.0505, 5.999999, 195.252"/>
 				<If Condition="IsQuestAcceptQualified(68786)">
@@ -2489,9 +2236,9 @@
 				</If>
 				<TurnIn QuestId="68786" NpcId="1028735" XYZ="480.186, 16.4324, 447.8064"/>
 			</If>
-			
+
 			<!-- A Soirée in the Sultanate (Level 63) -->
-			
+
 			<If Condition="IsQuestCompleted(68786) and not HasQuest(68787) and not IsQuestCompleted(68787)">
 				<GetTo ZoneId="137" XYZ="480.4153, 16.41967, 449.8261"/>
 				<If Condition="IsQuestAcceptQualified(68787)">
@@ -2619,9 +2366,9 @@
 				<GetTo ZoneId="132" XYZ="-57.63911, -2.851751, 26.76148"/>
 				<TurnIn QuestId="68789" NpcId="1028757" XYZ="-58.2132, -2.844746, 28.91589"/>
 			</If>
-			
+
 			<!-- Save the Last Dance for Me (Level 70) -->
-			
+
 			<If Condition="IsQuestCompleted(68789) and not HasQuest(68790) and not IsQuestCompleted(68790)">
 				<GetTo ZoneId="132" XYZ="-59.49594, -2.80911, 26.05278"/>
 				<If Condition="IsQuestAcceptQualified(68790)">
@@ -2651,8 +2398,7 @@
 				<TurnIn QuestId="68790" NpcId="1028792" XYZ="-104.6312, 6, 197.4364"/>
 			</If>
 		</If>
-	
-	
+
 	</Order>
 	<CodeChunks>
 		<CodeChunk Name="Announce_Manual_Completion">
@@ -2664,7 +2410,7 @@
 		<CodeChunk Name="68785">
 			<![CDATA[
 				await Coroutine.Sleep(5000);
-				
+
 				var _weaponSlot = InventoryManager.GetBagByInventoryBagId(ff14bot.Enums.InventoryBagId.EquippedItems)[ff14bot.Enums.EquipmentSlot.MainHand];
 				var _crystalSlot = InventoryManager.GetBagByInventoryBagId(ff14bot.Enums.InventoryBagId.EquippedItems)[ff14bot.Enums.EquipmentSlot.SoulCrystal];
 
@@ -2676,10 +2422,10 @@
 					item.UseItem();
 					await Coroutine.Wait(6000, () => !Core.Me.IsCasting);
 				  }
-				  
+
 				  if (item.RawItemId == 27358) {  item.Move(_weaponSlot);  }
 				}
-				
+
 				foreach(var item in InventoryManager.FilledInventoryAndArmory) {  if (item.RawItemId == 25217) {  item.Move(_crystalSlot);  }  }
 
 				await Coroutine.Sleep(1000);

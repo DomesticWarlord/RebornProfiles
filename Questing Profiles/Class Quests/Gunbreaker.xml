@@ -93,33 +93,9 @@
 				<GetTo ZoneId="133" XYZ="-92.93575, 7.083286, -131.2883" />
 				<TalkTo NpcId="1029041" XYZ="-93.98035, 7.111186, -131.3345" QuestId="68798" StepId="4" />
 			</If>
-			<While Condition="GetQuestStep(68798) == 5">
-				<GetTo ZoneId="133" XYZ="72.5507, 13.99131, -269.2406" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1029089" XYZ="72.5507, 13.99131, -269.2406" QuestId="68798" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-25.43794, 10, -254.2919" Radius="90" />
-						<HotSpot XYZ="-50.4933, 10.77688, -224.6821" Radius="90" />
-						<HotSpot XYZ="-55.58307, 6.965093, -140.1326" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject NpcId="2010642" />
-						<InteractObject NpcId="2010643" />
-						<InteractObject NpcId="2010644" />
-						<InteractObject NpcId="2010645" />
-						<InteractObject NpcId="2010646" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="8863" Weight="2000" />
-						<TargetMob Id="8862" Weight="2000" />
-						<TargetMob Id="8861" Weight="2000" />
-						<TargetMob Id="8860" Weight="2000" />
-						<TargetMob Id="8858" Weight="3000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-			</While>
+			<If Condition="GetQuestStep(68798) == 5">
+			  <UserDialog QuestId="68798" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Hired Gunblades manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(68798) == 6">
 				<WaitWhile Condition="not GetQuestStep(68798) == 7" />
 			</If>
@@ -309,18 +285,7 @@
 				<TalkTo NpcId="1029120" XYZ="-56.01587, 15.14058, -35.32471" QuestId="68802" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(68802) == 2">
-				<GetTo ZoneId="397" XYZ="-266.0908, 92.17725, -500.3852" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1029121" XYZ="-266.4378, 92.16852, -501.854" QuestId="68802" StepId="2">
-					<HotSpots>
-						<Hotspot Radius="90" XYZ="-266.9453, 92.08987, -510.0175" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="8872" Weight="1" /> <!-- Vitus quo Messalla -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68802" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Steel against Steel manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68802) == 3">
 				<WaitWhile Condition="not GetQuestStep(68802) == 4" />

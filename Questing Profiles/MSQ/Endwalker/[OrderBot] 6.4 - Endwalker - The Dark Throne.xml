@@ -162,12 +162,16 @@
         <If condition="not IsTodoChecked(70274, 3, 1)">
           <If Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 0">
             <MoveTo XYZ="-7.652312, 3, 40.09851" />
-            <TalkTo NpcId="1045493" XYZ="-10.63556, 3, 42.4353" Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 0" />
+            <If Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 0">
+              <TalkTo NpcId="1045493" XYZ="-10.63556, 3, 42.4353" />
+            </If>
           </If>
           <If Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 1">
             <MoveTo XYZ="32.30928, 3, -0.5853706" />
             <MoveTo XYZ="41.14283, 3.114543, -1.447258" usemesh="false" />
-            <TalkTo NpcId="1045492" XYZ="42.4353, 3.127066, -9.353821" Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 1" />
+            <If Condition="GetQuestById(70274).GetTodoArgs(3, 1).Item1 == 1">
+              <TalkTo NpcId="1045492" XYZ="42.4353, 3.127066, -9.353821" />
+            </If>
           </If>
         </If>
       </While>

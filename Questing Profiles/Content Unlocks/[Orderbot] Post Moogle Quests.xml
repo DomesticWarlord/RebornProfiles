@@ -405,7 +405,9 @@ Modified for LisbethTravel suport by DomesticWarlord
     <!-- Sudul Eht Nioj -->
     <If Condition="IsQuestCompleted(67107) and not IsQuestCompleted(65572) and not HasQuest(65572)">
       <GetTo ZoneId="129" XYZ="-39.10895, 20, 5.416931" />
-      <PickupQuest NpcId="1009153" QuestId="65572" XYZ="-39.10895, 20, 5.416931" />
+      <If Condition="IsQuestAcceptQualified(65572)">
+        <PickupQuest NpcId="1009153" QuestId="65572" XYZ="-39.10895, 20, 5.416931" />
+      </If>
     </If>
     <If Condition="HasQuest(65572) and not IsQuestCompleted(65572) and GetQuestStep(65572) == 1">
       <LisbethTravel ZoneId="131" XYZ="-89.82996, 5.200003, 45.42603" />
@@ -987,7 +989,7 @@ Modified for LisbethTravel suport by DomesticWarlord
     </If>
     <If Condition="HasQuest(66740) and not IsQuestCompleted(66740) and GetQuestStep(66740) == 255">
       <LisbethTravel ZoneId="146" XYZ="4.483184, 7.274037, 885.5565" />
-      <TurnIn QuestId="66740" NpcId="1005710" XYZ="4.483184, 7.274037, 885.5565" DialogOption="1" />
+      <TurnIn QuestId="66740" NpcId="1005710" XYZ="4.483184, 7.274037, 885.5565" />
     </If>
     <!-- Blues on Emerald Avenue -->
     <If Condition="IsQuestCompleted(66032) and IsQuestCompleted(66740) and not IsQuestCompleted(65776) and not HasQuest(65776)">

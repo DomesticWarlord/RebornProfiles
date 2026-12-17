@@ -39,14 +39,14 @@
 			<BotSettings AutoEquip="1" />
 			<MoveTo XYZ="225.7066, 39.96008, -168.2137" />
 			<MoveTo XYZ="225.6939, 40.27448, -157.4729" usemesh="false" />
-			<MoveTo XYZ="179.2332,33.91116,-25.2256" distnace="2"/>
+			<MoveTo XYZ="179.2332,33.91116,-25.2256" Distance="2"/>
 			<While condition="GameObjectManager.GetObjectByNPCId(2004406).IsTargetable">
 				<RunCode name="DraingagePump"/>
 			</While>
 			<MoveTo XYZ="182.6627, 30.2786, -30.46296" />
-			<MoveTo XYZ="163.4558, 22.13058, -34.19897" usemesh="false" distnace="1"/>
-			<MoveTo XYZ="152.7281, 14.41547, -56.21426" usemesh="false" distnace="1"/>
-			<MoveTo XYZ="161.1074, 13.98183, -67.9099" usemesh="false" distnace="1"/>
+			<MoveTo XYZ="163.4558, 22.13058, -34.19897" usemesh="false" Distance="1"/>
+			<MoveTo XYZ="152.7281, 14.41547, -56.21426" usemesh="false" Distance="1"/>
+			<MoveTo XYZ="161.1074, 13.98183, -67.9099" usemesh="false" Distance="1"/>
 			<Grind GrindRef="FirstBoss" While="GetInstanceTodo(0) == 0"/> <!-- Fight First Boss -->
 			<If Condition="&openchest; == 1">
 				<LLOpenChest/>
@@ -100,7 +100,10 @@
 			<EquipAnima />
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="5" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>		
 		</If>		
 	</If>

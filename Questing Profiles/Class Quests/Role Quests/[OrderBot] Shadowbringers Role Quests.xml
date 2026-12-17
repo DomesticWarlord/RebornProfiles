@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   Profile: Shadowbringers Role Quests
   Authors: TuckMeIntoBread, Sodimm
@@ -183,9 +183,8 @@
         <TurnIn QuestId="68784" NpcId="1029889" XYZ="-35.38574, 3.999817, 251.7585"/>
       </If>
     </If>
-	<LLoadProfile Path="[OrderBot] ShB MSQ Automation.xml"/>
 
-<If Condition="ClassName == ClassJobType.Astrologian or ClassName == ClassJobType.Scholar or ClassName == ClassJobType.WhiteMage">
+<If Condition="ClassName == ClassJobType.Astrologian or ClassName == ClassJobType.Scholar or ClassName == ClassJobType.WhiteMage or ClassName == ClassJobType.Sage">
       <!-- Traditions and Travails (Level 70) -->
       <If Condition="IsQuestCompleted(68837) and not HasQuest(68803) and not IsQuestCompleted(68803)">
         <GetTo ZoneId="819" XYZ="-28.17271, 3.999817, 208.737"/>
@@ -243,63 +242,67 @@
         <TurnIn QuestId="68804" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878"/>
       </If>
       <!-- The Scientific Method (Level 74) -->
-      <If Condition="IsQuestCompleted(68804) and not HasQuest(68805) and not IsQuestCompleted(68805)">
-        <GetTo ZoneId="819" XYZ="-26.94378, 3.999816, 208.3942"/>
-        <If Condition="IsQuestAcceptQualified(68805)">
-          <PickupQuest QuestId="68805" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878"/>
+      <If Condition="IsQuestCompleted(68804) and not IsQuestCompleted(68805)">
+        <!-- Installed Global Quest/Level destinations corroborate GetTo travel; one eligibility guard avoids stale flight-only zone skips. -->
+        <If Condition="not HasQuest(68805)">
+          <GetTo ZoneId="819" XYZ="-26.94378, 3.999816, 208.3942" />
+          <If Condition="IsQuestAcceptQualified(68805)">
+            <PickupQuest QuestId="68805" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878" />
+          </If>
         </If>
-      </If>
-      <If Condition="HasQuest(68805) and not IsQuestCompleted(68805) and GetQuestStep(68805) == 1">
-        <GetTo ZoneId="815" XYZ="279.0876, 1.468583, -281.0139"/>
-        <TalkTo NpcId="1030012" XYZ="279.469, 1.468583, -281.941" QuestId="68805" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(68805) and not IsQuestCompleted(68805) and GetQuestStep(68805) == 2">
-        <If Condition="not IsOnMap(815)">
-          <GetTo ZoneId="815" XYZ="279.6543, 1.468583, -281.9188"/>
+        <If Condition="GetQuestStep(68805) == 1">
+          <GetTo ZoneId="815" XYZ="279.0876, 1.468583, -281.0139" />
+          <TalkTo NpcId="1030012" XYZ="279.469, 1.468583, -281.941" QuestId="68805" StepId="1" />
         </If>
-        <SoTalkTo NpcId="2010002" XYZ="279.652, 1.480042, -282.7345" QuestId="68805" StepId="2"/>
-      </If>
-      <If Condition="HasQuest(68805) and not IsQuestCompleted(68805) and GetQuestStep(68805) == 3">
-        <GetTo ZoneId="815" XYZ="611.7606, -25.61533, -37.19881"/>
-        <TalkTo NpcId="1030013" XYZ="612.3292, -25.65553, -36.66742" QuestId="68805" StepId="3"/>
-      </If>
-      <If Condition="HasQuest(68805) and not IsQuestCompleted(68805) and GetQuestStep(68805) == 4">
-        <If Condition="not IsOnMap(815)">
-          <GetTo ZoneId="815" XYZ="611.7606, -25.61533, -37.19881"/>
+        <If Condition="GetQuestStep(68805) == 2">
+          <GetTo ZoneId="815" XYZ="279.6543, 1.468583, -281.9188" />
+          <TalkTo NpcId="2010002" XYZ="279.652, 1.480042, -282.7345" QuestId="68805" StepId="2" />
         </If>
-        <UseObject NpcId="1030014" XYZ="614.4655, -25.7535, -35.6604" QuestId="68805" StepId="4"/>
-      </If>
-      <If Condition="HasQuest(68805) and not IsQuestCompleted(68805) and GetQuestStep(68805) == 255">
-        <GetTo ZoneId="819" XYZ="-27.20345, 3.999817, 208.6437"/>
-        <TurnIn QuestId="68805" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878"/>
+        <If Condition="GetQuestStep(68805) == 3">
+          <GetTo ZoneId="815" XYZ="611.7606, -25.61533, -37.19881" />
+          <TalkTo NpcId="1030013" XYZ="612.3292, -25.65553, -36.66742" QuestId="68805" StepId="3" />
+        </If>
+        <If Condition="GetQuestStep(68805) == 4">
+          <GetTo ZoneId="815" XYZ="611.7606, -25.61533, -37.19881" />
+          <UseObject NpcId="1030014" XYZ="614.4655, -25.7535, -35.6604" QuestId="68805" StepId="4" />
+        </If>
+        <If Condition="GetQuestStep(68805) == 255">
+          <GetTo ZoneId="819" XYZ="-27.20345, 3.999817, 208.6437" />
+          <TurnIn QuestId="68805" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878" />
+        </If>
       </If>
       <!-- The Lost and the Found (Level 76) -->
-      <If Condition="IsQuestCompleted(68805) and not HasQuest(68806) and not IsQuestCompleted(68806)">
-        <GetTo ZoneId="819" XYZ="-27.19822, 3.999817, 208.4034"/>
-        <If Condition="IsQuestAcceptQualified(68806)">
-          <PickupQuest QuestId="68806" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878"/>
-        </If>
-      </If>
-      <If Condition="HasQuest(68806) and not IsQuestCompleted(68806) and GetQuestStep(68806) == 1">
-        <GetTo ZoneId="817" XYZ="-84.47305, -19.01985, 309.0489"/>
-        <TalkTo NpcId="1030015" XYZ="-83.05487, -19.06152, 309.8344" QuestId="68806" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(68806) and not IsQuestCompleted(68806) and GetQuestStep(68806) == 2">
-        <GetTo ZoneId="817" XYZ="266.9097, 12.31613, 102.6885"/>
-        <UseObject NpcId="2010003" XYZ="263.9048, 12.4361, 103.9902" QuestId="68806" StepId="2"/>
-      </If>
-      <If Condition="HasQuest(68806) and not IsQuestCompleted(68806) and GetQuestStep(68806) == 3">
-        <GetTo ZoneId="817" XYZ="443.4578, 7.556209, 123.2207"/>
-        <UseObject NpcId="2010004" XYZ="446.0669, 8.041443, 123.0334" QuestId="68806" StepId="3"/>
-      </If>
-      <If Condition="HasQuest(68806) and not IsQuestCompleted(68806) and GetQuestStep(68806) == 4">
-        <GetTo ZoneId="817" XYZ="631.7073, 24.26962, 60.80264"/>
-        <RunCode Name="Announce_Manual_Completion"/>
-      </If>
-      <If Condition="HasQuest(68806) and not IsQuestCompleted(68806) and GetQuestStep(68806) == 255">
-        <GetTo ZoneId="819" XYZ="-27.71555, 3.999817, 208.4834"/>
-        <TurnIn QuestId="68806" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878"/>
-      </If>
+      <If Condition="IsQuestCompleted(68805) and not IsQuestCompleted(68806)">
+            <If Condition="not HasQuest(68806)">
+              <GetTo ZoneId="819" XYZ="-27.19822, 3.999817, 208.4034" />
+              <If Condition="IsQuestAcceptQualified(68806)">
+                <PickupQuest QuestId="68806" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878" />
+              </If>
+            </If>
+            <If Condition="GetQuestStep(68806) == 1">
+              <GetTo ZoneId="817" XYZ="-84.47305, -19.01985, 309.0489" />
+              <TalkTo NpcId="1030015" XYZ="-83.05487, -19.06152, 309.8344" QuestId="68806" StepId="1" />
+            </If>
+            <If Condition="GetQuestStep(68806) == 2">
+              <GetTo ZoneId="817" XYZ="266.9097, 12.31613, 102.6885" />
+              <UseObject NpcId="2010003" XYZ="263.9048, 12.4361, 103.9902" QuestId="68806" StepId="2" />
+            </If>
+            <If Condition="GetQuestStep(68806) == 3">
+              <GetTo ZoneId="817" XYZ="443.4578, 7.556209, 123.2207" />
+              <UseObject NpcId="2010004" XYZ="446.0669, 8.041443, 123.0334" QuestId="68806" StepId="3" />
+            </If>
+            <If Condition="GetQuestStep(68806) == 4">
+              <UserDialog QuestId="68806" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Lost and the Found manually, then restart this profile." />
+            </If>
+            <!-- Post-battle vision and Giott dialogue use event5020000 at sequence5; remain on this quest while that conversation advances. -->
+            <If Condition="GetQuestStep(68806) == 5">
+              <WaitWhile Condition="GetQuestStep(68806) == 5" />
+            </If>
+            <If Condition="GetQuestStep(68806) == 255">
+              <GetTo ZoneId="819" XYZ="-27.71555, 3.999817, 208.4834" />
+              <TurnIn QuestId="68806" NpcId="1031158" XYZ="-26.65753, 3.999815, 209.8878" />
+            </If>
+          </If>
       <!-- Never to Return (Level 78) -->
       <If Condition="IsQuestCompleted(68806) and not HasQuest(68807) and not IsQuestCompleted(68807)">
         <GetTo ZoneId="819" XYZ="-27.71555, 3.999817, 208.4834"/>
@@ -325,38 +328,65 @@
         <TurnIn QuestId="68807" NpcId="1030021" XYZ="-456.6568, 417.1256, -597.1008"/>
       </If>
       <!-- The Soul of Temperance (Level 80) -->
-      <If Condition="IsQuestCompleted(68807) and not HasQuest(68808) and not IsQuestCompleted(68808)">
-        <GetTo ZoneId="814" XYZ="-455.2379, 417.1295, -598.8899"/>
-        <If Condition="IsQuestAcceptQualified(68808)">
-          <PickupQuest QuestId="68808" NpcId="1030021" XYZ="-456.6568, 417.1256, -597.1008"/>
+      <If Condition="IsQuestCompleted(68807) and not IsQuestCompleted(68808)">
+        <If Condition="not HasQuest(68808)">
+          <GetTo ZoneId="814" XYZ="-455.2379, 417.1295, -598.8899" />
+          <If Condition="IsQuestAcceptQualified(68808)">
+            <PickupQuest QuestId="68808" NpcId="1030021" XYZ="-456.6568, 417.1256, -597.1008" />
+          </If>
         </If>
-      </If>
-      <If Condition="HasQuest(68808) and not IsQuestCompleted(68808) and GetQuestStep(68808) == 1">
-        <GetTo ZoneId="814" XYZ="-117.7974, 428.4938, -620.7426"/>
-        <UseObject NpcId="2010006" XYZ="-115.3124, 428.1833, -621.4542" QuestId="68808" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(68808) and not IsQuestCompleted(68808) and GetQuestStep(68808) == 2">
-        <GetTo ZoneId="814" XYZ="19.50833, 349.1784, -252.8697"/>
-        <UseObject NpcId="2010007" XYZ="21.19476, 348.8975, -251.8807" QuestId="68808" StepId="2"/>
-      </If>
-      <If Condition="HasQuest(68808) and not IsQuestCompleted(68808) and GetQuestStep(68808) == 3">
-        <GetTo ZoneId="814" XYZ="-648.6078, 352.3494, -128.8465"/>
-        <RunCode Name="Announce_Manual_Completion"/>
-      </If>
-      <If Condition="HasQuest(68808) and not IsQuestCompleted(68808) and GetQuestStep(68808) == 5">
-        <If Condition="not IsOnMap(814)">
-          <GetTo ZoneId="814" XYZ="-648.6078, 352.3494, -128.8465"/>
+        <If Condition="GetQuestStep(68808) == 1">
+          <GetTo ZoneId="814" XYZ="-117.7974, 428.4938, -620.7426" />
+          <UseObject NpcId="2010006" XYZ="-115.3124, 428.1833, -621.4542" QuestId="68808" StepId="1" />
         </If>
-        <TalkTo NpcId="1030038" XYZ="-650.3547, 352.451, -129.0151" QuestId="68808" StepId="5"/>
-      </If>
-      <If Condition="HasQuest(68808) and not IsQuestCompleted(68808) and GetQuestStep(68808) == 255">
-        <GetTo ZoneId="819" XYZ="-27.27548, 3.999817, 208.967"/>
-        <TurnIn QuestId="68808" NpcId="1030039" XYZ="-26.65753, 3.999815, 209.8878"/>
+        <If Condition="GetQuestStep(68808) == 2">
+          <GetTo ZoneId="814" XYZ="19.50833, 349.1784, -252.8697" />
+          <UseObject NpcId="2010007" XYZ="21.19476, 348.8975, -251.8807" QuestId="68808" StepId="2" />
+        </If>
+        <If Condition="GetQuestStep(68808) == 3">
+          <UserDialog QuestId="68808" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Soul of Temperance manually, then restart this profile." />
+        </If>
+        <If Condition="GetQuestStep(68808) == 4">
+          <!-- Sequence4 has the post-battle vision event5020000; remain scheduled until the conversation at5. -->
+          <WaitWhile Condition="GetQuestStep(68808) == 4" />
+        </If>
+        <If Condition="GetQuestStep(68808) == 5">
+          <GetTo ZoneId="814" XYZ="-648.6078, 352.3494, -128.8465" />
+          <TalkTo NpcId="1030038" XYZ="-650.3547, 352.451, -129.0151" QuestId="68808" StepId="5" />
+        </If>
+        <If Condition="GetQuestStep(68808) == 255">
+          <GetTo ZoneId="819" XYZ="-27.27548, 3.999817, 208.967" />
+          <!-- Reserve inventory space before the quest opens its reward window. -->
+          <If Condition="GetQuestStep(68808) == 255 and InventoryManager.FreeSlots &lt; 3">
+            <If Condition="IsGlobalClient() and IsJapaneseClient()">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に3枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+            </If>
+            <If Condition="IsGlobalClient() and IsFrenchClient()">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 3 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+            </If>
+            <If Condition="IsGlobalClient() and IsGermanClient()">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 3 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+            </If>
+            <If Condition="IsChineseClient() and not IsTCClient()">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 3 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+            </If>
+            <If Condition="IsTCClient()">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 3 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+            </If>
+            <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 3개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+            </If>
+            <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+              <UserDialog QuestId="68808" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 3 inventory slots for the quest reward, then click Continue Profile." />
+            </If>
+            <WaitWhile Condition="GetQuestStep(68808) == 255 and InventoryManager.FreeSlots &lt; 3" />
+          </If>
+          <TurnIn QuestId="68808" NpcId="1030039" XYZ="-26.65753, 3.999815, 209.8878" />
+        </If>
       </If>	  
     </If>
-	<LLoadProfile Path="[OrderBot] ShB MSQ Automation.xml"/>
 
-<If Condition="ClassName == ClassJobType.Monk or ClassName == ClassJobType.Dragoon or ClassName == ClassJobType.Ninja or ClassName == ClassJobType.Samurai or ClassName == ClassJobType.Bard or ClassName == ClassJobType.Machinist or ClassName == ClassJobType.Dancer">
+<If Condition="ClassName == ClassJobType.Monk or ClassName == ClassJobType.Dragoon or ClassName == ClassJobType.Ninja or ClassName == ClassJobType.Samurai or ClassName == ClassJobType.Bard or ClassName == ClassJobType.Machinist or ClassName == ClassJobType.Dancer or ClassName == ClassJobType.Reaper or ClassName == ClassJobType.Viper">
       <!-- No Greater Sport (Level 70) -->
       <If Condition="IsQuestCompleted(68837) and not HasQuest(68809) and not IsQuestCompleted(68809)">
         <GetTo ZoneId="819" XYZ="-19.9138, 3.999817, 234.9028"/>
@@ -531,43 +561,29 @@
         <TurnIn QuestId="68811" NpcId="1030964" XYZ="-18.14301, 3.999817, 235.4009"/>
       </If>
       <!-- The Hunter's Legacy (Level 76) -->
-      <If Condition="IsQuestCompleted(68811) and not HasQuest(68812) and not IsQuestCompleted(68812)">
-        <GetTo ZoneId="819" XYZ="-19.40483, 3.999817, 231.6655"/>
-        <If Condition="IsQuestAcceptQualified(68812)">
-          <PickupQuest QuestId="68812" NpcId="1030964" XYZ="-18.14301, 3.999817, 235.4009"/>
+      <If Condition="IsQuestCompleted(68811) and not IsQuestCompleted(68812)">
+        <If Condition="not HasQuest(68812)">
+          <GetTo ZoneId="819" XYZ="-19.40483, 3.999817, 231.6655" />
+          <If Condition="IsQuestAcceptQualified(68812)">
+            <PickupQuest QuestId="68812" NpcId="1030964" XYZ="-18.14301, 3.999817, 235.4009" />
+          </If>
         </If>
-      </If>
-      <If Condition="HasQuest(68812) and not IsQuestCompleted(68812) and GetQuestStep(68812) == 1">
-        <If Condition="IsAetherCurrentZoneComplete(814)">
-          <TeleportTo AetheryteId="138" Name="Wright"/>
-          <WaitTimer WaitTime="3"/>
-          <FlyTo XYZ="92.19994, 37.17679, 608.3999" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
+        <If Condition="GetQuestStep(68812) == 1">
+          <!-- Installed Level7963557 places Lue-Reeq in814; GetTo owns flight and ground travel. -->
+          <GetTo ZoneId="814" XYZ="92.19994, 37.17679, 608.3999" />
+          <TalkTo NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085" QuestId="68812" StepId="1" />
         </If>
-        <If Condition="not IsAetherCurrentZoneComplete(814)">
-          <GetTo ZoneId="814" XYZ="92.19994, 37.17679, 608.3999"/>
+        <If Condition="GetQuestStep(68812) == 2">
+          <UserDialog QuestId="68812" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Hunter's Legacy manually, then restart this profile." />
         </If>
-        <TalkTo NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085" QuestId="68812" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(68812) and not IsQuestCompleted(68812) and GetQuestStep(68812) == 2">
-        <If Condition="IsAetherCurrentZoneComplete(817)">
-          <TeleportTo AetheryteId="142" Name="Slitherbough"/>
-          <RunCode Name="68812"/>
+        <!-- Live817 post-duty cutscene and sequence3 listener5020000: keep normal cutscene handling alive until the hand-in step. -->
+        <If Condition="GetQuestStep(68812) == 3">
+          <WaitWhile Condition="GetQuestStep(68812) == 3" />
         </If>
-        <If Condition="not IsAetherCurrentZoneComplete(817)">
-          <GetTo ZoneId="817" XYZ="-192.8183, 12.77603, 590.4523"/>
+        <If Condition="GetQuestStep(68812) == 255">
+          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695" />
+          <TurnIn QuestId="68812" NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085" />
         </If>
-        <RunCode Name="Announce_Manual_Completion"/> 
-      </If>
-      <If Condition="HasQuest(68812) and not IsQuestCompleted(68812) and GetQuestStep(68812) == 255">
-        <If Condition="IsAetherCurrentZoneComplete(814)">
-          <TeleportTo AetheryteId="138" Name="Wright"/>
-          <WaitTimer WaitTime="3"/>
-          <FlyTo XYZ="92.74146, 37.15585, 608.2695" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
-        </If>
-        <If Condition="not IsAetherCurrentZoneComplete(814)">
-          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695"/>
-        </If>
-        <TurnIn QuestId="68812" NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085"/>
       </If>
       <!-- Fellowship Restored (Level 78) -->
       <If Condition="IsQuestCompleted(68812) and not HasQuest(68813) and not IsQuestCompleted(68813)">
@@ -631,58 +647,65 @@
         <TurnIn QuestId="68813" NpcId="1030145" XYZ="93.46143, 37.43559, 611.5052"/>
       </If>
       <!-- Courage Born of Fear (Level 80) -->
-      <If Condition="IsQuestCompleted(68813) and not HasQuest(68814) and not IsQuestCompleted(68814)">
-        <If Condition="IsAetherCurrentZoneComplete(814)">
-          <If Condition="not IsOnMap(814)">
-            <TeleportTo AetheryteId="138" Name="Wright"/>
-            <WaitTimer WaitTime="3"/>
-            <FlyTo XYZ="92.74146, 37.15585, 608.2695" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
+      <If Condition="IsQuestCompleted(68813) and not IsQuestCompleted(68814)">
+        <If Condition="not HasQuest(68814)">
+          <!-- Installed Level7963557 confirms814; GetTo owns ordinary flight and ground travel. -->
+          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695" />
+          <If Condition="IsQuestAcceptQualified(68814)">
+            <PickupQuest QuestId="68814" NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085" />
           </If>
         </If>
-        <If Condition="not IsAetherCurrentZoneComplete(814)">
-          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695"/>
+        <If Condition="GetQuestStep(68814) == 1">
+          <GetTo ZoneId="819" XYZ="14.75571, 19.99979, -189.3048" />
+          <TalkTo NpcId="1027253" XYZ="17.50208, 19.99979, -190.4174" QuestId="68814" StepId="1" />
         </If>
-        <If Condition="IsQuestAcceptQualified(68814)">
-          <PickupQuest QuestId="68814" NpcId="1030144" XYZ="94.68213, 37.37702, 611.1085"/>
+        <If Condition="GetQuestStep(68814) == 2">
+          <GetTo ZoneId="819" XYZ="-16.4499, 3.999817, 233.3637" />
+          <UseObject NpcId="2010406" XYZ="-17.01385, 4.470825, 234.9736" QuestId="68814" StepId="2" />
         </If>
-      </If>
-      <If Condition="HasQuest(68814) and not IsQuestCompleted(68814) and GetQuestStep(68814) == 1">
-        <GetTo ZoneId="819" XYZ="14.75571, 19.99979, -189.3048"/>
-        <TalkTo NpcId="1027253" XYZ="17.50208, 19.99979, -190.4174" QuestId="68814" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(68814) and not IsQuestCompleted(68814) and GetQuestStep(68814) == 2">
-        <GetTo ZoneId="819" XYZ="-16.4499, 3.999817, 233.3637"/>
-        <UseObject NpcId="2010406" XYZ="-17.01385, 4.470825, 234.9736" QuestId="68814" StepId="2"/>
-      </If>
-      <If Condition="HasQuest(68814) and not IsQuestCompleted(68814) and GetQuestStep(68814) == 3">
-        <If Condition="IsAetherCurrentZoneComplete(817)">
-          <TeleportTo AetheryteId="142" Name="Slitherbough"/>
-          <RunCode Name="68814"/>
+        <If Condition="GetQuestStep(68814) == 3">
+          <UserDialog QuestId="68814" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Courage Born of Fear manually, then restart this profile." />
         </If>
-        <If Condition="not IsAetherCurrentZoneComplete(817)">
-          <GetTo ZoneId="817" XYZ="-246.4986, 10.09431, 672.7444"/>
+        <If Condition="GetQuestStep(68814) == 4">
+          <!-- SEQ04/05 describe the post-battle vision;5020000 and CUT2106/2107 retain normal dialogue handling. -->
+          <WaitWhile Condition="GetQuestStep(68814) == 4" />
         </If>
-        <RunCode Name="Announce_Manual_Completion"/>
-      </If>
-      <If Condition="HasQuest(68814) and not IsQuestCompleted(68814) and GetQuestStep(68814) == 5">
-        <If Condition="IsAetherCurrentZoneComplete(814)">
-          <If Condition="not IsOnMap(814)">
-            <TeleportTo AetheryteId="138" Name="Wright"/>
-            <WaitTimer WaitTime="3"/>
-            <FlyTo XYZ="92.74146, 37.15585, 608.2695" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
+        <If Condition="GetQuestStep(68814) == 5">
+          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695" />
+          <TalkTo NpcId="1030145" XYZ="93.46143, 37.43559, 611.5052" QuestId="68814" StepId="5" />
+        </If>
+        <If Condition="GetQuestStep(68814) == 255">
+          <GetTo ZoneId="819" XYZ="-20.0433, 3.999817, 233.6695" />
+          <!-- Reserve inventory space before the quest opens its reward window. -->
+          <If Condition="GetQuestStep(68814) == 255 and InventoryManager.FreeSlots &lt; 3">
+            <If Condition="IsGlobalClient() and IsJapaneseClient()">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に3枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+            </If>
+            <If Condition="IsGlobalClient() and IsFrenchClient()">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 3 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+            </If>
+            <If Condition="IsGlobalClient() and IsGermanClient()">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 3 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+            </If>
+            <If Condition="IsChineseClient() and not IsTCClient()">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 3 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+            </If>
+            <If Condition="IsTCClient()">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 3 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+            </If>
+            <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 3개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+            </If>
+            <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+              <UserDialog QuestId="68814" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 3 inventory slots for the quest reward, then click Continue Profile." />
+            </If>
+            <WaitWhile Condition="GetQuestStep(68814) == 255 and InventoryManager.FreeSlots &lt; 3" />
           </If>
+          <TurnIn QuestId="68814" NpcId="1030964" XYZ="-18.14301, 3.999817, 235.4009" />
         </If>
-        <If Condition="not IsAetherCurrentZoneComplete(814)">
-          <GetTo ZoneId="814" XYZ="92.74146, 37.15585, 608.2695"/>
-        </If>
-        <TalkTo NpcId="1030145" XYZ="93.46143, 37.43559, 611.5052" QuestId="68814" StepId="5"/>
-      </If>
-      <If Condition="HasQuest(68814) and not IsQuestCompleted(68814) and GetQuestStep(68814) == 255">
-        <GetTo ZoneId="819" XYZ="-20.0433, 3.999817, 233.6695"/>
-        <TurnIn QuestId="68814" NpcId="1030964" XYZ="-18.14301, 3.999817, 235.4009"/>
       </If>
     </If>
-    <If Condition="ClassJobType.Bard">
+    <If Condition="ClassName == ClassJobType.Bard">
       <!-- A Harmony from the Heavens (Level 80) -->
       <If Condition="not HasQuest(68750) and not IsQuestCompleted(68750)">
         <GetTo ZoneId="153" XYZ="14.41243, 6.781527, -3.442536"/>
@@ -724,9 +747,8 @@
         <TurnIn QuestId="68750" NpcId="1030081" XYZ="29.64832, -18.8, 95.26196"/>
       </If>
     </If>
-	<LLoadProfile Path="[OrderBot] ShB MSQ Automation.xml"/>
 
-<If Condition="ClassName == ClassJobType.BlackMage or ClassName == ClassJobType.Summoner or ClassName == ClassJobType.RedMage">
+<If Condition="ClassName == ClassJobType.BlackMage or ClassName == ClassJobType.Summoner or ClassName == ClassJobType.RedMage or ClassName == ClassJobType.Pictomancer">
       <!-- Hollow Pursuits (Level 70) -->
       <If Condition="IsQuestCompleted(68837) and not HasQuest(69159) and not IsQuestCompleted(69159)">
         <GetTo ZoneId="819" XYZ="-1.919819, 3.999817, 202.1377"/>
@@ -828,19 +850,24 @@
         <TurnIn QuestId="69161" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
       </If>
       <!-- Nyelbert's Lament (Level 76) -->
-      <If Condition="IsQuestCompleted(69161) and not HasQuest(69162) and not IsQuestCompleted(69162)">
-        <GetTo ZoneId="815" XYZ="223.4449, 7.155827, -248.1449"/>
-        <If Condition="IsQuestAcceptQualified(69162)">
-          <PickupQuest QuestId="69162" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+      <If Condition="IsQuestCompleted(69161) and not IsQuestCompleted(69162)">
+        <!-- Nyelbert's Lament -->
+        <If Condition="not HasQuest(69162)">
+          <GetTo ZoneId="815" XYZ="223.4449, 7.155827, -248.1449"/>
+          <If Condition="IsQuestAcceptQualified(69162)">
+            <PickupQuest QuestId="69162" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+          </If>
         </If>
-      </If>
-      <If Condition="HasQuest(69162) and not IsQuestCompleted(69162) and GetQuestStep(69162) == 1">
-        <GetTo ZoneId="815" XYZ="344.8491, -35.79155, 76.08649"/>
-        <RunCode Name="Announce_Manual_Completion"/>
-      </If>
-      <If Condition="HasQuest(69162) and not IsQuestCompleted(69162) and GetQuestStep(69162) == 255">
-        <GetTo ZoneId="815" XYZ="221.6734, 7.155827, -248.3266"/>
-        <TurnIn QuestId="69162" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+        <If Condition="GetQuestStep(69162) == 1">
+          <UserDialog QuestId="69162" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Nyelbert's Lament manually, then restart this profile." />
+        </If>
+        <If Condition="GetQuestStep(69162) == 2">
+          <WaitWhile Condition="GetQuestStep(69162) == 2" />
+        </If>
+        <If Condition="GetQuestStep(69162) == 255">
+          <GetTo ZoneId="815" XYZ="221.6734, 7.155827, -248.3266"/>
+          <TurnIn QuestId="69162" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+        </If>
       </If>
       <!-- Taynor's Training Day (Level 78) -->
       <If Condition="IsQuestCompleted(69162) and not HasQuest(69163) and not IsQuestCompleted(69163)">
@@ -882,41 +909,72 @@
         <TurnIn QuestId="69163" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
       </If>
       <!-- A Tearful Reunion (Level 80) -->
-      <If Condition="IsQuestCompleted(69163) and not HasQuest(69164) and not IsQuestCompleted(69164)">
-        <GetTo ZoneId="815" XYZ="221.1516, 7.155827, -248.3749"/>
-        <If Condition="IsQuestAcceptQualified(69164)">
-          <PickupQuest QuestId="69164" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+      <If Condition="IsQuestCompleted(69163) and not IsQuestCompleted(69164)">
+        <!-- A Tearful Reunion -->
+        <If Condition="not HasQuest(69164)">
+          <GetTo ZoneId="815" XYZ="221.1516, 7.155827, -248.3749"/>
+          <If Condition="IsQuestAcceptQualified(69164)">
+            <PickupQuest QuestId="69164" NpcId="1030625" XYZ="218.738, 7.155827, -249.1341"/>
+          </If>
         </If>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 1">
-        <If Condition="not IsOnMap(815)">
-          <GetTo ZoneId="815" XYZ="287.3737, 7.155827, -220.275"/>
+        <If Condition="GetQuestStep(69164) == 1">
+          <If Condition="not IsOnMap(815)">
+            <GetTo ZoneId="815" XYZ="287.3737, 7.155827, -220.275"/>
+          </If>
+          <TalkTo NpcId="1030697" XYZ="288.7463, 7.155827, -219.2569" QuestId="69164" StepId="1"/>
         </If>
-        <TalkTo NpcId="1030697" XYZ="288.7463, 7.155827, -219.2569" QuestId="69164" StepId="1"/>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 2">
-        <If Condition="not IsOnMap(815)">
-          <GetTo ZoneId="815" XYZ="221.7016, 7.155827, -248.4309"/>
+        <If Condition="GetQuestStep(69164) == 2">
+          <If Condition="not IsOnMap(815)">
+            <GetTo ZoneId="815" XYZ="221.7016, 7.155827, -248.4309"/>
+          </If>
+          <TalkTo NpcId="1030625" XYZ="218.738, 7.155827, -249.1341" QuestId="69164" StepId="2"/>
         </If>
-        <TalkTo NpcId="1030625" XYZ="218.738, 7.155827, -249.1341" QuestId="69164" StepId="2"/>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 3">
-        <GetTo ZoneId="815" XYZ="-257.0603, 23.41175, -286.1999"/>
-        <RunCode Name="Announce_Manual_Completion"/>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 5">
-        <If Condition="not IsOnMap(815)">
-          <GetTo ZoneId="815" XYZ="-253.5713, 23.43505, -289.4981"/>
+        <If Condition="GetQuestStep(69164) == 3">
+          <UserDialog QuestId="69164" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Tearful Reunion manually, then restart this profile." />
         </If>
-        <TalkTo NpcId="1030641" XYZ="-255.8786, 23.44707, -288.4718" QuestId="69164" StepId="5"/>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 6">
-        <GetTo ZoneId="815" XYZ="220.8098, 7.155827, -248.4453"/>
-        <TalkTo NpcId="1030625" XYZ="218.738, 7.155827, -249.1341" QuestId="69164" StepId="6"/>
-      </If>
-      <If Condition="HasQuest(69164) and not IsQuestCompleted(69164) and GetQuestStep(69164) == 255">
-        <GetTo ZoneId="819" XYZ="0.9012823, 3.999817, 202.6213"/>
-        <TurnIn QuestId="69164" NpcId="1030643" XYZ="-0.1679077, 3.999817, 201.9226"/>
+        <!-- The scene after Phronesis advances on its own before Taynor can be spoken to again. -->
+        <If Condition="GetQuestStep(69164) == 4">
+          <WaitWhile Condition="GetQuestStep(69164) == 4" />
+        </If>
+        <If Condition="GetQuestStep(69164) == 5">
+          <If Condition="not IsOnMap(815)">
+            <GetTo ZoneId="815" XYZ="-253.5713, 23.43505, -289.4981"/>
+          </If>
+          <TalkTo NpcId="1030641" XYZ="-255.8786, 23.44707, -288.4718" QuestId="69164" StepId="5"/>
+        </If>
+        <If Condition="GetQuestStep(69164) == 6">
+          <GetTo ZoneId="815" XYZ="220.8098, 7.155827, -248.4453"/>
+          <TalkTo NpcId="1030625" XYZ="218.738, 7.155827, -249.1341" QuestId="69164" StepId="6"/>
+        </If>
+        <If Condition="GetQuestStep(69164) == 255">
+          <GetTo ZoneId="819" XYZ="0.9012823, 3.999817, 202.6213"/>
+          <!-- Reserve inventory space before the quest opens its reward window. -->
+          <If Condition="GetQuestStep(69164) == 255 and InventoryManager.FreeSlots &lt; 3">
+            <If Condition="IsGlobalClient() and IsJapaneseClient()">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に3枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+            </If>
+            <If Condition="IsGlobalClient() and IsFrenchClient()">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 3 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+            </If>
+            <If Condition="IsGlobalClient() and IsGermanClient()">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 3 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+            </If>
+            <If Condition="IsChineseClient() and not IsTCClient()">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 3 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+            </If>
+            <If Condition="IsTCClient()">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 3 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+            </If>
+            <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 3개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+            </If>
+            <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+              <UserDialog QuestId="69164" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 3 inventory slots for the quest reward, then click Continue Profile." />
+            </If>
+            <WaitWhile Condition="GetQuestStep(69164) == 255 and InventoryManager.FreeSlots &lt; 3" />
+          </If>
+          <TurnIn QuestId="69164" NpcId="1030643" XYZ="-0.1679077, 3.999817, 201.9226"/>
+        </If>
       </If>
       <If Condition="ClassName == ClassJobType.RedMage">
         <!-- Succession of Steel (Level 80)-->
@@ -944,7 +1002,7 @@
             <TeleportTo AetheryteId="102" Name="Porta Praetoria"/>
           </If>
           <FlyTo XYZ="79.67352, 19.14065, -586.2928" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
-          <SoTalkTo NpcId="1028379" XYZ="81.49841, 10, -574.2123" QuestId="68760" StepId="3"/>
+          <TalkTo NpcId="1028379" XYZ="81.49841, 10, -574.2123" QuestId="68760" StepId="3"/>
         </If>
         <If Condition="HasQuest(68760) and not IsQuestCompleted(68760) and GetQuestStep(68760) == 4">
           <If Condition="not IsOnMap(621)">
@@ -988,7 +1046,7 @@
         </If>
       </If>
     </If>
-	<LLoadProfile Path="[OrderBot] ShB MSQ Automation.xml"/>
+
   </Order>
   <GrindAreas>
   </GrindAreas>
@@ -1002,7 +1060,7 @@
 <CodeChunk Name="68812">
       <![CDATA[	  
         await Coroutine.Sleep(3000);
-    
+
         var _flightpath = new Vector3[]
         {
           new Vector3(-154.9769f, -11.44491f, 293.7244f),
@@ -1021,26 +1079,26 @@
           await CommonTasks.TakeOff();
           await Coroutine.Wait(3000, () => MovementManager.IsFlying);
         }
-    
+
         foreach (var v3 in _flightpath)
         {
           ff14bot.Pathing.Flightor.MoveTo(v3, checkIndoors: false);
           while (v3.Distance(Core.Me.Location) > 3f) { await Coroutine.Yield(); }
         }
-    
+
         var _target = GameObjectManager.GetObjectByNPCId(1030146);
-    
+
         Navigator.PlayerMover.MoveTowards(_target.Location);
-    
+
         while (MovementManager.IsFlying) {  await Coroutine.Yield();  }
-    
+
         Navigator.PlayerMover.MoveStop();		
       ]]>
     </CodeChunk>
 <CodeChunk Name="68813">
       <![CDATA[	  
       await Coroutine.Sleep(3000);
-    
+
         var _flightpath = new Vector3[]
         {
           new Vector3(-160.1617f, -9.983924f, 293.2039f),
@@ -1059,26 +1117,26 @@
           await CommonTasks.TakeOff();
           await Coroutine.Wait(3000, () => MovementManager.IsFlying);
         }
-    
+
         foreach (var v3 in _flightpath)
         {
           ff14bot.Pathing.Flightor.MoveTo(v3, checkIndoors: false);
           while (v3.Distance(Core.Me.Location) > 3f) { await Coroutine.Yield(); }
         }
-    
+
         var _target = GameObjectManager.GetObjectByNPCId(1030148);
-    
+
         Navigator.PlayerMover.MoveTowards(_target.Location);
-    
+
         while (MovementManager.IsFlying) {  await Coroutine.Yield();  }
-    
+
         Navigator.PlayerMover.MoveStop();		
       ]]>
     </CodeChunk>
 <CodeChunk Name="68814">
       <![CDATA[	  
       await Coroutine.Sleep(3000);
-    
+
         var _flightpath = new Vector3[]
         {
           new Vector3(-159.2668f, -10.49317f, 293.252f),
@@ -1097,19 +1155,19 @@
           await CommonTasks.TakeOff();
           await Coroutine.Wait(3000, () => MovementManager.IsFlying);
         }
-    
+
         foreach (var v3 in _flightpath)
         {
           ff14bot.Pathing.Flightor.MoveTo(v3, checkIndoors: false);
           while (v3.Distance(Core.Me.Location) > 3f) { await Coroutine.Yield(); }
         }
-    
+
         var _target = GameObjectManager.GetObjectByNPCId(1030990);
-    
+
         Navigator.PlayerMover.MoveTowards(_target.Location);
-    
+
         while (MovementManager.IsFlying) {  await Coroutine.Yield();  }
-    
+
         Navigator.PlayerMover.MoveStop();		
       ]]>
     </CodeChunk>
@@ -1117,21 +1175,21 @@
       <![CDATA[
         var _step = ConditionParser.GetQuestStep(68750);
         var _target = GameObjectManager.GetObjectByNPCId(2010182);
-    
+
         if (Core.Me.IsMounted)  {  ActionManager.Dismount();  }
 
         if (_step == 4) {  _target = GameObjectManager.GetObjectByNPCId(2010183);  }
-    
+
         await Coroutine.Sleep(1000);
-    
+
         _target.Target();
-    
+
         ChatManager.SendChat("/s Guydelot");
-    
+
         while (ConditionParser.GetQuestStep(68750) == _step)
         {
           if (Talk.DialogOpen)  {  Talk.Next();  }
-      
+
           if (QuestLogManager.InCutscene)
           {
             if (ff14bot.RemoteAgents.AgentCutScene.Instance.CanSkip && !SelectString.IsOpen)
@@ -1144,7 +1202,7 @@
               }
             }
           }
-      
+
           await Coroutine.Yield();
         }
       ]]>

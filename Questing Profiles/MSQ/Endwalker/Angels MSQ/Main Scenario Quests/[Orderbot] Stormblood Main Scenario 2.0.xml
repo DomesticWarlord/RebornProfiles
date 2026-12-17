@@ -15,13 +15,11 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
 					4: Casting-->
 <!ENTITY TheDarknessBelow "2">
 
-
 <!-- Rewards Armor 370 ilvl
                     0: Fending
                     1: Maiming
                     2: Striking-->
 <!ENTITY RiseofaNewSun "0">
-
 
     <!-- Rewards Armor 370 ilvl
                     0: Scouting
@@ -194,23 +192,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <UseObject NpcIds="2007955" XYZ="-228.557, 59.89993, -409.2053" QuestId="67989" StepId="1"/>
     </If>
     <If Condition="HasQuest(67989) and not IsQuestCompleted(67989) and GetQuestStep(67989) == 2">
-      <GetTo ZoneId="612" XYZ="-496.5736, 82.46659, -266.8799"/>
-      <NoCombatMoveTo XYZ="-496.5736, 82.46659, -266.8799"/>
-      <SimpleDuty InteractNpcId="1020503" XYZ="-494.1635, 82.14899, -266.8651" QuestId="67989" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-472.0928, 82.035, -224.5717" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="5655" Weight="7000"/>
-          <TargetMob Id="5654" Weight="6000"/>
-          <TargetMob Id="5653" Weight="5000"/>
-          <TargetMob Id="5652" Weight="4000"/>
-          <TargetMob Id="5651" Weight="3000"/>
-          <TargetMob Id="5650" Weight="2000"/>
-          <TargetMob Id="5576" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(67989) and not IsQuestCompleted(67989) and not GetQuestStep(67989) == 255"/>
+      <UserDialog QuestId="67989" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 67989 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(67989) and not IsQuestCompleted(67989) and GetQuestStep(67989) == 255">
       <GetTo ZoneId="612" XYZ="-508.6272, 86.40568, -289.7109"/>
@@ -546,34 +528,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
     </If>
     <If Condition="HasQuest(67999) and not IsQuestCompleted(67999) and GetQuestStep(67999) == 1">
-      <GetTo ZoneId="612" XYZ="-116.7895, 40.67813, -37.77419"/>
-      <NoCombatMoveTo XYZ="-116.7895, 40.67813, -37.77419"/>
-      <SimpleDuty InteractNpcId="1020399" XYZ="-115.8007, 40.83347, -37.76611" QuestId="67999" StepId="1">
-        <HotSpots>
-          <HotSpot XYZ="-32.56302, 17.37889, 124.3254" Radius="90"/>
-          <HotSpot XYZ="20.04208, -0.1368206, 54.27965" Radius="90"/>
-          <HotSpot XYZ="72.05245, 0.04551327, -9.104058" Radius="90"/>
-          <HotSpot XYZ="78.48774, 0.4014276, -74.25957" Radius="90"/>
-          <HotSpot XYZ="85.58763, 0.6401792, -60.68015" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="5962" Weight="30000"/>
-          <TargetMob Id="5963" Weight="20000"/>
-          <TargetMob Id="5954" Weight="12000"/>
-          <TargetMob Id="5952" Weight="11000"/>
-          <TargetMob Id="5951" Weight="10000"/>
-          <TargetMob Id="5950" Weight="9000"/>
-          <TargetMob Id="5953" Weight="8000"/>
-          <TargetMob Id="5957" Weight="7000"/>
-          <TargetMob Id="5956" Weight="6000"/>
-          <TargetMob Id="5955" Weight="5000"/>
-          <TargetMob Id="5958" Weight="4000"/>
-          <TargetMob Id="5949" Weight="3000"/>
-          <TargetMob Id="5947" Weight="2000"/>
-          <TargetMob Id="5948" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(67999) and not IsQuestCompleted(67999) and not GetQuestStep(67999) == 255"/>
+      <UserDialog QuestId="67999" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 67999 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(67999) and not IsQuestCompleted(67999) and GetQuestStep(67999) == 255">
       <GetTo ZoneId="635" XYZ="70.58676, -0.002435327, -76.94614"/>
@@ -1243,7 +1198,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       </If>
       <MoveTo XYZ="16.39985, -197.9525, -151.5875" Distance="1.0"/>
       <RunCode Name="ExitSuiNoSato"/>
-      <RunCode Name="68022"/>
+      <SwimTo XYZ="-227.8476, -180.0962, 184.4726" ArrivalTolerance="2" />
       <TalkTo NpcId="1019978" XYZ="-227.8907, -178.209, 184.7923" QuestId="68022" StepId="1"/>
     </If>
     <If Condition="HasQuest(68022) and not IsQuestCompleted(68022) and GetQuestStep(68022) == 2">
@@ -1281,7 +1236,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <Dismount/>
         <MoveTo XYZ="16.39985, -197.9525, -151.5875" Distance="1.0"/>
         <RunCode Name="ExitSuiNoSato"/>
-        <RunCode Name="68022"/>
+        <SwimTo XYZ="-227.8476, -180.0962, 184.4726" ArrivalTolerance="2" />
       </If>
       <TurnIn ItemIds="2002095" QuestId="68022" InteractDistance="3.0" NpcId="1019978" XYZ="-227.9416, -178.0988, 185.002"/>
     </If>
@@ -1294,7 +1249,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <Dismount/>
         <MoveTo XYZ="16.39985, -197.9525, -151.5875" Distance="1.0"/>
         <RunCode Name="ExitSuiNoSato"/>
-        <RunCode Name="68022"/>
+        <SwimTo XYZ="-227.8476, -180.0962, 184.4726" ArrivalTolerance="2" />
       </If>
       <If Condition="IsQuestAcceptQualified(68023)">
         <PickupQuest QuestId="68023" InteractDistance="3.0" NpcId="1019978" XYZ="-227.9416, -178.0988, 185.002"/>
@@ -1528,7 +1483,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <RunCode Name="House_of_The_Fierce"/>
         <UseTransport InteractDistance="2.0" NpcId="1019291" XYZ="276.3561, 3.658416, -377.5235"/>
       </If>
-      <TurnIn QuestId="68470" InteractDistance="3.0" NpcId="1020011" XYZ="-49.86748, -0.2607876, -12.99728" DialogOption="1"/>
+      <TurnIn QuestId="68470" InteractDistance="3.0" NpcId="1020011" XYZ="-49.86748, -0.2607876, -12.99728"/>
     </If>
     <!-- The Stubborn Remainder (Level 64) -->
     <If Condition="IsQuestCompleted(68470) and not HasQuest(68029) and not IsQuestCompleted(68029)">
@@ -1670,10 +1625,10 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <NoCombatMoveTo XYZ="453.2233, 14.64187, 629.2685"/>
       <NoCombatMoveTo XYZ="452.8729, 14.36033, 659.0134"/>
       <NoCombatMoveTo XYZ="453.808, 14.7482, 688.6241"/>
-      <SoEmoteNpc InteractDistance="3.0" NpcIds="1020040, 1020041" Emote="imperialsalute" QuestId="68032" StepId="5">
+      <SoEmoteNpc UseDistance="3.0" NpcIds="1020040, 1020041" Emote="imperialsalute" QuestId="68032" StepId="5">
         <HotSpots>
-          <TalkTo XYZ="436.029, 14.64187, 706.4932" Radius="20"/>
-          <TalkTo XYZ="446.6077, 14.62738, 705.314" Radius="20"/>
+          <HotSpot XYZ="436.029, 14.64187, 706.4932" Radius="20"/>
+          <HotSpot XYZ="446.6077, 14.62738, 705.314" Radius="20"/>
         </HotSpots>
       </SoEmoteNpc>
       <BotSettings AutoEquip="1"/>
@@ -1763,17 +1718,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <UseObject NpcIds="2007842" XYZ="-245.4066, 16.93272, 577.5007" QuestId="68034" StepId="1"/>
     </If>
     <If Condition="HasQuest(68034) and not IsQuestCompleted(68034) and GetQuestStep(68034) == 2">
-      <GetTo ZoneId="614" XYZ="-247.4425, 16.93272, 577.3146"/>
-      <SimpleDuty InteractNpcId="1020056" XYZ="-247.9134, 16.93272, 577.4165" QuestId="68034" StepId="2">
-        <HotSpots>
-          <HotSpot XYZ="-243.2979, 16.1961, 539.5198" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="6378" Weight="2000"/>
-          <TargetMob Id="5954" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(68034) and not IsQuestCompleted(68034) and not GetQuestStep(68034) == 255"/>
+      <UserDialog QuestId="68034" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 68034 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(68034) and not IsQuestCompleted(68034) and GetQuestStep(68034) == 255">
       <GetTo ZoneId="614" XYZ="488.2383, 7.342312, 375.2588"/>
@@ -1862,7 +1807,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>
     <If Condition="HasQuest(68036) and not IsQuestCompleted(68036) and GetQuestStep(68036) == 3">
       <GetTo ZoneId="622" XYZ="571.733, -19.50566, 313.6213"/>
-      <SoEmoteNpc InteractDistance="3.0" NpcIds="1020281" Emote="s Mol" XYZ="571.733, -19.50566, 313.6213" QuestId="68036" StepId="3"/>
+      <SoEmoteNpc UseDistance="3.0" NpcIds="1020281" Emote="s Mol" XYZ="571.733, -19.50566, 313.6213" QuestId="68036" StepId="3"/>
     </If>
     <If Condition="HasQuest(68036) and not IsQuestCompleted(68036) and GetQuestStep(68036) == 255">
       <GetTo ZoneId="622" XYZ="571.733, -19.50566, 313.6213"/>
@@ -2685,22 +2630,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <TalkTo NpcId="1019466" XYZ="170.9357, 13.02367, -91.10619" QuestId="68064" StepId="3"/>
     </If>
     <If Condition="HasQuest(68064) and not IsQuestCompleted(68064) and GetQuestStep(68064) == 4">
-      <GetTo ZoneId="612" XYZ="-189.0442, 43.21868, -149.8927"/>
-      <SimpleDuty InteractNpcId="1020559" XYZ="-188.861, 43.21984, -149.5842" QuestId="68064" StepId="4">
-        <HotSpots>
-          <HotSpot XYZ="-183.339, 40.43695, -17.63987" Radius="90"/>
-          <HotSpot XYZ="-158.1034, 39.09669, 168.8641" Radius="90"/>
-          <HotSpot XYZ="-195.2068, 38.70842, 149.5496" Radius="90"/>
-        </HotSpots>
-        <TargetMobs>
-          <TargetMob Id="5953" Weight="5000"/>
-          <TargetMob Id="5972" Weight="4000"/>
-          <TargetMob Id="5969" Weight="3000"/>
-          <TargetMob Id="5968" Weight="2000"/>
-          <TargetMob Id="5973" Weight="1000"/>
-        </TargetMobs>
-      </SimpleDuty>
-      <WaitWhile Condition="HasQuest(68064) and not IsQuestCompleted(68064) and not GetQuestStep(68064) == 255"/>
+      <UserDialog QuestId="68064" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 68064 manually, then restart this profile." />
     </If>
     <If Condition="HasQuest(68064) and not IsQuestCompleted(68064) and GetQuestStep(68064) == 255">
       <GetTo ZoneId="612" XYZ="-91.20313, 50.00444, 188.0117"/>
@@ -2863,12 +2793,12 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>
     <If Condition="HasQuest(68072) and not IsQuestCompleted(68072) and GetQuestStep(68072) == 1 and GetQuestById(68072).GetTodoArgs(1, 0).Item1 == 0">
       <GetTo ZoneId="620" XYZ="-549.7368, 257.3739, 557.6714"/>
-      <UseObject NpcId="2008202" InteractDistance="3.0" XYZ="-549.7368, 257.3739, 557.6714" UseTimes="1"/>
+      <UseObject NpcId="2008202" UseDistance="3.0" XYZ="-549.7368, 257.3739, 557.6714" UseTimes="1"/>
       <WaitWhile Condition="HasQuest(68072) and not IsQuestCompleted(68072) and GetQuestStep(68072) == 1 and GetQuestById(68072).GetTodoArgs(1, 0).Item1 == 0"/>
     </If>
     <If Condition="HasQuest(68072) and not IsQuestCompleted(68072) and GetQuestStep(68072) == 1 and GetQuestById(68072).GetTodoArgs(1, 0).Item1 == 1">
       <GetTo ZoneId="620" XYZ="-460.9293, 295.5825, 256.0005" QuestId="68072" StepId="1"/>
-      <UseObject NpcIds="2008203" InteractDistance="3.0" XYZ="-460.9293, 295.5825, 256.0005" UseTimes="1"/>
+      <UseObject NpcIds="2008203" UseDistance="3.0" XYZ="-460.9293, 295.5825, 256.0005" UseTimes="1"/>
       <WaitWhile Condition="HasQuest(68072) and not IsQuestCompleted(68072) and GetQuestStep(68072) == 1 and GetQuestById(68072).GetTodoArgs(1, 0).Item1 == 1"/>
     </If>
     <If Condition="HasQuest(68072) and not IsQuestCompleted(68072) and GetQuestStep(68072) == 255">
@@ -3001,11 +2931,11 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>
     <If Condition="HasQuest(68076) and not IsQuestCompleted(68076) and GetQuestStep(68076) == 1">
       <GetTo ZoneId="620" XYZ="-75.24231, 262.4093, 661.86"/>
-      <UseObject InteractDistance="3.0" QuestId="68076" StepId="1" NpcId="2009007" XYZ="-75.24231, 262.4093, 661.86"/>
+      <UseObject UseDistance="3.0" QuestId="68076" StepId="1" NpcId="2009007" XYZ="-75.24231, 262.4093, 661.86"/>
     </If>
     <If Condition="HasQuest(68076) and not IsQuestCompleted(68076) and GetQuestStep(68076) == 2">
       <GetTo ZoneId="620" XYZ="-75.48645, 262.4093, 661.86"/>
-      <UseObject InteractDistance="3.0" QuestId="68076" StepId="2" NpcId="2008211" XYZ="-75.48645, 262.4093, 661.86"/>
+      <UseObject UseDistance="3.0" QuestId="68076" StepId="2" NpcId="2008211" XYZ="-75.48645, 262.4093, 661.86"/>
     </If>
     <If Condition="HasQuest(68076) and not IsQuestCompleted(68076) and GetQuestStep(68076) == 255">
       <GetTo ZoneId="620" XYZ="-113.4203, 263.7311, 655.7563"/>
@@ -3170,7 +3100,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>
     <If Condition="HasQuest(68083) and not IsQuestCompleted(68083) and GetQuestStep(68083) == 2">
       <GetTo ZoneId="635" XYZ="-52.21874, 0, -22.88535"/>
-      <UseObject NpcId="2008216" InteractDistance="3.0" XYZ="-52.21874, 0, -22.88535" QuestId="68083" StepId="2" BlacklistAfter="True"/>
+      <UseObject NpcId="2008216" UseDistance="3.0" XYZ="-52.21874, 0, -22.88535" QuestId="68083" StepId="2" BlacklistAfter="True"/>
     </If>
     <If Condition="HasQuest(68083) and not IsQuestCompleted(68083) and GetQuestStep(68083) == 255">
       <GetTo ZoneId="635" XYZ="-53.08181, -0.1084372, -26.39401"/>
@@ -3302,7 +3232,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
     </If>
     <If Condition="HasQuest(68088) and not IsQuestCompleted(68088) and GetQuestStep(68088) == 3">
       <GetTo ZoneId="621" XYZ="510.0218, 111.1614, -108.1294"/>
-      <TalkTo NpcId="1022739" XYZ="510.0218, 111.1614, -108.1294" QuestId="68088" StepId="3" DialogOption="0"/>
+      <TalkTo NpcId="1022739" XYZ="510.0218, 111.1614, -108.1294" QuestId="68088" StepId="3"/>
     </If>
     <If Condition="HasQuest(68088) and not IsQuestCompleted(68088) and GetQuestStep(68088) == 255">
       <GetTo ZoneId="621" XYZ="558.255, 162, 71.67701"/>
@@ -3972,7 +3902,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           <FlyTo XYZ="-472.3125, 1.230005, 537.7736" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True" IgnoreIndoors="True"/>
           <UseTransport InteractDistance="3.0" NpcId="1024794" XYZ="-493.9803, 1.301181, 542.9006"/>
         </If>
-        <UseTransport nteractDistance="3.0" NpcId="1024974" XYZ="-10.33038, 0.1999732, 12.8938"/>
+        <UseTransport InteractDistance="3.0" NpcId="1024974" XYZ="-10.33038, 0.1999732, 12.8938"/>
       </If>
       <TalkTo NpcId="1025049" XYZ="-0.01531982, 0.2, -4.837158" QuestId="68562" StepId="7"/>
     </If>
@@ -4066,7 +3996,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           <FlyTo XYZ="-472.3125, 1.230005, 537.7736" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True" IgnoreIndoors="True"/>
           <UseTransport InteractDistance="3.0" NpcId="1024794" XYZ="-493.9803, 1.301181, 542.9006"/>
         </If>
-        <UseTransport nteractDistance="3.0" NpcId="1024974" XYZ="-10.33038, 0.1999732, 12.8938"/>
+        <UseTransport InteractDistance="3.0" NpcId="1024974" XYZ="-10.33038, 0.1999732, 12.8938"/>
       </If>
       <If Condition="IsQuestAcceptQualified(68565)">
         <PickupQuest QuestId="68565" NpcId="1025008" InteractDistance="3.0" XYZ="0.1983643, 0.02109136, -3.097595"/>
@@ -4789,7 +4719,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <UseTransport InteractDistance="3.0" NpcId="1026804" XYZ="-524.5594, 8.698304, -15.48798"/>
         <MoveTo XYZ="-472.1855, 107.63, 105.6358"/>
       </If>
-      <UseTransport UseDistance="7.0" NpcId="1026805" XYZ="-477.7753, 107.63, 102.4337" QuestId="68718" StepId="3"/>
+      <UseTransport InteractDistance="7.0" NpcId="1026805" XYZ="-477.7753, 107.63, 102.4337" QuestId="68718" StepId="3"/>
     </If>
     <If Condition="HasQuest(68718) and not IsQuestCompleted(68718) and GetQuestStep(68718) == 4">
       <If Condition="not IsOnMap(829)">
@@ -4920,7 +4850,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         <UseTransport InteractDistance="3.0" NpcId="2002881" XYZ="21.13373, 22.32391, -631.281"/>
       </If>
       <SoTurnIn QuestId="68721" NpcId="1026990" XYZ="-2.426208, 7.450581E-09, -9.10968"/>
-	  <LoadProfile Path="[Orderbot] Shadowbringers Main Scenario V.Chocobo.xml"/>
+	  <UserDialog IsBotContinueAllowed="False" DialogText="Resume the numbered MSQ profile for your current expansion from the MSQ folder." />
     </If>
   </Order>
   <GrindAreas>
@@ -5011,25 +4941,25 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           var p4 = new Vector3(305.7585f, -40.32132f, -355.5551f);
 
           if (!Core.Player.IsMounted)  {  await CommonTasks.SummonFlyingMount();  }
-  
+
           while (Core.Player.Location.Distance(p1) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p1);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(p2) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p2);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(p3) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p3);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(p4) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p4);
@@ -5090,19 +5020,19 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
       <![CDATA[
         var p1 = new Vector3(208.293f, -109.558f, -296.9205f);
         var p2 = new Vector3(39.96039f, -194.9534f, -167.9261f);
-    
+
         while (Core.Player.Location.Distance(p1) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p1);
            await Coroutine.Yield();
         }
-    
+
         while (Core.Player.Location.Distance(p2) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p2);
            await Coroutine.Yield();
         }
-    
+
         MovementManager.SetFacing(5.25f);
         MovementManager.MoveForwardStart();
         await Coroutine.Sleep(6000);
@@ -5123,7 +5053,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
            Navigator.PlayerMover.MoveTowards(p1);
            await Coroutine.Yield();
         }
-    
+
         while (Core.Player.Location.Distance(p2) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p2);
@@ -5142,13 +5072,13 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
            Navigator.PlayerMover.MoveTowards(p1);
            await Coroutine.Yield();
         }
-    
+
         while (Core.Player.Location.Distance(p2) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p2);
            await Coroutine.Yield();
         }
-    
+
         await Coroutine.Sleep(500);
         if (item != null)  {  item.UseItem();  }
       ]]>
@@ -5163,7 +5093,7 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
            Navigator.PlayerMover.MoveTowards(p1);
            await Coroutine.Yield();
         }
-    
+
         while (Core.Player.Location.Distance(p2) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p2);
@@ -5185,9 +5115,9 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
            Navigator.PlayerMover.MoveTowards(p1);
            await Coroutine.Yield();
         }
-    
+
         MovementManager.SetFacing(5.17f);
-    
+
         while (Core.Player.Location.Distance(p2) > 3f)
         {
            Navigator.PlayerMover.MoveTowards(p2);
@@ -5270,20 +5200,20 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
         while (!MovementManager.IsDiving)  {  await Coroutine.Yield();  }	
         while (CommonBehaviors.IsLoading)  {  await Coroutine.Yield();  }
         MovementManager.StopDescending();
-    
+
         if (!Core.Me.IsMounted)  {  await CommonTasks.SummonFlyingMount();  }
 
         if (MovementManager.IsDiving)
         {
           var p1 = new Vector3(259.9764f, -94.66999f, 319.4105f);
           var p2 = new Vector3(317.0367f, -94.16345f, 350.9117f);
-     
+
           while (Core.Me.Location.Distance(p1) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p1);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Me.Location.Distance(p2) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p2);
@@ -5312,105 +5242,105 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           var p14 = new Vector3(636.6f, 50f, 449.3167f);
           var p15 = new Vector3(677.2429f, 60f, 449.2491f);
           var p16 = new Vector3(676.15f, 60f, 458.7357f);
-     
+
           if (!Core.Me.IsMounted)  {  await CommonTasks.SummonFlyingMount();  }
-  
+
           while (Core.Me.Location.Distance(p1) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p1);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Me.Location.Distance(p2) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p2);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Me.Location.Distance(p3) > 3f)
           {
             Navigator.PlayerMover.MoveTowards(p3);
             await Coroutine.Yield();
           }
-     
+
           MovementManager.MoveStop();
           MovementManager.StartAscending();
           while (MovementManager.IsDiving)  {  await Coroutine.Yield();  }	
           while (CommonBehaviors.IsLoading)  {  await Coroutine.Yield();  }
           MovementManager.StopAscending();
-      
+
           while (Core.Me.Location.Distance(p4) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p4);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p5) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p5);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p6) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p6);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p7) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p7);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p8) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p8);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p9) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p9);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p10) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p10);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p11) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p11);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p12) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p12);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p13) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p13);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p14) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p14);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p15) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p15);
             await Coroutine.Yield();
           }
-      
+
           while (Core.Me.Location.Distance(p16) > 1f)
           {
             Navigator.PlayerMover.MoveTowards(p16);
@@ -5435,27 +5365,27 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           var p2 = new ff14bot.Pathing.FlyToParameters(v2) { CheckIndoors = false };
           var p3 = new ff14bot.Pathing.FlyToParameters(v3) { CheckIndoors = false };
           var p4 = new ff14bot.Pathing.FlyToParameters(v4) { CheckIndoors = false };
-  
+
           if (!Core.Player.IsMounted)  {  await CommonTasks.SummonFlyingMount();  }
-  
+
           while (Core.Player.Location.Distance(v1) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p1);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v2) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p2);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v3) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p3);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v4) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p4);
@@ -5476,27 +5406,27 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
           var p2 = new ff14bot.Pathing.FlyToParameters(v2) { CheckIndoors = false };
           var p3 = new ff14bot.Pathing.FlyToParameters(v3) { CheckIndoors = false };
           var p4 = new ff14bot.Pathing.FlyToParameters(v4) { CheckIndoors = false };
-  
+
           if (!Core.Player.IsMounted)  {  await CommonTasks.SummonFlyingMount();  }
-  
+
           while (Core.Player.Location.Distance(v1) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p1);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v2) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p2);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v3) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p3);
             await Coroutine.Yield();
           }
-  
+
           while (Core.Player.Location.Distance(v4) > 3f)
           {
             ff14bot.Pathing.Flightor.MoveTo(p4);
@@ -5528,9 +5458,9 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
             }
 
             await Coroutine.Wait(10000, () => RaptureAtkUnitManager.GetWindowByName("RecommendEquip") != null);
-            
+
             windowByName = RaptureAtkUnitManager.GetWindowByName("RecommendEquip");
-            
+
             if (windowByName != null)
             {
                 windowByName.SendAction(1, 3, 0);
@@ -5558,23 +5488,23 @@ Known Issues:  GetTo sometimes doesn't get into range of an Aetheryte.
 			{
 				windowByName.SendAction(1, 3, 0xF);
 			}
-            
+
             await Coroutine.Wait(1000, () => SelectYesno.IsOpen);
 
             if (SelectYesno.IsOpen)
                 SelectYesno.Yes();
 
 			await Coroutine.Wait(1000, () => !SelectYesno.IsOpen);
-			
+
             await Coroutine.Sleep(200);
-			
+
 			windowByName = RaptureAtkUnitManager.GetWindowByName("Character");
 
 			if (windowByName != null)
 			{
 				AgentModule.GetAgentInterfaceById(idChar).Toggle();
 			}
-			
+
 			]]>
 		</CodeChunk>
   </CodeChunks>

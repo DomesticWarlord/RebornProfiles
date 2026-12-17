@@ -20,9 +20,9 @@
     <BehaviorDirectory></BehaviorDirectory>
     <Order>
 
-        <!-- Pre-req Quest -->
+        <!-- Standalone runs follow the equipped role. Switching gearsets here can start unrelated quests. -->
         <!-- Uncouth Customers -->
-        <If Condition="IsQuestCompleted(70418) and not IsQuestCompleted(70353) and Core.Player.ClassLevel &lt; 90">
+        <If Condition="IsQuestCompleted(70418) and not IsQuestCompleted(70353) and (HasQuest(70353) or Core.Player.ClassLevel &gt; 89)">
             <If Condition="not HasQuest(70353)">
                 <GetTo ZoneId="1185" XYZ="-46.36623, -17.970001, 184.25172" />
                 <If Condition="IsQuestAcceptQualified(70353)">
@@ -39,10 +39,6 @@
             </If>
         </If>
         <!-- Tank Role Quests -->
-        <If condition="not IsFendingClass()">
-            <RunCode name="SwitchTankJob" />
-            <WaitTimer WaitTime="2" />
-        </If>
         <If condition="IsFendingClass() and IsQuestCompleted(70353)">
 
             <If Condition="IsQuestCompleted(70353) and not IsQuestCompleted(70354) and Core.Player.ClassLevel &lt; 90">
@@ -271,23 +267,7 @@
                     <TalkTo NpcId="1012064" XYZ="-542.7787, -37.11544, -386.7094" QuestId="70359" StepId="1" />
                 </If>
                 <If Condition="GetQuestStep(70359) == 2">
-                    <If condition="not IsOnMap(401) and not ff14bot.Managers.WorldManager.HasAetheryteId(72)">
-                        <GetTo ZoneId="419" XYZ="153.03993, -12.634914, -10.403822" />
-                        <UseTransport NpcId="1011211" InteractDistance="3.0" XYZ="149.7367, -12.263968, -7.8584595" />
-                    </If>
-                    <GetTo ZoneId="401" XYZ="-579.54266, -52.89657, -419.7747" />
-                    <UserDialog DialogText="Please manually complete the solo duty" QuestId="70359" StepId="2" />
-                    <TalkTo NpcId="1048288" XYZ="-576.3485, -52.88129, -418.6618" QuestId="70359" StepId="2" />
-                    <SimpleDuty InteractNpcId="1048288" XYZ="-576.3485, -52.88129, -418.6618" QuestId="70359" StepId="2">
-                        <Hotspots>
-                            <Hotspot Radius="90" XYZ="-755, -88.450645, -712" name="Name" />
-                        </Hotspots>
-                        <TargetMobs>
-                            <TargetMob Id="13047" Weight="1" /> <!-- Unbound Raider -->
-                            <TargetMob Id="13048" Weight="1" /> <!-- Unbound Ravager -->
-                            <TargetMob Id="13046" Weight="1" /> <!-- Leophyne the Unchivalrous -->
-                        </TargetMobs>
-                    </SimpleDuty>
+                  <UserDialog QuestId="70359" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Dreams of a New Day manually, then restart this profile." />
                 </If>
                 <If Condition="GetQuestStep(70359) == 3">
                     <WaitWhile Condition="GetQuestStep(70359) == 3" />
@@ -307,11 +287,7 @@
             </If>
         </If>
         <!-- Melee Role Quests -->
-        <If condition="not IsFendingClass()">
-            <RunCode name="SwitchMeleeJob" />
-            <WaitTimer WaitTime="2" />
-        </If>
-        <If condition="IsMaimingClass() or IsScoutingClass() or IsStrikingClass() and IsQuestCompleted(70353)">
+        <If condition="(IsMaimingClass() or IsScoutingClass() or IsStrikingClass()) and IsQuestCompleted(70353)">
 
             <If Condition="IsQuestCompleted(70353) and not IsQuestCompleted(70366) and Core.Player.ClassLevel &lt; 90">
                 <UserDialog IsBotContinueAllowed="False" DialogText="Melee Role Quest - You must be 90 to take on the next quest 'The Hunter and the Hunted'" />
@@ -564,18 +540,7 @@
                     <TalkTo NpcId="1048305" XYZ="591.08875, -19.505634, 296.9253" QuestId="70371" StepId="2" />
                 </If>
                 <If Condition="GetQuestStep(70371) == 3">
-                    <If condition="not IsOnMap(622)">
-                        <GetTo ZoneId="622" XYZ="587.96674, -19.505636, 298.24402" />
-                    </If>
-                    <UserDialog IsBotContinueAllowed="False" DialogText="Please complete the solo duty manually.\nStand in the lines to prevent the NPC from dying. Make sure to do the ATM." QuestId="70371" StepId="3" />
-                    <SimpleDuty InteractNpcId="1048305" XYZ="591.08875, -19.505634, 296.9253" QuestId="70371" StepId="3">
-                        <Hotspots>
-                            <Hotspot Radius="90" XYZ="4.019555, -0.5000001, 257.99875" name="Name" />
-                        </Hotspots>
-                        <TargetMobs>
-                            <TargetMob Id="12846" Weight="1" /> <!-- Silvertongue Samidare -->
-                        </TargetMobs>
-                    </SimpleDuty>
+                  <UserDialog QuestId="70371" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Hunter True manually, then restart this profile." />
                 </If>
                 <If Condition="GetQuestStep(70371) == 4">
                     <WaitWhile Condition="GetQuestStep(70371) == 4" />
@@ -591,10 +556,6 @@
             </If>
         </If>
         <!-- Healer Role Quests -->
-        <If condition="not IsHealingClass()">
-            <RunCode name="SwitchHealsJob" />
-            <WaitTimer WaitTime="2" />
-        </If>
         <If condition="IsHealingClass() and IsQuestCompleted(70353)">
 
             <If Condition="IsQuestCompleted(70353) and not IsQuestCompleted(70360) and Core.Player.ClassLevel &lt; 90">
@@ -845,20 +806,7 @@
                     <TalkTo NpcId="1046319" XYZ="-335.3476, 69.418495, 155.87085" QuestId="70365" StepId="1" />
                 </If>
                 <If Condition="GetQuestStep(70365) == 2">
-                    <If condition="not IsOnMap(137)">
-                        <TeleportTo Name="Wineport" AetheryteId="12" />
-                    </If>
-                    <FlyTo AllowedVariance="1" XYZ="-331.84494, 68.81663, 157.65187" Land="True" /> <!-- ZoneId="137" -->
-                    <UserDialog IsBotContinueAllowed="False" DialogText="Please complete the solo duty manually.\nYour job is to keep Loashkana alive. Make sure to cast Esuna on you and the NPC when the duty tells you to." QuestId="70365" StepId="2" />
-                    <SimpleDuty InteractNpcId="1046319" XYZ="-335.3476, 69.418495, 155.87085" QuestId="70365" StepId="2">
-                        <Hotspots>
-                            <Hotspot Radius="90" XYZ="-2.293921, 5.7421575, -76.45416" name="Name" />
-                        </Hotspots>
-                        <TargetMobs>
-                            <TargetMob Id="12743" Weight="1" /> <!-- Ellerete Venomheart -->
-                        </TargetMobs>
-                    </SimpleDuty>
-                    <TalkTo NpcId="1046319" XYZ="-335.3476, 69.418495, 155.87085" QuestId="70365" StepId="2" />
+                  <UserDialog QuestId="70365" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for An Antidote for Anarchy manually, then restart this profile." />
                 </If>
                 <If Condition="GetQuestStep(70365) == 4">
                     <If condition="not IsOnMap(137)">
@@ -878,10 +826,6 @@
             </If>
         </If>
         <!-- Physical Ranged Role Quests -->
-        <If condition="not IsAimingClass()">
-            <RunCode name="SwitchPRangeJob" />
-            <WaitTimer WaitTime="2" />
-        </If>
         <If condition="IsAimingClass() and IsQuestCompleted(70353)">
 
             <If Condition="IsQuestCompleted(70353) and not IsQuestCompleted(70372) and Core.Player.ClassLevel &lt; 90">
@@ -1137,20 +1081,7 @@
                     <TalkTo NpcId="1048327" XYZ="723.781, 69.99991, 545.5862" QuestId="70377" StepId="1" />
                 </If>
                 <If Condition="GetQuestStep(70377) == 2">
-                    <If condition="not IsOnMap(621)">
-                        <TeleportTo Name="The Ala Mhigan Quarter" AetheryteId="103" />
-                        <FlyTo AllowedVariance="1" XYZ="725.7434, 70, 539.93756" Land="True" /> <!-- ZoneId="621" -->
-                    </If>
-                    <UserDialog IsBotContinueAllowed="False" DialogText="Please complete the solo duty manually.\nThe main mechanic is to hit the shielded mechs on the glowey side." QuestId="70377" StepId="2" />
-                    <SimpleDuty InteractNpcId="1048327" XYZ="723.781, 69.99991, 545.5862" QuestId="70377" StepId="2">
-                        <Hotspots>
-                            <Hotspot Radius="90" XYZ="-199.0541, 34.867065, 76.58118" name="Name" />
-                        </Hotspots>
-                        <TargetMobs>
-                            <TargetMob Id="12926" Weight="1" /> <!-- Unyielding Mettle -->
-                            <TargetMob Id="12927" Weight="1" /> <!-- Cracked Mettle -->
-                        </TargetMobs>
-                    </SimpleDuty>
+                  <UserDialog QuestId="70377" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Mightiest Shield manually, then restart this profile." />
                 </If>
                 <If Condition="GetQuestStep(70377) == 3">
                     <WaitWhile Condition="GetQuestStep(70377) == 3" />
@@ -1169,10 +1100,6 @@
             </If>
         </If>
         <!-- Casting Role Quests -->
-        <If condition="not IsCastingClass()">
-            <RunCode name="SwitchMRangeJob" />
-            <WaitTimer WaitTime="2" />
-        </If>
         <If condition="IsCastingClass() and IsQuestCompleted(70353)">
 
             <If Condition="IsQuestCompleted(70353) and not IsQuestCompleted(70378) and Core.Player.ClassLevel &lt; 90">
@@ -1440,20 +1367,7 @@
                     </If>
                 </If>
                 <If Condition="GetQuestStep(70383) == 1">
-                    <If condition="not IsOnMap(957)">
-                        <TeleportTo Name="Palaka's Stand" AetheryteId="171" />
-                    </If>
-                    <FlyTo AllowedVariance="1" XYZ="-80.93013, 100.00526, -713.75146" Land="True" />
-                    <SimpleDuty InteractNpcId="1048374" XYZ="-77.04285, 99.946754, -711.0552" QuestId="70383" StepId="2">
-                        <Hotspots>
-                            <Hotspot Radius="90" XYZ="668, -180.74872, 39.5" name="Name" />
-                        </Hotspots>
-                        <TargetMobs>
-                            <TargetMob Id="13176" Weight="1" /> <!-- Virazahn the Deceiver -->
-                            <TargetMob Id="13179" Weight="1" /> <!-- Cultivated Ochu -->
-                            <TargetMob Id="13178" Weight="10" /> <!-- Perch of the Apex -->
-                        </TargetMobs>
-                    </SimpleDuty>
+                  <UserDialog QuestId="70383" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Heroes and Pretenders manually, then restart this profile." />
                 </If>
                 <If Condition="GetQuestStep(70383) == 3">
                     <If condition="not IsOnMap(957)">
@@ -1671,68 +1585,13 @@
                 </If>
             </If>
 
-
         </If>
 
     </Order>
     <GrindAreas>
     </GrindAreas>
     <CodeChunks>
-        <CodeChunk Name="SwitchTankJob">
-        <![CDATA[
-        var gearSets = GearsetManager.GearSets.Where(i => i.InUse && (int)i.Class is 19 or 21 or 32 or 37).ToList().OrderByDescending(i=> i.Gear.First().Item.ItemLevel);
 
-        if (gearSets.Any())
-        {
-            gearSets.First().Activate();
-            await Coroutine.Sleep(2000);
-        }
-        ]]>
-    </CodeChunk>
-        <CodeChunk Name="SwitchHealsJob">
-        <![CDATA[
-        var gearSets = GearsetManager.GearSets.Where(i => i.InUse && (int)i.Class is 24 or 28 or 33 or 40).ToList().OrderByDescending(i=> i.Gear.First().Item.ItemLevel);
-
-        if (gearSets.Any())
-        {
-            gearSets.First().Activate();
-            await Coroutine.Sleep(2000);
-        }
-        ]]>
-    </CodeChunk>
-        <CodeChunk Name="SwitchPRangeJob">
-        <![CDATA[
-        var gearSets = GearsetManager.GearSets.Where(i => i.InUse && (int)i.Class is 23 or 31 or 38).ToList().OrderByDescending(i=> i.Gear.First().Item.ItemLevel);
-
-        if (gearSets.Any())
-        {
-            gearSets.First().Activate();
-            await Coroutine.Sleep(2000);
-        }
-        ]]>
-    </CodeChunk>
-        <CodeChunk Name="SwitchMRangeJob">
-        <![CDATA[
-        var gearSets = GearsetManager.GearSets.Where(i => i.InUse && (int)i.Class is 25 or 27 or 35 or 42).ToList().OrderByDescending(i=> i.Gear.First().Item.ItemLevel);
-
-        if (gearSets.Any())
-        {
-            gearSets.First().Activate();
-            await Coroutine.Sleep(2000);
-        }
-        ]]>
-    </CodeChunk>
-        <CodeChunk Name="SwitchMeleeJob">
-        <![CDATA[
-        var gearSets = GearsetManager.GearSets.Where(i => i.InUse && (int)i.Class is 20 or 22 or 30 or 34 or 39 or 41).ToList().OrderByDescending(i=> i.Gear.First().Item.ItemLevel);
-
-        if (gearSets.Any())
-        {
-            gearSets.First().Activate();
-            await Coroutine.Sleep(2000);
-        }
-        ]]>
-    </CodeChunk>
         <CodeChunk Name="TurnOffMount">
       <![CDATA[
         ff14bot.Settings.CharacterSettings.Instance.UseMount = false;

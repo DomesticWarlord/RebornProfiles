@@ -160,11 +160,14 @@
 			</If>		
 			<Grind GrindRef="Anantaboga" While="not GameObjectManager.GetObjectByNPCId(1696).CurrentHealth == 0"/> <!-- Fight final boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>			
 		</If>
 	</If>
@@ -178,8 +181,8 @@
 			<Hotspot Radius="200" XYZ="-33.37984,0.0999999,0.07623291" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Lunatic Priest" Id="1690" Weight="1" />
-			<TargetMob Name="Psycheflayer " Id="1689" Weight="2" />			
+			<TargetMob Id="1690" Weight="1" />
+			<TargetMob Id="1689" Weight="2" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="DemonWall">
@@ -187,7 +190,7 @@
 			<Hotspot Radius="200" XYZ="200.0683,21.99992,-152" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Demon Wall" Id="1694" Weight="1" />	
+			<TargetMob Id="1694" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="Anantaboga">
@@ -195,7 +198,7 @@
 			<Hotspot Radius="200" XYZ="-0.04577636,48.2028,0" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Demon Wall" Id="1696" Weight="1" />	
+			<TargetMob Id="1696" Weight="1" />
         </TargetMobs>
 	</GrindArea>	
   </GrindAreas>

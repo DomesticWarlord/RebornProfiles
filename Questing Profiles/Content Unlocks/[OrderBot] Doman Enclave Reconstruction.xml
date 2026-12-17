@@ -4,7 +4,7 @@
   Authors: DomesticWarlord86
 -->
 <Profile>
-  <Name></Name>
+  <Name>Doman Enclave Reconstruction</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
   
@@ -51,7 +51,7 @@
       </If>
     </If>
     <If Condition="GetQuestStep(65581) == 1">
-      <GetTo ZoneId="156" Subzone="1392" XYZ="25.36885, 29, -823.7762"/>
+      <GetTo ZoneId="156" XYZ="25.36885, 29, -823.7762"/>
       <LLTalkTo NpcId="1001304" XYZ="25.58936, 29, -825.3757" QuestId="65581" StepId="1"/>
     </If>		
 		<If Condition="GetQuestStep(65581) == 2">
@@ -204,7 +204,7 @@
 			<If condition="not IsOnMap(759)">
 				<TeleportTo Name="Camp Bronze Lake" AetheryteId="15"/>
 			</If>
-      <MoveTo ZoneId="759" XYZ="31.24518, 0.2657571, 26.82043"/>
+      <MoveTo XYZ="31.24518, 0.2657571, 26.82043"/>
       <TurnIn QuestId="68677" NpcId="1024791" XYZ="31.60144, 0.265757, 28.91589"/>
       <LLSmallTalk/>
     </If>		

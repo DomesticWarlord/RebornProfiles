@@ -71,7 +71,9 @@ Authors:  DomesticWarlord
 				<LLToast message="Working on quest 'The Sword in the Stone' to unlock The Ruby Sea Aether Currents" />
 				<If Condition="not HasQuest(68229)">
 					<GetTo ZoneId="613" XYZ="565.2492, -61.97559, -146.0982" />
-					<PickupQuest QuestId="68229" NpcId="1023357" XYZ="565.2492, -61.97559, -146.0982" />
+					<If Condition="IsQuestAcceptQualified(68229)">
+					  <PickupQuest QuestId="68229" NpcId="1023357" XYZ="565.2492, -61.97559, -146.0982" />
+					</If>
 				</If>
 				<If Condition="GetQuestStep(68229) == 1">
 					<GetTo ZoneId="613" XYZ="608.8949, -2.825304, -91.27941" />
@@ -125,8 +127,7 @@ Authors:  DomesticWarlord
 					<TalkTo NpcId="1023293" XYZ="-957.1526, -895.9945, 756.8322" QuestId="68168" StepId="2" />
 				</If>
 				<If Condition="GetQuestStep(68168) == 3">
-					<LoadPFWPFDungeon ProfileName="Shisui of the Violet Tides" QueueType="2" AutoParty="True" />
-					<UserDialog QuestId="68168" StepId="3" IsBotContinueAllowed="True" DialogText="Please complete the 4-player duty Shisui of the Violet Tides." />
+					<UserDialog IsBotContinueAllowed="False" DialogText="Complete Shisui of the Violet Tides manually, leave the instance and restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(68168) == 4">
 					<SwimTo XYZ="-957.8771, -897.8815, 756.8673" />
@@ -478,7 +479,8 @@ Authors:  DomesticWarlord
 				<LLToast message="Working on quest 'Magiteknical Failure' to unlock The Fringes Aether Currents" />
 				<If Condition="not HasQuest(68175)">
 					<GetTo ZoneId="612" XYZ="-651.0829, 129.9965, -511.4065" />
-					<If Condition="IsQuestAcceptQualified(68175)">D <PickupQuest QuestId="68175" NpcId="1019517" XYZ="-651.0829, 129.9965, -511.4065" />
+					<If Condition="IsQuestAcceptQualified(68175)">
+						<PickupQuest QuestId="68175" NpcId="1019517" XYZ="-651.0829, 129.9965, -511.4065" />
 					</If>
 				</If>
 				<If Condition="GetQuestStep(68175) == 1">
@@ -541,22 +543,43 @@ Authors:  DomesticWarlord
 			</If>
 
 			<!-- Eyes Bigger Than Her Stomach (0) -->
-			<If Condition="not IsQuestCompleted(68357) and IsQuestCompleted(68066)">
-				<LLToast message="Working on quest 'Eyes Bigger Than Her Stomach' to unlock The Fringes Aether Currents" />
-				<If Condition="not HasQuest(68357)">
-					<GetTo ZoneId="612" XYZ="432.6592, 114.4957, 233.5652" />
-					<If Condition="IsQuestAcceptQualified(68357)">
-						<PickupQuest QuestId="68357" NpcId="1020807" XYZ="432.6592, 114.4957, 233.5652" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(68357) == 1">
-					<GetTo ZoneId="612" XYZ="484.3365, 76.26219, 207.9651" />
-					<UseItem ItemId="2002324" NpcId="5693" XYZ="484.3365, 76.26219, 207.9651" InCombatOnly="True" UseHealthPercent="35" QuestId="68357" StepId="1" Radius="200" />
-				</If>
-				<If Condition="GetQuestStep(68357) == 255">
-					<GetTo ZoneId="612" XYZ="432.8989, 114.5068, 233.9212" />
-					<TurnIn ItemId="2002325" NpcId="1020807" XYZ="432.8989, 114.5068, 233.9212" QuestId="68357" StepId="255" />
-				</If>
+			<If Condition="not IsQuestCompleted(68357) and IsQuestCompleted(68066) and Core.Player.ClassLevel &gt; 66">
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「ギラバニア辺境地帯」の風脈を解放するため、クエスト「嬉しい置き土産」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « La peur du ventre vide » en cours pour débloquer les vents éthérés dans la zone « Les Marges »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Geschenk der Garlear“ läuft, um die Ätherquellen im Gebiet „Abanisches Grenzland“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「谢谢你，帝国军」，以解锁「基拉巴尼亚边区」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「謝謝你，帝國軍」，以解鎖「基拉巴尼亞邊區」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘The Fringes’의 풍맥을 개방하기 위해 ‘Eyes Bigger than Her Stomach’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'Eyes Bigger than Her Stomach' to unlock The Fringes Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(68357)">
+			    <GetTo ZoneId="612" XYZ="432.6592, 114.4957, 233.5652" />
+			    <If Condition="IsQuestAcceptQualified(68357)">
+			      <PickupQuest QuestId="68357" NpcId="1020807" XYZ="432.6592, 114.4957, 233.5652" />
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(68357) == 1">
+			    <GetTo ZoneId="612" XYZ="484.3365, 76.26219, 207.9651" />
+			    <WeakenAndUseItem QuestId="68357" StepId="1" While="GetQuestStep(68357) == 1" ItemId="2002324" NpcIds="5693" XYZ="484.3365, 76.26219, 207.9651" Radius="200" UseHealthPercent="35" />
+			  </If>
+			  <If Condition="GetQuestStep(68357) == 255">
+			    <GetTo ZoneId="612" XYZ="432.8989, 114.5068, 233.9212" />
+			    <TurnIn ItemId="2002325" NpcId="1020807" XYZ="432.8989, 114.5068, 233.9212" QuestId="68357" StepId="255" />
+			  </If>
 			</If>
 
 			<!-- Unexpected Guests (1) -->
@@ -850,22 +873,44 @@ Authors:  DomesticWarlord
 			</If>
 
 			<!-- Are They Ill Tempered -->
-			<If Condition="not IsQuestCompleted(68419) and IsQuestCompleted(68087)">
-				<LLToast message="Working on quest 'Are They Ill Tempered' to unlock The Lochs Aether Currents" />
-				<If Condition="not HasQuest(68419)">
-					<GetTo ZoneId="621" XYZ="-539.7319, 7.611982, 52.4417" />
-					<If Condition="IsQuestAcceptQualified(68419)">
-						<PickupQuest QuestId="68419" NpcId="1022991" XYZ="-539.7319, 7.611982, 52.4417" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(68419) == 1">
-					<GetTo ZoneId="621" XYZ="-156.9747, 2.799993, 196.0645" />
-					<UseItem ItemId="2002315" NpcId="5719" XYZ="-142.7926, -0.3, 136.9581" Radius="200" InCombatOnly="True" UseHealthPercent="35" QuestId="68419" StepId="1" />
-				</If>
-				<If Condition="GetQuestStep(68419) == 255">
-					<GetTo ZoneId="621" XYZ="-539.7079, 7.611982, 52.32739" />
-					<TurnIn QuestId="68419" ItemId="2002316" NpcId="1022991" XYZ="-539.7079, 7.611982, 52.32739" />
-				</If>
+			<If Condition="not IsQuestCompleted(68419) and IsQuestCompleted(68087) and Core.Player.ClassLevel &gt; 68">
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「ギラバニア湖畔地帯」の風脈を解放するため、クエスト「魔物は使いよう」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « Une résistance à toute épreuve » en cours pour débloquer les vents éthérés dans la zone « Les Lacs »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Yabby-Dabby-Duu!“ läuft, um die Ätherquellen im Gebiet „Das Fenn“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「魔物的使用方法」，以解锁「基拉巴尼亚湖区」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「魔物的使用方法」，以解鎖「基拉巴尼亞湖區」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘The Lochs’의 풍맥을 개방하기 위해 ‘Are They Ill-tempered’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'Are They Ill-tempered' to unlock The Lochs Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(68419)">
+			    <GetTo ZoneId="621" XYZ="-539.7319, 7.611982, 52.4417" />
+			    <If Condition="IsQuestAcceptQualified(68419)">
+			      <PickupQuest QuestId="68419" NpcId="1022991" XYZ="-539.7319, 7.611982, 52.4417" />
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(68419) == 1">
+			    <GetTo ZoneId="621" XYZ="-156.9747, 2.799993, 196.0645" />
+			    <Dismount />
+			    <WeakenAndUseItem QuestId="68419" StepId="1" While="GetQuestStep(68419) == 1" ItemId="2002315" NpcIds="5719" XYZ="-142.7926, -0.3, 136.9581" Radius="200" UseHealthPercent="35" />
+			  </If>
+			  <If Condition="GetQuestStep(68419) == 255">
+			    <GetTo ZoneId="621" XYZ="-539.7079, 7.611982, 52.32739" />
+			    <TurnIn QuestId="68419" ItemId="2002316" NpcId="1022991" XYZ="-539.7079, 7.611982, 52.32739" />
+			  </If>
 			</If>
 
 			<If Condition="not IsAetherCurrentCompleted(621,8)">
@@ -1006,7 +1051,6 @@ Func<Clio.Utilities.Vector3, Clio.Utilities.Vector3, System.Threading.Tasks.Task
     return result;
 };
 
-
 try
 {
     if (Core.Me.IsMounted) await ff14bot.Behavior.CommonTasks.StopAndDismount();
@@ -1052,7 +1096,6 @@ finally
     ff14bot.Settings.CharacterSettings.Instance.UseMount = savedMount;
     ff14bot.Helpers.Logging.Write("[SwordStone] Traversal released at=" + Core.Me.Location + " step=" + QuestLogManager.GetQuestStep(68229));
 }
-
 
 ]]></CodeChunk>
 		<CodeChunk Name="SwordStoneExit"><![CDATA[

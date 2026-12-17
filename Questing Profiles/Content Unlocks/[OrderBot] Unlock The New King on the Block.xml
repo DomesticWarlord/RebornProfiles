@@ -5,7 +5,7 @@
 -->
 <Profile>
   <Name>[OrderBot] Unlock The New King on the Block</Name>
-  <BehaviorDirectory>..\Quest Behaviors</BehaviorDirectory>
+  <BehaviorDirectory />
   <Order>
     <!-- The New King on the Block -->
     <If Condition="not HasQuest(67090) and not IsQuestCompleted(67090)">

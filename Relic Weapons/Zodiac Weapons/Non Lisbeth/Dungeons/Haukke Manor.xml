@@ -33,7 +33,7 @@
 			<Grind GrindRef="FirstBoss" While="not GameObjectManager.GetObjectByNPCId(423).CurrentHealth == 0"/> <!-- Fight First Boss -->
 			<UseObject NpcId="2000324" Radius="50" XYZ="2.176069,0,0.1644126" condition="GetInstanceTodo(1) == 0"/>
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>			
 		</If>
 		
@@ -62,7 +62,7 @@
 			<MoveTo XYZ="-18.87221, -18.93448, -0.6442814"/>	
 			<Grind GrindRef="SecondBoss" While="not GameObjectManager.GetObjectByNPCId(2001235)"/> <!-- Fight Second Boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<UseObject NpcId="2001235" Radius="50" XYZ="3.950047,-18.77998,-1.937151" condition="GetInstanceTodo(3) == 0"/>	<!-- Pickup bloody parchment -->
 			<If condition="GetInstanceTodo(3) == 1 and ActionManager.IsReturnReady">
@@ -159,11 +159,14 @@
 			<MoveTo XYZ="17.09274, 17, -0.02151978"/>
 			<Grind GrindRef="FinalBoss" While="not GameObjectManager.GetObjectByNPCId(422).CurrentHealth == 0"/> <!-- Fight final boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>			
 		</If>					
 	</If>

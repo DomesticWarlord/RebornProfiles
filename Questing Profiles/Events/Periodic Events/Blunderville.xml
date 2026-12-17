@@ -68,7 +68,7 @@
   </Order>
   <GrindAreas> </GrindAreas>
   <CodeChunks>
-    <CodeChunk Type=" Definition" Name=" Logger">
+    <CodeChunk Type="Definition" Name="Logger">
         <![CDATA[
   
           public static bool ShouldDance = true;
@@ -77,7 +77,7 @@
       ]]>
       </CodeChunk>
 
-    <CodeChunk Type=" Definition" Name=" Dances">
+    <CodeChunk Type="Definition" Name="Dances">
         <![CDATA[
   
         public static LlamaLibrary.Helpers.ChatBroadcaster EmoteBroadcaster = new LlamaLibrary.Helpers.ChatBroadcaster(MessageType.StandardEmotes);
@@ -107,7 +107,7 @@
   
       ]]>
       </CodeChunk>
-    <CodeChunk Name=" QueueBlunderville">
+    <CodeChunk Name="QueueBlunderville">
         <![CDATA[
   
   
@@ -248,7 +248,7 @@
   
         ]]>
       </CodeChunk>
-    <CodeChunk Name=" LeaveBlunderville">
+    <CodeChunk Name="LeaveBlunderville">
         <![CDATA[
   
         Log.Information("We have been eliminated. Leaving Blunderville");

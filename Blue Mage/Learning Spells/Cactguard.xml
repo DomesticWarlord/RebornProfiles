@@ -17,7 +17,7 @@
     <If Condition="not HasQuest(65632) and not IsQuestCompleted(65632)">
       <GetTo ZoneId="156" XYZ="26.70581, 21.25273, -637.3229"/>
       <If Condition="not IsQuestAcceptQualified(65632)">
-        <RunCode Name="Unlock_Normal_Mode"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the normal version of The Sunken Temple of Qarn and check the hard mode unlock prerequisites. Restart this profile when eligible." />
       </If>
       <If Condition="IsQuestAcceptQualified(65632)">
         <PickupQuest QuestId="65632" NpcId="1005524" XYZ="27.29834, 21.2714, -635.9808"/>
@@ -87,7 +87,12 @@
 				<Grind GrindRef="SecondBoss" while="GetInstanceTodo(3) == 0"/> <!-- Fight the second boss -->
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty/>
+					<If Condition="DutyManager.InInstance and PartyManager.IsInParty and DirectorManager.ActiveDirector != null and not IsDutyEnded()">
+					  <UserDialog IsBotContinueAllowed="False" DialogText="This route is for solo farming. Finish the duty with your party and restart outside the instance." />
+					</If>
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and (not PartyManager.IsInParty or IsDutyEnded())">
+					  <LLLeaveDuty />
+					</If>
 				</While>		
 			</If>
 

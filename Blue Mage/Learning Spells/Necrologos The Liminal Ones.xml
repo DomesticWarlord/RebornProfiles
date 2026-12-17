@@ -38,9 +38,9 @@
 					</While>
 				</While>
 				<If condition=" IsLeveComplete(657)">
-					<RunCode Name=" CloseTimer" />
+					<RunCode Name="CloseTimer" />
 					<TurnInLeve NpcId=" 1004348" XYZ=" 415.9761,-6.061038,-444.419" />
-					<LLoadProfile Path="../../Start.xml" />
+					<LLoadProfile Path="../BLU Level Quest Spells.xml" />
 				</If>
 			</If>
 
@@ -84,10 +84,10 @@
 				<Hotspot Radius="500" XYZ="122.301,-6.745001,-533.3486" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="Beggar Shramana" Id="1767" Weight="1" />
-				<TargetMob Name="Beggar Bonze" Id="1766" Weight="1" />
-				<TargetMob Name="Ice Sprite" Id="114" Weight="1" />
-				<TargetMob Name="Bloodshot Eye" Id="1768" Weight="100" />
+				<TargetMob Id="1767" Weight="1" />
+				<TargetMob Id="1766" Weight="1" />
+				<TargetMob Id="114" Weight="1" />
+				<TargetMob Id="1768" Weight="100" />
 			</TargetMobs>
 		</GrindArea>
 	</GrindAreas>

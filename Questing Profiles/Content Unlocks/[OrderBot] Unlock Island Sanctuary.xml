@@ -25,7 +25,7 @@
           <GetTo ZoneId="135" XYZ="172.0538, 14.09591, 668.9832" />
           <UseTransport NpcId="1043621" InteractDistance="3.0" XYZ="174.1207, 14.09592, 667.5669" QuestId="70179" />
         </If>
-        <MoveTo ZoneId="1055" XYZ="-391.5246, 3.059425, 236.3775" />
+        <MoveTo XYZ="-391.5246, 3.059425, 236.3775" />
         <TalkTo NpcId="1043622" XYZ="-389.8528, 3.250122, 238.3611" QuestId="70179" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70179) == 255">

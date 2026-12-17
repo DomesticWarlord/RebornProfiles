@@ -69,27 +69,7 @@
 				<TalkTo NpcId="1021439" XYZ="-513.7255, -16.42, -6.668213" QuestId="68113" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(68113) == 2">
-				<GetTo ZoneId="145" XYZ="-505.6382, -17.81084, 28.70215" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021440" XYZ="-505.6382, -17.81084, 28.70215" QuestId="68113" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-504.5141, -20.59241, 56.39757" Radius="90" />
-						<HotSpot XYZ="-545.2692, -17.77956, 83.10616" Radius="90" />
-						<HotSpot XYZ="-517.4673, -21.90821, 112.1676" Radius="90" />
-						<HotSpot XYZ="-476.1711, -26.44986, 77.82757" Radius="90" />
-						<HotSpot XYZ="-427.6277, -29.30166, 23.48058" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6786" Weight="6000" /> <!-- Empty Archmagus -->
-						<TargetMob Id="6676" Weight="5000" /> <!-- Bloodshot Hecteyes -->
-						<TargetMob Id="1768" Weight="4000" /> <!-- Bloodshot Eye -->
-						<TargetMob Id="6677" Weight="3000" /> <!-- Bloody Cur -->
-						<TargetMob Id="6691" Weight="2000" /> <!-- Empty Magus -->
-						<TargetMob Id="6675" Weight="1000" /> <!-- Sarameya -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68113" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Crimson Duelist manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68113) == 3">
 				<GetTo ZoneId="145" XYZ="-428.5801, -29.27635, 24.82642" />
@@ -230,31 +210,7 @@
 				<GetTo ZoneId="138" XYZ="304.7413, -36.40591, 314.5385" />
 			</If>
 			<If Condition="GetQuestStep(68116) == 4">
-				<If Condition="not IsQuestCompleted(66060)">
-					<If Condition="not IsOnMap(138)">
-						<GetTo ZoneId="138" XYZ="317.4333, -36.325, 352.8649" />
-					</If>
-					<If Condition="IsOnMap(138) and not (IsOnSubMap(461) or IsOnSubMap(173) or IsOnSubMap(228))">
-						<UseTransport Name="Ferry Skipper" NpcId="1003584" DialogOption="2" InteractDistance="3.0" XYZ="317.4333, -36.325, 352.8649" />
-					</If>
-				</If>
-				<GetTo ZoneId="138" XYZ="-289.1432, -40.63008, 420.4623" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021469" XYZ="-289.1432, -40.63008, 420.4623" QuestId="68116" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-314.8452, -41.28702, 680.295" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6346" Weight="6000" /> <!-- Shadow Sprite -->
-						<TargetMob Id="1854" Weight="5000" /> <!-- Dead Man's Moan -->
-						<TargetMob Id="6787" Weight="4000" /> <!-- Empty Magus -->
-						<TargetMob Id="6691" Weight="3000" /> <!-- Empty Magus -->
-						<TargetMob Id="6673" Weight="2000" /> <!-- Empty Archmagus -->
-						<TargetMob Id="6672" Weight="1000" /> <!-- Fear Gorta -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68116" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Vermilion Vendetta manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68116) == 5">
 				<GetTo ZoneId="138" XYZ="-304.8906, -40.17231, 660.1815" />
@@ -343,20 +299,7 @@
 				<TalkTo NpcId="1021490" XYZ="211.5663, -17.61211, -469.5049" QuestId="68118" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(68118) == 6">
-				<GetTo ZoneId="156" XYZ="376.8215, -17.56317, -343.679" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2008526" XYZ="376.8215, -17.56317, -343.679" QuestId="68118" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="382.7737, -17.73706, -350.8944" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6671" Weight="3000" /> <!-- Voidfire -->
-						<TargetMob Id="6669" Weight="2000" /> <!-- Empty Assassin -->
-						<TargetMob Id="6670" Weight="1000" /> <!-- Lambard the Regal -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68118" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Stained in Scarlet manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68118) == 7">
 				<WaitWhile Condition="GetQuestStep(68118) == 7" />
@@ -439,7 +382,7 @@
 				<UseObject NpcId="2008291" XYZ="-299.4888, 200.7019, -240.5585" Radius="10" UseTimes="1" QuestId="68120" StepId="2" />
 				<If Condition="not IsQuestCompleted(66060)">
 					<If Condition="IsOnMap(620) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-281.5421, 200.7199, -275.0992)) &lt; 45">
-						<ClimbHill Name="Ziggurat Ledge" Start="-293.5586, 200.7199, -238.6227" End="-293.6911, 202.1412, -229.7622" />
+						<ClimbHill Start="-293.5586, 200.7199, -238.6227" End="-293.6911, 202.1412, -229.7622" />
 						<MoveTo Name="Jump" Distance="1" UseMesh="False" XYZ="-281.967, 201.6015, -230.1202" />
 					</If>
 				</If>
@@ -488,32 +431,7 @@
 				<TalkTo NpcId="1021779" XYZ="-5.44751, 211, -39.6582" QuestId="68121" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68121) == 3">
-				<GetTo ZoneId="399" XYZ="277.119, 232.541, 785.5801" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021783" XYZ="277.119, 232.541, 785.5801" QuestId="68121" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="364.1259, -39.0174, -61.63129" Radius="5" /> <!-- Pile of Books -->
-						<HotSpot XYZ="368.9174, -39.0174, -67.61273" Radius="5" /> <!-- Pile of Books -->
-						<HotSpot XYZ="376.7352, -39, -72.19662" Radius="5" /> <!-- Pile of Books -->
-						<HotSpot XYZ="384.6841, -39, -51.21257" Radius="5" /> <!-- Pile of Books -->
-						<HotSpot XYZ="376.9069, -39, -47.19531" Radius="5" /> <!-- Pile of Books -->
-						<HotSpot XYZ="378.0697, -39, -59.71389" Radius="10" /> <!-- Rhapsodies Quadrangle -->
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Pile of Books" NpcId="2007939" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="6668" Weight="2000" /> <!-- The Lasting Manuscript -->
-						<TargetMob Id="3913" Weight="1500" /> <!-- Sentient Tome -->
-						<TargetMob Id="3912" Weight="1400" /> <!-- Sentient Inkhorn -->
-						<TargetMob Id="3921" Weight="1300" /> <!-- Speedreader -->
-						<TargetMob Id="3922" Weight="1200" /> <!-- Skatene -->
-						<TargetMob Id="3920" Weight="1100" /> <!-- Logos -->
-						<TargetMob Id="3930" Weight="1000" /> <!-- The Everliving Bibliotaph -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68121" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Nightkin manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68121) == 4">
 				<GetTo ZoneId="399" XYZ="277.119, 232.541, 785.5801" />

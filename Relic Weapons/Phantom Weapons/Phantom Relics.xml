@@ -80,11 +80,14 @@
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
 
-    <While condition="DutyManager.InInstance and not IsDutyEnded()">
+    <While condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())">
       <RunCode name="LoadProfile" />
     </While>
-    <While condition="DutyManager.InInstance and IsDutyEnded()">
-      <LLLeaveDuty />
+    <While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+      <WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+      <If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+        <LLLeaveDuty />
+      </If>
     </While>
 
     <If Condition="not IsQuestCompleted(70847)">

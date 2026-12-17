@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="ToxicToad">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="20" xyz="252.7046, -19.71835, -131.7899" />
 					<Hotspot radius="20" xyz="286.568, -19.71835, -91.05569" />

@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="TricksterImp">
-				<minLevel>6</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>6</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="50" xyz="308.1357, 15.39803, 160.7998" />
 				</Hotspots>

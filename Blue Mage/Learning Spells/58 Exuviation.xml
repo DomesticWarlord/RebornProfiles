@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="AbalathianWamoura">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="-644.0805, -58.41392, -274.7453" name="AbalathianWamoura"/>
 						<Hotspot radius="50" xyz="-652.777, -58.71192, -224.46265" name="AbalathianWamoura"/>

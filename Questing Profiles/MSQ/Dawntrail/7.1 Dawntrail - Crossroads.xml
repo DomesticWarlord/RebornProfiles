@@ -244,24 +244,7 @@
         </If>
       </If>
       <If Condition="GetQuestStep(70785) == 1">
-        <GetTo ZoneId="1190" XYZ="291.7731, -16.862602, -525.6928" />
-        <UserDialog DialogText="Please manually complete the solo duty." QuestId="70785" StepId="1" />
-        <!-- <Hook Name="WarmthOfFamily" Operation="A" Location="TreeStart" /> -->
-        <SimpleDuty InteractNpcId="1052248" XYZ="293.93445, -16.71379, -528.70984" QuestId="70785" StepId="1">
-          <HotSpots>
-            <HotSpot Radius="500" XYZ="417.58298, -16.443596, -137.5303" name="Name" />
-          </HotSpots>
-          <TargetMobs>
-            <TargetMob Id="13589" Weight="1" /> <!-- Yeheheceyaa -->
-            <TargetMob Id="13590" Weight="1" /> <!-- Ceratoraptor -->
-            <TargetMob Id="13591" Weight="1" /> <!-- Horned Lizard -->
-            <TargetMob Id="13592" Weight="1" /> <!-- Alligator -->
-            <TargetMob Id="13593" Weight="1" /> <!-- Alpha Alligator -->
-            <TargetMob Id="13594" Weight="1" /> <!-- Tturuhhetso -->
-            <TargetMob Id="13595" Weight="1000" /> <!-- Scale-armored Leg -->
-          </TargetMobs>
-        </SimpleDuty>
-        <!-- <Hook Name="WarmthOfFamily" Operation="R" Location="TreeStart" /> -->
+        <UserDialog QuestId="70785" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70785 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70785) == 2">
         <WaitWhile Condition="GetQuestStep(70785) == 2" />
@@ -326,7 +309,6 @@
         <TurnIn QuestId="70786" NpcId="1052267" XYZ="-3.7080078, -7.4505806E-08, 9.170593" />
       </If>
     </If>
-
 
   </Order>
   <GrindAreas>

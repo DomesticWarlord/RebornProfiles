@@ -24,20 +24,7 @@
 				<TalkTo NpcId="1006756" XYZ="-16.89185, 10.17425, -246.8757" QuestId="66627" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(66627) == 2">
-				<GetTo ZoneId="146" XYZ="-347.158, 0.9522244, 741.3595" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1006786" XYZ="-347.158, 0.9522244, 741.3595" QuestId="66627" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-346.984, 1.082716, 745.409" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2104" Weight="3000" /> <!-- Crimson Nail -->
-						<TargetMob Id="1970" Weight="2000" /> <!-- Flame Shiver -->
-						<TargetMob Id="1402" Weight="1000" /> <!-- Ifrit-Egi -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66627" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Austerities of Flame manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66627) == 3">
 				<GetTo ZoneId="146" XYZ="-347.158, 0.9522244, 741.3595" />
@@ -63,22 +50,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66628) == 1">
-				<GetTo ZoneId="154" XYZ="-268.7877, -78.85388, 444.8767" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1006787" XYZ="-268.7877, -78.85388, 444.8767" QuestId="66628" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-268.7877, -78.85388, 444.8767" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1882" Weight="5000" /> <!-- Stone Shiver -->
-						<TargetMob Id="1881" Weight="4000" /> <!-- Ifrit-Egi -->
-						<TargetMob Id="1971" Weight="3000" /> <!-- Moraine Golem -->
-						<TargetMob Id="1403" Weight="2000" /> <!-- Titan-Egi -->
-						<TargetMob Id="2211" Weight="1000" /> <!-- Dark Summoner -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66628" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Austerities of Earth manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66628) == 2">
 				<GetTo ZoneId="154" XYZ="-268.7877, -78.85388, 444.8767" />
@@ -208,21 +180,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66631) == 1">
-				<GetTo ZoneId="180" XYZ="-378.1033, 51.61589, -290.1198" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1006792" XYZ="-378.1033, 51.61589, -290.1198" QuestId="66631" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-378.1033, 51.61589, -290.1198" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2203" Weight="4000" /> <!-- Egi Plume -->
-						<TargetMob Id="1973" Weight="3000" /> <!-- Suparna-Egi -->
-						<TargetMob Id="1972" Weight="2000" /> <!-- Chirarda-Egi -->
-						<TargetMob Id="1404" Weight="1000" /> <!-- Garuda-Egi -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66631" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Austerities of Wind manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66631) == 2">
 				<GetTo ZoneId="180" XYZ="-378.1033, 51.61589, -290.1198" />
@@ -256,21 +214,7 @@
 				<TalkTo NpcId="1006794" XYZ="493.0953, -2.430627, -483.6042" QuestId="66632" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(66632) == 3">
-				<GetTo ZoneId="156" XYZ="504.4283, -3.274372, -773.848" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty XYZ="479.621, -0.8726159, -794.0099" QuestId="66632" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="479.621, -0.8726159, -794.0099" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1974" Weight="3000" /> <!-- Onyx Claw -->
-						<TargetMob Id="2148" Weight="2000" /> <!-- Belias-Egi -->
-						<TargetMob Id="1651" Weight="1000" /> <!-- Tristan Nightflicker -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66632" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Primal Burdens manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66632) == 4">
 				<WaitWhile Condition="IsOnMap(156) and not IsOnSubMap(410)" />
@@ -452,39 +396,14 @@
 				<TalkTo NpcId="1014028" XYZ="-126.5736, 4.099995, -96.23871" QuestId="67640" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(67640) == 3">
-				<If Condition="not IsOnSubMap(654)">
-					<GetTo ZoneId="130" XYZ="-20.82143, 10, -43.83702" />
-					<UseTransport Name="Willahelm" NpcId="1001834" InteractDistance="3.0" DialogOption="0" XYZ="-23.33112, 10, -43.44244" />
-				</If>
-				<MoveTo Name="Elite Flyer" XYZ="-20.24878, 83.19999, -1.480164" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014038" XYZ="-20.24878, 83.19999, -1.480164" InteractInCombat="True" IgnoreNpcIds="3882" QuestId="67640" StepId="3">
-					<InteractObjects>
-						<InteractObject Name="Lingering Aether" NpcId="2006281" />
-						<InteractObject Name="Lingering Aether" NpcId="2006282" />
-						<InteractObject Name="Lingering Aether" NpcId="2006283" />
-						<InteractObject Name="Lingering Aether" NpcId="2006284" />
-						<InteractObject Name="Lingering Aether" NpcId="2006285" />
-						<InteractObject Name="Lingering Aether" NpcId="2006286" />
-					</InteractObjects>
-					<HotSpots>
-						<HotSpot XYZ="0.1689177, 29, 0.0597357" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1404" Weight="3000" /> <!-- Garuda-Egi -->
-						<TargetMob Id="1402" Weight="2000" /> <!-- Ifrit-Egi -->
-						<TargetMob Id="1403" Weight="1000" /> <!-- Titan-Egi -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67640" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for I Could Have Tranced All Night manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67640) == 255">
 				<If Condition="not IsOnMap(130)">
 					<GetTo ZoneId="130" XYZ="-25.98621, 81.8, -31.99823" />
 				</If>
 				<If Condition="IsOnMap(130) and IsOnSubMap(654)">
-					<UseTransport Name="Nanahomi" NpcId="1004339" InteractDistance="3.0" DialogOption="1" XYZ="-25.98621, 81.8, -31.99823" />
+					<UseTransport NpcId="1004339" InteractDistance="3.0" DialogOption="1" XYZ="-25.98621, 81.8, -31.99823" />
 				</If>
 				<GetTo ZoneId="130" XYZ="-126.5736, 4.099995, -96.23871" />
 				<TurnIn QuestId="67640" NpcId="1014028" XYZ="-126.5736, 4.099995, -96.23871" />
@@ -505,21 +424,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(67641) == 1">
-				<GetTo ZoneId="399" XYZ="277.119, 232.541, 760.1892" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014042" XYZ="277.119, 232.541, 760.1892" QuestId="67641" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="267.689, 232.541, 720.363" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3885" Weight="4000" /> <!-- Ascian Of The Twelfth Pentacle -->
-						<TargetMob Id="3884" Weight="3000" /> <!-- Ascian Of The Twelfth Staff -->
-						<TargetMob Id="3883" Weight="2000" /> <!-- Ascian Of The Twelfth Sword -->
-						<TargetMob Id="3882" Weight="1000" /> <!-- Ascian Of The Twelfth Chalice -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67641" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Flare for the Dramatic manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67641) == 2">
 				<GetTo ZoneId="399" XYZ="260.5172, 232.541, 728.9081" />
@@ -625,35 +530,13 @@
 			<If Condition="GetQuestStep(68163) == 1">
 				<GetTo ZoneId="130" XYZ="-23.33112, 10, -43.44244" />
 				<If Condition="IsOnMap(130) and not IsOnSubMap(654)">
-					<UseTransport Name="Willahelm" NpcId="1001834" InteractDistance="3.0" DialogOption="0" XYZ="-23.33112, 10, -43.44244" />
+					<UseTransport NpcId="1001834" InteractDistance="3.0" DialogOption="0" XYZ="-23.33112, 10, -43.44244" />
 				</If>
 				<GetTo ZoneId="130" XYZ="-17.99042, 83.19999, 0.6560669" />
 				<TalkTo NpcId="1014039" XYZ="-17.99042, 83.19999, 0.6560669" QuestId="68163" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(68163) == 2">
-				<If Condition="not IsOnMap(130)">
-					<GetTo ZoneId="130" XYZ="-23.33112, 10, -43.44244" />
-				</If>
-				<If Condition="IsOnMap(130) and not IsOnSubMap(654)">
-					<UseTransport Name="Willahelm" NpcId="1001834" InteractDistance="3.0" DialogOption="0" XYZ="-23.33112, 10, -43.44244" />
-				</If>
-				<GetTo ZoneId="130" XYZ="-20.24878, 83.19999, -1.480164" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014038" XYZ="-20.24878, 83.19999, -1.480164" QuestId="68163" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-172.4662, 23.34271, 70.47948" Radius="90" />
-						<HotSpot XYZ="-23.91843, 14.86364, 12.88679" Radius="90" />
-						<HotSpot XYZ="51.77154, 12.18365, 4.953246" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6707" Weight="4000" /> <!-- Demiwyvern -->
-						<TargetMob Id="6701" Weight="3000" /> <!-- Sephirot Binah -->
-						<TargetMob Id="6700" Weight="2000" /> <!-- Sephirot Egi -->
-						<TargetMob Id="6705" Weight="1000" /> <!-- Off-center Summoner -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68163" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for An Egi-stential Crisis manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68163) == 3">
 				<WaitWhile Condition="GetQuestStep(68163) == 3" />
@@ -730,22 +613,7 @@
 					<UseObject NpcId="2008640" XYZ="16.617, 293.8734, 0.07623291" Radius="10" QuestId="68165" StepId="3" />
 				</If>
 				<If Condition="GetQuestStep(68165) == 4">
-					<GetTo ZoneId="402" XYZ="21.98816, 293.9, 0.4119263" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="1023595" XYZ="21.98816, 293.9, 0.4119263" QuestId="68165" StepId="4">
-						<HotSpots>
-							<HotSpot XYZ="-111.2571, 395.0476, -295.4595" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<TargetMob Id="6699" Weight="5000" /> <!-- FX1979 -->
-							<TargetMob Id="6698" Weight="4000" /> <!-- FX1975 -->
-							<TargetMob Id="6696" Weight="3000" /> <!-- Summoned Minotaur -->
-							<TargetMob Id="6709" Weight="2000" /> <!-- High Summoner Sari -->
-							<TargetMob Id="6695" Weight="1000" /> <!-- Summoning Node -->
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="68165" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for An Art for the Living manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(68165) == 5">
 					<GetTo ZoneId="402" XYZ="21.9577, 293.9, -1.052917" />
@@ -758,6 +626,75 @@
 			</If>
 		</If>
 
+		<!-- To Be Second Best requires the level 80 role and story prerequisites. -->
+    <!-- Use the replacement quest row. The retired 68753 row directs players to restart with Y’mhitra. -->
+    <If Condition="(IsQuestCompleted(68165) and IsQuestCompleted(69164) and IsQuestCompleted(69190)) and not IsQuestCompleted(69569) and Core.Me.Levels[ClassJobType.Arcanist] &gt; 79">
+      <While Condition="ClassName != ClassJobType.Summoner">
+        <ChangeClass Job="Summoner" />
+      </While>
+      <If Condition="not HasQuest(69569)">
+        <!--Pickup: Y'mhitra; Level row 4254780.-->
+        <GetTo ZoneId="133" XYZ="-16.8812, 10.1735, -246.857" />
+        <If Condition="IsQuestAcceptQualified(69569)">
+          <PickupQuest QuestId="69569" NpcId="1006756" XYZ="-16.8812, 10.1735, -246.857" />
+        </If>
+      </If>
+      <If Condition="GetQuestStep(69569) == 1">
+        <!--TODO 0: Speak with Jajasamu at the Carline Canopy.-->
+        <!--Level 7875646: ENpcBase 1028406 Jajasamu; zone 132; XYZ 43.2995, -8, 108.655.-->
+        <GetTo ZoneId="132" XYZ="43.2995, -8, 108.655" />
+        <TalkTo QuestId="69569" NpcId="1028406" XYZ="43.2995, -8, 108.655" StepId="1" />
+      </If>
+      <If Condition="GetQuestStep(69569) == 2">
+        <!--TODO 1: Wait at the designated location in Rhalgr's Reach.-->
+        <!--Level 8553479: EObj 2011356 destination; zone 635; XYZ 58.3153, 0, 84.2974.-->
+        <GetTo ZoneId="635" XYZ="58.3153, 0, 84.2974" />
+        <UseObject QuestId="69569" NpcId="2011356" XYZ="58.3153, 0, 84.2974" StepId="2" />
+      </If>
+      <If Condition="GetQuestStep(69569) == 3">
+        <!--TODO 2: Speak with the prison guard.-->
+        <!--Level 7074646: ENpcBase 1024112 prison guard; zone 621; XYZ 796.95, 69.9999, 634.769.-->
+        <GetTo ZoneId="621" XYZ="796.95, 69.9999, 634.769" />
+        <TalkTo QuestId="69569" NpcId="1024112" XYZ="796.95, 69.9999, 634.769" StepId="3" />
+      </If>
+      <If Condition="GetQuestStep(69569) == 4">
+        <!--TODO 3: Speak with Jajasamu at the Carline Canopy.-->
+        <!--Level 7875646: ENpcBase 1028406 Jajasamu; zone 132; XYZ 43.2995, -8, 108.655.-->
+        <GetTo ZoneId="132" XYZ="43.2995, -8, 108.655" />
+        <TalkTo QuestId="69569" NpcId="1028406" XYZ="43.2995, -8, 108.655" StepId="4" />
+      </If>
+      <If Condition="GetQuestStep(69569) == 255">
+        <!--TODO 4: Speak with Y'mhitra at Apkallu Falls.-->
+        <!--Level 4254780: ENpcBase 1006756 Y'mhitra; zone 133; XYZ -16.8812, 10.1735, -246.857.-->
+        <GetTo ZoneId="133" XYZ="-16.8812, 10.1735, -246.857" />
+        <!-- Reserve inventory space before the quest opens its reward window. -->
+        <If Condition="GetQuestStep(69569) == 255 and InventoryManager.FreeSlots &lt; 3">
+          <If Condition="IsGlobalClient() and IsJapaneseClient()">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に3枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+          </If>
+          <If Condition="IsGlobalClient() and IsFrenchClient()">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 3 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+          </If>
+          <If Condition="IsGlobalClient() and IsGermanClient()">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 3 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+          </If>
+          <If Condition="IsChineseClient() and not IsTCClient()">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 3 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+          </If>
+          <If Condition="IsTCClient()">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 3 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+          </If>
+          <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 3개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+          </If>
+          <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+            <UserDialog QuestId="69569" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 3 inventory slots for the quest reward, then click Continue Profile." />
+          </If>
+          <WaitWhile Condition="GetQuestStep(69569) == 255 and InventoryManager.FreeSlots &lt; 3" />
+        </If>
+        <TurnIn QuestId="69569" NpcId="1006756" XYZ="-16.8812, 10.1735, -246.857" />
+      </If>
+    </If>
 	</Order>
 	<GrindAreas>
 	</GrindAreas>

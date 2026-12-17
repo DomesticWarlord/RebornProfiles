@@ -490,7 +490,7 @@
 				<If condition="HasAtLeast(2001306,1) and ZodiacManager.CurrentBook.KillTask1Completed and ZodiacManager.CurrentBook.KillTask2Completed and ZodiacManager.CurrentBook.KillTask3Completed and ZodiacManager.CurrentBook.KillTask4Completed and ZodiacManager.CurrentBook.KillTask5Completed and ZodiacManager.CurrentBook.KillTask6Completed and ZodiacManager.CurrentBook.KillTask7Completed and ZodiacManager.CurrentBook.KillTask8Completed and ZodiacManager.CurrentBook.KillTask9Completed and ZodiacManager.CurrentBook.KillTask10Completed and ZodiacManager.CurrentBook.DungeonTask1Completed and ZodiacManager.CurrentBook.DungeonTask2Completed and ZodiacManager.CurrentBook.DungeonTask3Completed and ZodiacManager.CurrentBook.FateTask1Completed and ZodiacManager.CurrentBook.FateTask2Completed and ZodiacManager.CurrentBook.FateTask3Completed and ZodiacManager.CurrentBook.GuildleveTask1Completed and ZodiacManager.CurrentBook.GuildleveTask2Completed and ZodiacManager.CurrentBook.GuildleveTask3Completed">				
 					<Log Message="All books completed. Heading to Jalzahn to upgrade Atma." />
 					<AutoEquip />					
-					<LisbethTravel ZoneId="154" XYZ="405.1117,-4.498068,-89.15851" distance="2"/>					
+					<LisbethTravel ZoneId="154" XYZ="405.1117,-4.498068,-89.15851"/>
 					<RunCode name="UpgradeAnima"/>
 					<LLoadProfile Path="../Start.xml"/>	
 				</If>

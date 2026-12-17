@@ -120,7 +120,7 @@
 		<!--  Problematic Pests -->
 		<If Condition="not IsQuestCompleted(70017)">
 			<If Condition="not HasQuest(70017)">
-				<FlyTo ZoneId="956" XYZ="285.5025, 185.5715, -728.8716"/>
+				<FlyTo XYZ="285.5025, 185.5715, -728.8716"/>
 				<If Condition="IsQuestAcceptQualified(70017)">
 					<PickupQuest QuestId="70017" NpcId="1041721"/>
 				</If>
@@ -371,7 +371,7 @@
 			</If>
 			<If Condition="GetQuestStep(69861) == 2">
 				<RunCode name="TurnOffMount"/>
-				<NoCombatMoveTo ZoneId="956" XYZ="203.4276, -23.53043, 311.8068"/>
+				<NoCombatMoveTo XYZ="203.4276, -23.53043, 311.8068"/>
 				<TalkTo NpcId="1041374" XYZ="203.2959, -23.53044, 313.2218" QuestId="69861" StepId="2"/>
 				<RunCode name="TurnOnMount"/>
 			</If>
@@ -674,15 +674,21 @@
 			</If>
 			<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 0">
 				<GetTo ZoneId="956" XYZ="-636.3981, -27.67061, 290.8432"/>
-				<TalkTo NpcId="2012503" XYZ="-636.225, -26.44391, 289.6619" QuestId="69871" Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 0"/>
+				<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 0">
+                  <TalkTo NpcId="2012503" XYZ="-636.225, -26.44391, 289.6619" QuestId="69871"/>
+				</If>
 			</If>
 			<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 16">
 				<GetTo ZoneId="956" XYZ="-647.4902, -27.6706, 291.1959"/>
-				<TalkTo NpcId="2012504" XYZ="-647.8523, -25.74207, 289.6619" QuestId="69871" Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 16"/>
+				<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 16">
+                  <TalkTo NpcId="2012504" XYZ="-647.8523, -25.74207, 289.6619" QuestId="69871"/>
+				</If>
 			</If>
 			<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 33">
 				<GetTo ZoneId="956" XYZ="-623.0156, -27.67063, 309.151"/>
-				<TalkTo NpcId="2012505" XYZ="-622.1561, -25.68097, 310.2312" QuestId="69871" Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 33"/>
+				<If Condition="GetQuestStep(69871) == 1 and GetQuestById(69871).QuestI8A == 33">
+                  <TalkTo NpcId="2012505" XYZ="-622.1561, -25.68097, 310.2312" QuestId="69871"/>
+				</If>
 			</If>
 			<If Condition="GetQuestStep(69871) == 255">
 				<GetTo ZoneId="956" XYZ="-664.4807, -27.6706, 304.5516"/>
@@ -705,7 +711,7 @@
 				<Grind grindRef="CoolerthanBeingCool" while="HasQuest(69870) and GetQuestStep(69870) == 1"/>
 			</If>
 			<If Condition="GetQuestStep(69870) == 255">
-				<FlyTo ZoneId="956" XYZ="-630.7297, -27.21374, 308.93"/>
+				<FlyTo XYZ="-630.7297, -27.21374, 308.93"/>
 				<TurnIn QuestId="69870" NpcId="1037593" XYZ="-628.1682, -27.6706, 308.6136"/>
 			</If>
 		</If>

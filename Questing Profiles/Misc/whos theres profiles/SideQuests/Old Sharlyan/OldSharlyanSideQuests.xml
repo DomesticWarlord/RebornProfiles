@@ -354,11 +354,11 @@
 				<WaitWhile condition="GetQuestStep(70179) == 2"/>
 			</If>
 			<If Condition="GetQuestStep(70179) == 3">
-				<MoveTo ZoneId="1055" XYZ="-391.5246, 3.059425, 236.3775"/>
+				<MoveTo XYZ="-391.5246, 3.059425, 236.3775"/>
 				<TalkTo NpcId="1043622" XYZ="-389.8528, 3.250122, 238.3611" QuestId="70179" StepId="3"/>
 			</If>
 			<If Condition="GetQuestStep(70179) == 255">
-				<MoveTo ZoneId="1055" XYZ="-322.4008, 32.15105, 252.1596"/>
+				<MoveTo XYZ="-322.4008, 32.15105, 252.1596"/>
 				<TurnIn QuestId="70179" NpcId="1043904" XYZ="-323.5066, 32.54749, 253.8643"/>
 			</If>
 		</If>

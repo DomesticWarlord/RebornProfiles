@@ -516,7 +516,7 @@ Modified: DomesticWarlord86
     <!-- A Dangerous Delivery -->
     <If Condition="HasQuest(66880) and GetQuestStep(66880) == 1">
       <LisbethTravel ZoneId="180" XYZ="-1.236023, 33.38838, -244.1902"/>
-      <TalkTo NpcId="1005932" DialogOption="0" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66880" StepId="1"/>
+      <TalkTo NpcId="1005932" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66880" StepId="1"/>
 	  <WaitWhile condition="not Core.Player.HasAura(404)"/>
     </If>
     <If Condition="HasQuest(66880) and GetQuestStep(66880) == 2">
@@ -530,7 +530,7 @@ Modified: DomesticWarlord86
     <!-- Armed and Dangerous -->
     <If Condition="HasQuest(66873) and GetQuestStep(66873) == 2">
       <LisbethTravel ZoneId="180" XYZ="-1.236023, 33.38838, -244.1902"/>
-      <UseItem NpcIds="2003685" ItemId="2001226" XYZ="61.06852, 48.13433, -386.6737" QuestId="66873" StepId="2" MapId="180"/>
+      <UseItem NpcIds="2003685" ItemId="2001226" XYZ="61.06852, 48.13433, -386.6737" QuestId="66873" StepId="2"/>
     </If>
 	
     <!-- The Sly Savages -->
@@ -652,7 +652,7 @@ Modified: DomesticWarlord86
         <LisbethTravel Area="Outer La Noscea" Position="96.41087, 55.2599, -500.8801"/>
         <UseTransport NpcId="1005960" XYZ="97.3678, 56.80933, -502.0676" QuestId="66878"/>
       </If>
-      <While Condition="GetQuestStep(66876) == 2" Loops="0">
+      <While Condition="GetQuestStep(66876) == 2">
         <MoveTo XYZ="216.4787, 21.42557, -604.0132" Distance="1"/>
         <MoveTo XYZ="230.9013, 21.41145, -600.5241" Distance="1"/>
         <MoveTo XYZ="214.0057, 22.60328, -621.0079" Distance="1"/>
@@ -773,12 +773,12 @@ Modified: DomesticWarlord86
     <!-- Bo Zu's Blown Cover -->
     <If Condition="HasQuest(66870) and GetQuestStep(66870) == 1">
       <LisbethTravel ZoneId="180" XYZ="-1.236023, 33.38838, -244.1902"/>
-      <TalkTo NpcId="1005932" DialogOption="0" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66870" StepId="1"/>
+      <TalkTo NpcId="1005932" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66870" StepId="1"/>
     </If>
     <If Condition="HasQuest(66870) and GetQuestStep(66870) == 2">
 	  <If condition="not IsOnMap(180) or not Core.Player.HasAura(404)">
 		<LisbethTravel ZoneId="180" XYZ="-1.236023, 33.38838, -244.1902"/>
-		<TalkTo NpcId="1005932" DialogOption="0" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66870" StepId="2"/>
+		<TalkTo NpcId="1005932" XYZ="-1.236023, 33.38838, -244.1902" QuestId="66870" StepId="2"/>
 	  </If>
       <TalkTo NpcId="2003950" XYZ="49.97327, 49.3324, -342.6719" QuestId="66870" StepId="2"/>
     </If>

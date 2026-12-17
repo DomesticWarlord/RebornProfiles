@@ -26,7 +26,7 @@
         <TalkTo NpcId="1043884" XYZ="-106.4622, 5.159281, -170.7028" QuestId="70191" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70191) == 3">
-        <MoveTo ZoneId="133" XYZ="-46.30694, 6.025817, -103.4518" />
+        <MoveTo XYZ="-46.30694, 6.025817, -103.4518" />
         <UseTransport NpcId="2013091" XYZ="-45.15149, 6.576599, -101.9456" QuestId="70191" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70191) == 4">

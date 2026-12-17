@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="Paissa">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="-123.0217, -165.98, 644.0829" name="Paissa"/>
 						<Hotspot radius="50" xyz="-178.9114, -165.98, 609.827" name="Paissa"/>

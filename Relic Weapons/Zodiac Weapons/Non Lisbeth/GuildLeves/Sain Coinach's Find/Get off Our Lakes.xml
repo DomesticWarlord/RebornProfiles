@@ -10,36 +10,37 @@
 	<Name>Get off Our Lake Leve</Name>
 	<KillRadius>50</KillRadius>
 	<BehaviorDirectory>..\..\Quest Behaviors</BehaviorDirectory>
-	<Order>	
-			<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(870)">
+	<Order>
+        <!-- LlamaUtilities separates battlecraft from company leves. Company IDs are 1 Maelstrom, 2 Twin Adder and 3 Immortal Flames. Preserve the fallback pickup order. -->
+			<If Condition="not HasLeve(870)">
 				<GetTo ZoneId="156" XYZ="461.1251, -4.846787, -472.2902"/>
-				<ExPickupGuildLeve leveIds="870" leveType="Order" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Get off Our Lake -->
-				<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(870)">
-					<ExPickupGuildLeve leveIds="869" leveType="Order" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Amateur Hour -->				
+				<PickupGuildLeve LeveType="2" LeveIds="870" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Get off Our Lake -->
+				<If Condition="not HasLeve(870)">
+					<PickupGuildLeve LeveType="2" LeveIds="869" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Amateur Hour -->
 				</If>
 			</If>	
 
 			<!-- Get off Our Lake -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(870)">
+			<If Condition="HasLeve(870)">
 				<GetTo ZoneId="156" XYZ="93.29433, -4.327748, -533.973"/>
-				<InitiateLeve LeveId="870"/> <!-- Get off Our Lake -->
+				<LLInitiateLeve LeveId="870"/> <!-- Get off Our Lake -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="GetoffOurLake" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>
 
 			<!-- Amateur Hour -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(869)">
+			<If Condition="HasLeve(869)">
 				<GetTo ZoneId="156" XYZ="125.8319, -11.72157, -473.2422"/>
-				<InitiateLeve LeveId="869"/> <!-- Amateur Hour -->
+				<LLInitiateLeve LeveId="869"/> <!-- Amateur Hour -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="AmateurHour" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>		
 		
@@ -63,10 +64,10 @@
 			<Hotspot Radius="200" XYZ="121.6689, -10.02974, -475.5452" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Downcast Hippocerf" Id="1762" Weight="1" />
-			<TargetMob Name="Dusty Devilet" Id="1788" Weight="2" />
-			<TargetMob Name="Lightning Sprite" Id="117" Weight="1" />
-			<TargetMob Name="Foul River Hapalit" Id="1770" Weight="1" />			
+			<TargetMob Id="1762" Weight="1" />
+			<TargetMob Id="1788" Weight="2" />
+			<TargetMob Id="117" Weight="1" />
+			<TargetMob Id="1770" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
   </GrindAreas>	

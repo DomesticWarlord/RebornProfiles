@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="Poroggo">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="-465.044, 136.8297, 616.6205" name="Poroggo"/>
 						<Hotspot radius="50" xyz="-580.0626, 136.8297, 568.4573" name="Poroggo"/>

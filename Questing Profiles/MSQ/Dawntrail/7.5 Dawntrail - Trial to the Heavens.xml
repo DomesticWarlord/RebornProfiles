@@ -285,17 +285,7 @@
         <TalkTo NpcId="1058865" XYZ="0.5340576, 0.19999999, -24.79596" QuestId="71012" StepId="2" />
       </If>
       <If Condition="GetQuestStep(71012) == 3">
-        <!-- <UserDialog DialogText="Please manually complete the solo duty" QuestId="71012" StepId="3" /> -->
-        <SimpleDuty InteractNpcId="1058865" XYZ="0.5340576, 0.19999999, -24.79596" QuestId="71012" StepId="3">
-          <HotSpots>
-            <HotSpot Radius="200" XYZ="1.005636, -1.1920929E-07, 0.8624874" />
-            <HotSpot Radius="90" XYZ="0.05377156, -1.1920929E-07, 1.8630508" name="Name" />
-          </HotSpots>
-          <TargetMobs>
-            <TargetMob Id="14745" Weight="1" /> <!-- Thrall Impaler -->
-            <TargetMob Id="14743" Weight="1" /> <!-- Thrall Subjugator -->
-          </TargetMobs>
-        </SimpleDuty>
+        <UserDialog QuestId="71012" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 71012 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(71012) == 4">
         <WaitWhile Condition="GetQuestStep(71012) == 4" />

@@ -106,7 +106,7 @@ Picot 0x28394B663B0 NpcId:10253
 
   </Order>
   <CodeChunks>
-    <CodeChunk Type="Definition" Name=" Logger">
+    <CodeChunk Type="Definition" Name="Logger">
         <![CDATA[
 
           public static readonly LlamaLibrary.Logging.LLogger Log = new("Little Ladies' Day", Colors.DeepPink);

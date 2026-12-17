@@ -51,13 +51,13 @@
 
     <!-- The Harvest Begins -->
     <If Condition="IsQuestCompleted(69609) and not IsQuestCompleted(69610) and Core.Me.Levels[ClassJobType.Reaper] &gt; 69">
-      <LLToast Message="Beginning Reaper class quest 'The Harvest Begins'"/>
+      <LLToast Message="Beginning Reaper class quest 'The Harvest Begins'" />
       <While Condition="ClassName != ClassJobType.Reaper">
         <ChangeClass Job="Reaper" />
       </While>
       <If Condition="not HasQuest(69610)">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <If Condition="IsQuestAcceptQualified(69610)">
@@ -65,16 +65,18 @@
         </If>
       </If>
       <If Condition="GetQuestStep(69610) == 1">
-        <GetTo Zone="141" Subzone="293" Position="-263.1554, -4.808921, -369.3814" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-263.1554, -4.808921, -369.3814" />
         <TalkTo NpcId="1036636" XYZ="-264.9119, -5.052193, -371.3893" QuestId="69610" StepId="1" />
       </If>
       <If Condition="GetQuestStep(69610) == 2">
-        <GetTo Zone="141" Subzone="293" Position="-263.1554, -4.808921, -369.3814" /> <!-- Area="Central Thanalan" -->
-        <UserDialog IsBotContinueAllowed="True" DialogText="Please complete the solo duty manually." QuestId="69610" StepId="2" />
+        <UserDialog QuestId="69610" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Harvest Begins manually, then restart this profile." />
+      </If>
+      <If Condition="GetQuestStep(69610) == 3">
+        <WaitWhile Condition="GetQuestStep(69610) == 3" />
       </If>
       <If Condition="GetQuestStep(69610) == 255">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <TurnIn QuestId="69610" NpcId="1036629" XYZ="0.7781982, 0.01480778, -1.968445" />
@@ -83,13 +85,13 @@
 
     <!-- On The Hunt -->
     <If Condition="IsQuestCompleted(69610) and not IsQuestCompleted(69611) and Core.Me.Levels[ClassJobType.Reaper] &gt; 72">
-      <LLToast Message="Beginning Reaper class quest 'On The Hunt'"/>
+      <LLToast Message="Beginning Reaper class quest 'On The Hunt'" />
       <While Condition="ClassName != ClassJobType.Reaper">
         <ChangeClass Job="Reaper" />
       </While>
       <If Condition="not HasQuest(69611)">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <If Condition="IsQuestAcceptQualified(69611)">
@@ -97,21 +99,21 @@
         </If>
       </If>
       <If Condition="GetQuestStep(69611) == 1">
-        <GetTo Zone="148" Subzone="94" Position="-11.22911, -3.002187, 57.41217" /> <!-- Area="Central Shroud" -->
+        <GetTo ZoneId="148" XYZ="-11.22911, -3.002187, 57.41217" />
         <TalkTo NpcId="1036638" XYZ="-9.384338, -3.002005, 58.54883" QuestId="69611" StepId="1" />
       </If>
       <If Condition="GetQuestStep(69611) == 2">
-        <GetTo Zone="148" Subzone="70" Position="-274.2083, 19.58968, 67.3505" /> <!-- Area="Central Shroud" -->
-        <LLUseItem ItemId="2003077" NpcId="2011546" XYZ="-274.342, 19.82141, 66.453" QuestId="69611" StepId="2" UseTimes="1" BlacklistAfter="True" />
+        <GetTo ZoneId="148" XYZ="-274.2083, 19.58968, 67.3505" />
+        <UseItem ItemId="2003077" NpcId="2011546" XYZ="-274.342, 19.82141, 66.453" QuestId="69611" StepId="2" UseTimes="1" BlacklistAfter="True" />
         <WaitWhile condition="GetQuestStep(69611) == 2" />
       </If>
       <If Condition="GetQuestStep(69611) == 3">
-        <GetTo Zone="148" Subzone="94" Position="-9.707943, -3.001461, 57.18336" /> <!-- Area="Central Shroud" -->
+        <GetTo ZoneId="148" XYZ="-9.707943, -3.001461, 57.18336" />
         <HandOver ItemId="2003078" NpcId="1036638" XYZ="-9.384338, -3.002005, 58.54883" QuestId="69611" StepId="3" />
       </If>
       <If Condition="GetQuestStep(69611) == 255">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <TurnIn QuestId="69611" NpcId="1036629" XYZ="0.7781982, 0.01480778, -1.968445" />
@@ -138,15 +140,15 @@
         <TalkTo NpcId="1036641" XYZ="-149.9504, 14.005, 54.8562" QuestId="69612" StepId="1" />
       </If>
       <If Condition="GetQuestStep(69612) == 2">
-        <GetTo Zone="141" Subzone="247" Position="-150.1314, 15.98279, 304.7783" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-150.1314, 15.98279, 304.7783" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036642" XYZ="-151.1712, 15.98279, 302.2965" QuestId="69612" StepId="2" />
       </If>
       <If Condition="GetQuestStep(69612) == 3">
-        <GetTo Zone="141" Subzone="247" Position="-67.60298, -3.658191, 180.4065" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-67.60298, -3.658191, 180.4065" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036644" XYZ="-68.10101, -3.658191, 179.6139" QuestId="69612" StepId="3" />
       </If>
       <If Condition="GetQuestStep(69612) == 4">
-        <GetTo Zone="141" Subzone="248" Position="-60.5584, -3.658241, 150.0761" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-60.5584, -3.658241, 150.0761" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1040918" XYZ="-59.89172, -3.658254, 147.7225" QuestId="69612" StepId="4" />
       </If>
       <If Condition="GetQuestStep(69612) == 255">
@@ -174,7 +176,7 @@
         </If>
       </If>
       <If Condition="GetQuestStep(69613) == 1">
-        <GetTo Zone="141" Subzone="248" Position="-64.97748, -2.019064, -168.6801" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-64.97748, -2.019064, -168.6801" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036645" XYZ="-65.23236, -2.004327, -170.0618" QuestId="69613" StepId="1" />
       </If>
       <If Condition="GetQuestStep(69613) == 2">
@@ -182,19 +184,19 @@
         <TalkTo NpcId="1036646" XYZ="84.33655, 0.2746339, -279.8657" QuestId="69613" StepId="2" />
       </If>
       <If Condition="GetQuestStep(69613) == 3">
-        <GetTo Zone="141" Subzone="249" Position="155.5822, 1.965353, -166.1365" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="155.5822, 1.965353, -166.1365" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036647" XYZ="154.8943, 1.956494, -166.6743" QuestId="69613" StepId="3" />
       </If>
       <If Condition="GetQuestStep(69613) == 4">
-        <GetTo Zone="141" Subzone="249" Position="159.8045, -0.5333039, -155.0473" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="159.8045, -0.5333039, -155.0473" /> <!-- Area="Central Thanalan" -->
         <WaitWhile condition="GetQuestStep(69613) == 4" />
       </If>
       <If Condition="GetQuestStep(69613) == 5">
-        <GetTo Zone="141" Subzone="249" Position="155.4376, 1.896393, -165.345" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="155.4376, 1.896393, -165.345" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036647" XYZ="154.8943, 1.956494, -166.6743" QuestId="69613" StepId="5" />
       </If>
       <If Condition="GetQuestStep(69613) == 6">
-        <GetTo Zone="141" Subzone="278" Position="-137.3407, 3.992526, 212.9682" /> <!-- Area="Central Thanalan" -->
+        <GetTo ZoneId="141" XYZ="-137.3407, 3.992526, 212.9682" /> <!-- Area="Central Thanalan" -->
         <TalkTo NpcId="1036654" XYZ="-136.6141, 3.926157, 212.5734" QuestId="69613" StepId="6" />
       </If>
       <If Condition="GetQuestStep(69613) == 7">
@@ -215,13 +217,13 @@
 
     <!-- The Killing Act -->
     <If Condition="IsQuestCompleted(69613) and not IsQuestCompleted(69614) and Core.Me.Levels[ClassJobType.Reaper] &gt; 79">
-      <LLToast Message="Beginning Reaper class quest 'The Killing Act'"/>
+      <LLToast Message="Beginning Reaper class quest 'The Killing Act'" />
       <While Condition="ClassName != ClassJobType.Reaper">
         <ChangeClass Job="Reaper" />
       </While>
       <If Condition="not HasQuest(69614)">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <If Condition="IsQuestAcceptQualified(69614)">
@@ -229,12 +231,14 @@
         </If>
       </If>
       <If Condition="GetQuestStep(69614) == 1">
-        <GetTo Zone="397" Subzone="2214" Position="-92.20562, 87.189, -735.9736" /> <!-- Area="Coerthas Western Highlands" -->
-        <UserDialog IsBotContinueAllowed="True" DialogText="Please complete the solo duty manually." QuestId="69614" StepId="1" />
+        <UserDialog QuestId="69614" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Killing Art manually, then restart this profile." />
+      </If>
+      <If Condition="GetQuestStep(69614) == 2">
+        <WaitWhile Condition="GetQuestStep(69614) == 2" />
       </If>
       <If Condition="GetQuestStep(69614) == 255">
         <If condition="not IsOnMap(971)">
-          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />  <!-- Subzone="647" Area="Ul'dah (Steps of Thal)" -->
+          <GetTo ZoneId="131" XYZ="113.5413, 7.999975, 15.99276" />
           <UseTransport NpcId="1036632" InteractDistance="3.0" XYZ="115.0988, 8, 15.3963" />
         </If>
         <TurnIn QuestId="69614" NpcId="1036630" XYZ="0.7781982, 0.01480778, -1.968445" />

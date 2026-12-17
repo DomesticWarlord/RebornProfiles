@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Conjurer -->
 		<If Condition="not IsQuestCompleted(65669) and Core.Me.Levels[ClassJobType.Conjurer] == 0">
 			<LLToast Message="Beginning Conjurer class quest 'Way of the Conjurer'" />
@@ -72,7 +71,6 @@
 								<TargetMob Id="49" /> <!-- Little Ladybug -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -86,7 +84,6 @@
 							<TargetMobs>
 								<TargetMob Id="47" /> <!-- Forest Funguar -->
 							</TargetMobs>
-
 
 						</GrindArea>
 					</Grind>
@@ -169,25 +166,7 @@
 						StepId="3" />
 				</If>
 				<If Condition="GetQuestStep(65627) == 4">
-					<!-- Corrupted Air -->
-					<GetTo ZoneId="152" XYZ="-510.7653, 6.17981, 35.56873" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="2000887" XYZ="-510.7653, 6.17981, 35.56873"
-						QuestId="65627" StepId="4">
-						<HotSpots>
-							<HotSpot XYZ="297.8851, -1.165445, -282.7312" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Raw Sludge -->
-							<TargetMob Id="1910" Weight="3000" />
-							<!-- Wind Sprite -->
-							<TargetMob Id="115" Weight="2000" />
-							<!-- Tainted Wind Sprite -->
-							<TargetMob Id="1420" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="65627" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Trial by Wind manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(65627) == 5">
 					<!-- Wulfiue -->
@@ -232,24 +211,7 @@
 				<TalkTo NpcId="1000767" XYZ="-483.4211, 10.13082, 209.4606" QuestId="65683" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65683) == 4">
-				<!-- Corrupted Air -->
-				<GetTo ZoneId="152" XYZ="-510.7653, 6.17981, 35.56873" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2001230" XYZ="-510.7653, 6.17981, 35.56873" QuestId="65683" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="297.8851, -1.165445, -282.7312" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Raw Sludge -->
-						<TargetMob Id="1910" Weight="3000" />
-						<!-- Wind Sprite -->
-						<TargetMob Id="115" Weight="2000" />
-						<!-- Tainted Wind Sprite -->
-						<TargetMob Id="1420" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65683" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Trial by Wind manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65683) == 5">
 				<!-- Wulfiue -->
@@ -296,7 +258,7 @@
 				<!-- Wounded Wood Wailer -->
 				<GetTo ZoneId="152" XYZ="-234.3328, 18.31007, 245.6854" />
 				<Dismount />
-				<LLUseSpell Distance="25" SpellId="120" NpcId="1003001" XYZ="-234.3328, 18.31007, 245.6854" QuestId="65628" StepId="4" />
+				<LLUseSpell UseDistance="25" SpellId="120" NpcId="1003001" XYZ="-234.3328, 18.31007, 245.6854" QuestId="65628" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65628) == 5">
 				<!-- Joacin -->
@@ -304,22 +266,7 @@
 				<TalkTo NpcId="1003057" XYZ="-237.6593, 17.85008, 243.4882" QuestId="65628" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(65628) == 6">
-				<!-- Gods' Quiver Bow -->
-				<GetTo ZoneId="152" XYZ="-66.05634, -7.982881, 231.1589" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1001213" XYZ="-66.05634, -7.982881, 231.1589" QuestId="65628" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="-51.9531, -9.74921, 232.8587" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Water Sprite -->
-						<TargetMob Id="56" Weight="2000" />
-						<!-- Young Antelope Stag -->
-						<TargetMob Id="142" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65628" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Trial by Water manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65628) == 7">
 				<!-- Sylphie -->
@@ -378,121 +325,127 @@
 		</If>
 
 		<!-- Like Mother, Like Daughter -->
-		<If Condition="not IsQuestCompleted(65976) and IsQuestCompleted(65629) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 24">
-			<LLToast Message="Beginning Conjurer class quest 'Like Mother, Like Daughter'" />
-			<While Condition="ClassName != ClassJobType.Conjurer">
-				<ChangeClass Job="Conjurer" />
-			</While>
-			<If Condition="not HasQuest(65976)">
-				<GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
-				<If Condition="IsQuestAcceptQualified(65976)">
-					<PickupQuest NpcId="1000692" QuestId="65976" XYZ="-258.8083, -5.773526, -27.26788" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(65976) == 1">
-				<GetTo ZoneId="153" XYZ="-178.88911, 9.869229, -75.65428" />
-				<TalkTo NpcId="1008149" XYZ="-172.839, 8.492639, -55.22247" QuestId="65976" StepId="1" />
-			</If>
-			<If Condition="GetQuestStep(65976) == 2">
-				<GetTo ZoneId="153" XYZ="-183.1846, 9.869224, -76.52399" />
-				<TalkTo NpcId="1008146" XYZ="-183.1846, 9.869224, -76.52399" QuestId="65976" StepId="2" />
-			</If>
-			<If Condition="GetQuestStep(65976) == 3">
-				<GetTo ZoneId="153" XYZ="28.30542, 3.654446, 35.38562" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1008150" XYZ="28.30542, 3.654446, 35.38562" QuestId="65976" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="33.68612, 3.115365, 34.98961" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Tainted Earth Sprite -->
-						<TargetMob Id="1424" Weight="6000" />
-						<!-- Mud Pie Princess -->
-						<TargetMob Id="1923" Weight="5000" />
-						<!-- Mud Pie -->
-						<TargetMob Id="1919" Weight="4000" />
-						<!-- Earth Sprite -->
-						<TargetMob Id="113" Weight="3000" />
-						<!-- Sewer Rat -->
-						<TargetMob Id="1921" Weight="2000" />
-						<!-- Decaying Treant -->
-						<TargetMob Id="1920" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-			</If>
-			<If Condition="GetQuestStep(65976) == 4">
-				<GetTo ZoneId="153" XYZ="42.40479, 3.246965, 32.88318" />
-				<TalkTo NpcId="1008157" XYZ="42.40479, 3.246965, 32.88318" QuestId="65976" StepId="4" />
-			</If>
-			<If Condition="GetQuestStep(65976) == 255">
-				<GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
-				<TurnIn QuestId="65976" NpcId="1000692" XYZ="-258.8083, -5.773526, -27.26788" />
-				<AutoInventoryEquip />
-			</If>
+		<If Condition="IsQuestCompleted(65629) and not IsQuestCompleted(65976) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 24">
+		  <LogMessage Message="[Class and Job Quests] Checking Conjurer class quests..." />
+		  <If Condition="Core.Player.ClassLevel &gt; 24">
+		    <If Condition="not HasQuest(65976)">
+		      <GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
+		      <If Condition="IsQuestAcceptQualified(65976)">
+		        <PickupQuest NpcId="1000692" QuestId="65976" XYZ="-258.8083, -5.773526, -27.26788" />
+		      </If>
+		    </If>
+		    <If Condition="GetQuestStep(65976) == 1">
+		      <GetTo ZoneId="153" XYZ="-172.839, 8.492639, -55.22247" />
+		      <TalkTo NpcId="1008149" XYZ="-172.839, 8.492639, -55.22247" QuestId="65976" StepId="1" />
+		    </If>
+		    <If Condition="GetQuestStep(65976) == 2">
+		      <GetTo ZoneId="153" XYZ="-183.1846, 9.869224, -76.52399" />
+		      <TalkTo NpcId="1008146" XYZ="-183.1846, 9.869224, -76.52399" QuestId="65976" StepId="2" />
+		    </If>
+		    <If Condition="GetQuestStep(65976) == 3">
+		      <UserDialog QuestId="65976" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Like Mother, Like Daughter manually, then restart this profile." />
+		    </If>
+		    <If Condition="GetQuestStep(65976) == 4">
+		      <GetTo ZoneId="153" XYZ="42.40479, 3.246965, 32.88318" />
+		      <TalkTo NpcId="1008157" XYZ="42.40479, 3.246965, 32.88318" QuestId="65976" StepId="4" />
+		    </If>
+		    <If Condition="GetQuestStep(65976) == 255">
+		      <GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
+		      <!-- Reserve inventory space before the quest opens its reward window. -->
+		      <If Condition="GetQuestStep(65976) == 255 and InventoryManager.FreeSlots &lt; 2">
+		        <If Condition="IsGlobalClient() and IsJapaneseClient()">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に2枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+		        </If>
+		        <If Condition="IsGlobalClient() and IsFrenchClient()">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 2 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+		        </If>
+		        <If Condition="IsGlobalClient() and IsGermanClient()">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 2 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+		        </If>
+		        <If Condition="IsChineseClient() and not IsTCClient()">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 2 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+		        </If>
+		        <If Condition="IsTCClient()">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 2 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+		        </If>
+		        <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 2개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+		        </If>
+		        <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+		          <UserDialog QuestId="65976" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 2 inventory slots for the quest reward, then click Continue Profile." />
+		        </If>
+		        <WaitWhile Condition="GetQuestStep(65976) == 255 and InventoryManager.FreeSlots &lt; 2" />
+		      </If>
+		      <TurnIn QuestId="65976" NpcId="1000692" XYZ="-258.8083, -5.773526, -27.26788" />
+		    </If>
+		  </If>
 		</If>
 
 		<!-- In Nature's Embrace -->
-		<If Condition="not IsQuestCompleted(65977) and IsQuestCompleted(65976) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 29">
-			<LLToast Message="Beginning Conjurer class quest 'In Nature's Embrace'" />
-			<While Condition="ClassName != ClassJobType.Conjurer">
-				<ChangeClass Job="Conjurer" />
-			</While>
-			<If Condition="not HasQuest(65977)">
-				<GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
-				<If Condition="IsQuestAcceptQualified(65977)">
-					<PickupQuest NpcId="1000692" QuestId="65977" XYZ="-258.8083, -5.773526, -27.26788" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(65977) == 1">
-				<GetTo ZoneId="153" XYZ="43.90015, 6.546082, -1.937927" />
-				<UseObject NpcId="2000899" QuestId="65977" StepId="1" XYZ="43.90015, 6.546082, -1.937927" Radius="5" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 2">
-				<GetTo ZoneId="153" XYZ="49.42395, 6.578118, -3.280701" />
-				<TalkTo NpcId="1002965" XYZ="49.42395, 6.578118, -3.280701" QuestId="65977" StepId="2" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 3">
-				<GetTo ZoneId="153" XYZ="122.3621, 17.8988, -136.8582" />
-				<UseObject NpcId="2000901" QuestId="65977" StepId="3" XYZ="122.3621, 17.8988, -136.8582" Radius="5" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 4">
-				<GetTo ZoneId="153" XYZ="124.1931, 17.55036, -129.9001" />
-				<TalkTo NpcId="1002966" XYZ="124.1931, 17.55036, -129.9001" QuestId="65977" StepId="4" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 5">
-				<GetTo ZoneId="153" XYZ="292.0424, 15.36578, -107.2862" />
-				<UseObject NpcId="2000906" QuestId="65977" StepId="5" XYZ="292.0424, 15.36578, -107.2862" Radius="5" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 6">
-				<GetTo ZoneId="153" XYZ="293.2936, 16.18192, -112.6879" />
-				<TalkTo NpcId="1002967" XYZ="293.2936, 16.18192, -112.6879" QuestId="65977" StepId="6" />
-			</If>
-			<If Condition="GetQuestStep(65977) == 7">
-				<GetTo ZoneId="153" XYZ="332.1431, 4.136264, -85.64893" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1002968" XYZ="332.1431, 4.136264, -85.64893" QuestId="65977" StepId="7">
-					<HotSpots>
-						<HotSpot XYZ="319.1471, 4.249999, -82.1616" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Tainted Earth Sprite -->
-						<TargetMob Id="1424" Weight="3000" />
-						<!-- Grotty Imp -->
-						<TargetMob Id="1930" Weight="2000" />
-						<!-- Akoman -->
-						<TargetMob Id="596" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-			</If>
-			<If Condition="GetQuestStep(65977) == 255">
-				<GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
-				<TurnIn QuestId="65977" NpcId="1000692" XYZ="-258.8083, -5.773526, -27.26788" />
-				<AutoInventoryEquip />
-			</If>
+		<If Condition="IsQuestCompleted(65976) and not IsQuestCompleted(65977) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 29">
+		  <LogMessage Message="[Class and Job Quests] Checking Conjurer class quests..." />
+		  <If Condition="not HasQuest(65977)">
+		    <GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
+		    <If Condition="IsQuestAcceptQualified(65977)">
+		      <PickupQuest NpcId="1000692" QuestId="65977" XYZ="-258.8083, -5.773526, -27.26788" />
+		    </If>
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 1">
+		    <GetTo ZoneId="153" XYZ="43.90015, 6.546082, -1.937927" />
+		    <UseObject NpcId="2000899" QuestId="65977" StepId="1" XYZ="43.90015, 6.546082, -1.937927" Radius="5" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 2">
+		    <GetTo ZoneId="153" XYZ="49.42395, 6.578118, -3.280701" />
+		    <TalkTo NpcId="1002965" XYZ="49.42395, 6.578118, -3.280701" QuestId="65977" StepId="2" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 3">
+		    <GetTo ZoneId="153" XYZ="122.3621, 17.8988, -136.8582" />
+		    <UseObject NpcId="2000901" QuestId="65977" StepId="3" XYZ="122.3621, 17.8988, -136.8582" Radius="5" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 4">
+		    <GetTo ZoneId="153" XYZ="124.1931, 17.55036, -129.9001" />
+		    <TalkTo NpcId="1002966" XYZ="124.1931, 17.55036, -129.9001" QuestId="65977" StepId="4" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 5">
+		    <GetTo ZoneId="153" XYZ="292.0424, 15.36578, -107.2862" />
+		    <UseObject NpcId="2000906" QuestId="65977" StepId="5" XYZ="292.0424, 15.36578, -107.2862" Radius="5" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 6">
+		    <GetTo ZoneId="153" XYZ="293.2936, 16.18192, -112.6879" />
+		    <TalkTo NpcId="1002967" XYZ="293.2936, 16.18192, -112.6879" QuestId="65977" StepId="6" />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 7">
+		    <UserDialog QuestId="65977" StepId="7" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for In Nature's Embrace manually, then restart this profile." />
+		  </If>
+		  <If Condition="GetQuestStep(65977) == 255">
+		    <GetTo ZoneId="133" XYZ="-258.8083, -5.773526, -27.26788" />
+		    <!-- Reserve inventory space before the quest opens its reward window. -->
+		    <If Condition="GetQuestStep(65977) == 255 and InventoryManager.FreeSlots &lt; 2">
+		      <If Condition="IsGlobalClient() and IsJapaneseClient()">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に2枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+		      </If>
+		      <If Condition="IsGlobalClient() and IsFrenchClient()">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 2 emplacements dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+		      </If>
+		      <If Condition="IsGlobalClient() and IsGermanClient()">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 2 Inventarplätze für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+		      </If>
+		      <If Condition="IsChineseClient() and not IsTCClient()">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 2 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+		      </If>
+		      <If Condition="IsTCClient()">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 2 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+		      </If>
+		      <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 2개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+		      </If>
+		      <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+		        <UserDialog QuestId="65977" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 2 inventory slots for the quest reward, then click Continue Profile." />
+		      </If>
+		      <WaitWhile Condition="GetQuestStep(65977) == 255 and InventoryManager.FreeSlots &lt; 2" />
+		    </If>
+		    <TurnIn QuestId="65977" NpcId="1000692" XYZ="-258.8083, -5.773526, -27.26788" />
+		  </If>
 		</If>
 
 		<!-- Seer Folly -->
@@ -508,27 +461,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66615) == 1">
-				<GetTo ZoneId="148" XYZ="-271.87, 19.66337, 97.42883" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1007850" XYZ="-271.87, 19.66337, 97.42883" QuestId="66615" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-284.5786, 19.63926, 119.8471" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Water Sprite -->
-						<TargetMob Id="56" Weight="5000" />
-						<!-- Syrphid Cloud -->
-						<TargetMob Id="201" Weight="4000" />
-						<!-- Lindwurm -->
-						<TargetMob Id="130" Weight="3000" />
-						<!-- Shroud Hare -->
-						<TargetMob Id="40" Weight="2000" />
-						<!-- Banemite -->
-						<TargetMob Id="11" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66615" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Seer Folly manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66615) == 255">
 				<If Condition="not IsOnMap(153) or (IsOnMap(153) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-139.4522, 8.712891, 281.6968)) &gt; 7)">
@@ -636,83 +569,51 @@
 
 		<!-- Following in His Footsteps -->
 		<If Condition="not IsQuestCompleted(66618) and IsQuestCompleted(66617) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 44">
-			<LLToast Message="Beginning White Mage class quest 'Following in His Footsteps'" />
-			<While Condition="ClassName != ClassJobType.WhiteMage">
-				<ChangeClass Job="WhiteMage" />
-			</While>
-			<If Condition="not HasQuest(66618)">
-				<If Condition="not IsOnMap(153) or (IsOnMap(153) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-139.4522, 8.712891, 281.6968)) &gt; 7)">
-					<If condition="IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-136.7402, 7.782695, 276.2679" />
-					</If>
-					<If condition="not IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-143.6555, 8.149665, 269.7762" />
-						<LlamaJump Start="-143.6555, 8.149665, 269.7762" End="-139.218, 7.635258, 274.1976" />
-					</If>
-				</If>
-				<If Condition="IsQuestAcceptQualified(66618)">
-					<PickUpQuest NpcId="1006751" QuestId="66618" XYZ="-139.4522, 8.712891, 281.6968" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(66618) == 1">
-				<If Condition="not IsTodoChecked(66618, 1, 0)">
-					<GetTo ZoneId="138" XYZ="-347.3411, -36.24023, -249.652" />
-					<EmoteNPC NpcId="2002396" Emote="pray" XYZ="-347.3411, -36.24023, -249.6529" Radius="10" UseTimes="1" QuestId="66618" StepId="1" />
-				</If>
-				<If Condition="not IsTodoChecked(66618, 1, 1)">
-					<GetTo ZoneId="156" XYZ="-339.4675, -15.06073, -403.2197" />
-					<EmoteNPC NpcId="2002397" Emote="pray" XYZ="-339.4675, -15.06073, -403.2197" Radius="10" UseTimes="1" QuestId="66618" StepId="1" />
-				</If>
-				<If Condition="not IsTodoChecked(66618, 1, 2)">
-					<GetTo ZoneId="147" XYZ="-253.4677, 60.68506, -43.90027" />
-					<EmoteNPC NpcId="2002398" Emote="pray" XYZ="-253.4677, 60.68506, -43.90027" Radius="10" QuestId="66618" StepId="1" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(66618) == 2">
-				<If Condition="not IsOnMap(153) or (IsOnMap(153) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-139.4522, 8.712891, 281.6968)) &gt; 7)">
-					<If condition="IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-136.7402, 7.782695, 276.2679" />
-					</If>
-					<If condition="not IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-143.6555, 8.149665, 269.7762" />
-						<LlamaJump Start="-143.6555, 8.149665, 269.7762" End="-139.218, 7.635258, 274.1976" />
-					</If>
-				</If>
-				<TalkTo NpcId="1006751" XYZ="-139.4522, 8.712891, 281.6968" QuestId="66618" StepId="2" />
-			</If>
-			<If Condition="GetQuestStep(66618) == 3">
-				<GetTo ZoneId="154" XYZ="107.8354, 7.70575, -45.15149" />
-				<UseObject NpcId="2002399" XYZ="107.8354, 7.70575, -45.15149" Radius="10" QuestId="66618" StepId="3" />
-			</If>
-			<If Condition="GetQuestStep(66618) == 4">
-				<If Condition="not IsOnMap(153) or (IsOnMap(153) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-139.4522, 8.712891, 281.6968)) &gt; 7)">
-					<If condition="IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-136.7402, 7.782695, 276.2679" />
-					</If>
-					<If condition="not IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-143.6555, 8.149665, 269.7762" />
-						<LlamaJump Start="-143.6555, 8.149665, 269.7762" End="-139.218, 7.635258, 274.1976" />
-					</If>
-				</If>
-				<HandOver ItemId="2000943" QuestId="66618" StepId="4" NpcId="1006751" XYZ="-139.4522, 8.712891, 281.6968" />
-			</If>
-			<If Condition="GetQuestStep(66618) == 5">
-				<GetTo ZoneId="180" XYZ="117.3265, 75.39478, -246.54" />
-				<EmoteNPC NpcId="2002400" Emote="pray" XYZ="117.3265, 75.39478, -246.54" Radius="10" QuestId="66618" StepId="5" />
-			</If>
-			<If Condition="GetQuestStep(66618) == 255">
-				<If Condition="not IsOnMap(153) or (IsOnMap(153) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-139.4522, 8.712891, 281.6968)) &gt; 7)">
-					<If condition="IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-136.7402, 7.782695, 276.2679" />
-					</If>
-					<If condition="not IsQuestCompleted(70058)">
-						<GetTo ZoneId="153" XYZ="-143.6555, 8.149665, 269.7762" />
-						<LlamaJump Start="-143.6555, 8.149665, 269.7762" End="-139.218, 7.635258, 274.1976" />
-					</If>
-				</If>
-				<TurnIn NpcId="1006751" QuestId="66618" XYZ="-139.4522, 8.712891, 281.6968" />
-				<AutoInventoryEquip />
-			</If>
+		  <LLToast Message="Beginning White Mage class quest 'Following in His Footsteps'" />
+		  <While Condition="ClassName != ClassJobType.WhiteMage">
+		    <ChangeClass Job="WhiteMage" />
+		  </While>
+		  <If Condition="not HasQuest(66618)">
+		    <GetTo ZoneId="153" XYZ="-138.40483, 8.173498, 278.12454" />
+		    <If Condition="IsQuestAcceptQualified(66618)">
+		      <PickUpQuest NpcId="1006751" QuestId="66618" XYZ="-139.4522, 8.712891, 281.6968" />
+		    </If>
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 1">
+		    <If Condition="not IsTodoChecked(66618, 1, 0)">
+		      <GetTo ZoneId="138" XYZ="-347.3411, -36.24023, -249.652" />
+		      <EmoteNPC NpcId="2002396" Emote="pray" XYZ="-347.3411, -36.24023, -249.6529" Radius="10" UseTimes="1" BlackListAfter="true" Condition="not IsTodoChecked(66618, 1, 0)" BlacklistDuration="8" />
+		    </If>
+		    <If Condition="not IsTodoChecked(66618, 1, 1)">
+		      <GetTo ZoneId="156" XYZ="-339.4675, -15.06073, -403.2197" />
+		      <EmoteNPC NpcId="2002397" Emote="pray" XYZ="-339.4675, -15.06073, -403.2197" Radius="10" UseTimes="1" BlackListAfter="true"  Condition="not IsTodoChecked(66618, 1, 1)" BlacklistDuration="8" />
+		    </If>
+		    <If Condition="not IsTodoChecked(66618, 1, 2)">
+		      <GetTo ZoneId="147" XYZ="-253.4677, 60.68506, -43.90027" />
+		      <EmoteNPC NpcId="2002398" Emote="pray" XYZ="-253.4677, 60.68506, -43.90027" Radius="10" BlackListAfter="true"  Condition="not IsTodoChecked(66618, 1, 2)" BlacklistDuration="8" />
+		    </If>
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 2">
+		    <GetTo ZoneId="153" XYZ="-138.40483, 8.173498, 278.12454" />
+		    <TalkTo NpcId="1006751" XYZ="-139.4522, 8.712891, 281.6968" QuestId="66618" StepId="2" />
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 3">
+		    <GetTo ZoneId="154" XYZ="107.8354, 7.70575, -45.15149" />
+		    <UseObject NpcId="2002399" XYZ="107.8354, 7.70575, -45.15149" Radius="10" QuestId="66618" StepId="3" />
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 4">
+		    <GetTo ZoneId="153" XYZ="-138.40483, 8.173498, 278.12454" />
+		    <HandOver ItemId="2000943" QuestId="66618" StepId="4" NpcId="1006751" XYZ="-139.4522, 8.712891, 281.6968" />
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 5">
+		    <GetTo ZoneId="180" XYZ="117.3265, 75.39478, -246.54" />
+		    <EmoteNPC NpcId="2002400" Emote="pray" XYZ="117.3265, 75.39478, -246.54" Radius="10" QuestId="66618" StepId="5" BlacklistDuration="8" BlackListAfter="true" />
+		  </If>
+		  <If Condition="GetQuestStep(66618) == 255">
+		    <GetTo ZoneId="153" XYZ="-138.40483, 8.173498, 278.12454" />
+		    <TurnIn NpcId="1006751" QuestId="66618" XYZ="-139.4522, 8.712891, 281.6968" />
+		    <AutoInventoryEquip />
+		  </If>
 		</If>
 
 		<!-- Yearn for the Urn -->
@@ -767,21 +668,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66620) == 1">
-				<GetTo ZoneId="148" XYZ="-316.2737, 21.19476, 179.7054" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2002408" XYZ="-316.2737, 21.19476, 179.7054" QuestId="66620" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-318.4406, 22.01197, 185.4734" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1451" Weight="4000" /> <!-- Brightwisp -->
-						<TargetMob Id="1929" Weight="3000" /> 	<!-- Flintshell -->
-						<TargetMob Id="213" Weight="2000" /> <!-- Strangling Ivy -->
-						<TargetMob Id="1927" Weight="1000" /> <!-- Ancient Oak -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66620" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Heart of the Forest manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66620) == 2">
 				<WaitWhile Condition="GetQuestStep(66620) == 2" />
@@ -856,21 +743,7 @@
 				<TalkTo NpcId="1013610" XYZ="209.2164, 302, -204.8524" QuestId="67256" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67256) == 2">
-				<GetTo ZoneId="155" XYZ="161.9135, 275.3795, 16.40344" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013663" XYZ="161.9135, 275.3795, 16.40344" QuestId="67256" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="161.9135, 275.3795, 16.40344" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4181" Weight="4000" /> <!-- Foaming Wolf -->
-						<TargetMob Id="4182" Weight="3000" /> <!-- Foaming Croc -->
-						<TargetMob Id="445" Weight="2000" /> <!-- Stagnant Water Sprite -->
-						<TargetMob Id="4183" Weight="1000" /> <!-- Foaming Goobbue -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67256" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Journey of Purification manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67256) == 3">
 				<GetTo ZoneId="155" XYZ="143.7856, 280.0183, 19.88251" />
@@ -1038,19 +911,7 @@
 				<TalkTo NpcId="1013632" XYZ="491.3862, -51.09138, 34.56165" QuestId="67261" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67261) == 4">
-				<GetTo ZoneId="398" XYZ="-122.4537, 0.7213898, -615.8083" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013635" XYZ="-122.4537, 0.7213898, -615.8083" QuestId="67261" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-122.4537, 0.7213898, -615.8083" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4188" Weight="2000" /> <!-- Soulless Page -->
-						<TargetMob Id="4185" Weight="1000" /> <!-- Zombie Dragon -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67261" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Hands of Healing manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67261) == 5">
 				<GetTo ZoneId="398" XYZ="-120.7447, 0.5554657, -616.6323" />
@@ -1159,21 +1020,7 @@
 				<UseObject NpcId="2007713" XYZ="-529.9306, 36.88098, 451.1635" Radius="10" QuestId="67952" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67952) == 4">
-				<GetTo ZoneId="612" XYZ="-638.3002, 38.30705, 374.9293" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1019090" XYZ="-638.3002, 38.30705, 374.9293" QuestId="67952" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-645.5243, 39.40442, 372.364" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2096" Weight="4000" /> <!-- Planar Fissure -->
-						<TargetMob Id="6017" Weight="3000" /> <!-- Aether-starved Vodoriga -->
-						<TargetMob Id="6018" Weight="2000" /> <!-- Aether-starved Gargoyle -->
-						<TargetMob Id="6019" Weight="1000" /> <!-- Aether-starved Imp -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67952" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Beacon for Bad Things manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67952) == 5">
 				<WaitWhile Condition="GetQuestStep(67952) == 5" />
@@ -1219,49 +1066,70 @@
 
 		<!-- What She Always Wanted -->
 		<If Condition="not IsQuestCompleted(67954) and IsQuestCompleted(67953) and Core.Me.Levels[ClassJobType.Conjurer] &gt; 69">
-			<LLToast Message="Beginning White Mage class quest 'What She Always Wanted'" />
-			<While Condition="ClassName != ClassJobType.WhiteMage">
-				<ChangeClass Job="WhiteMage" />
-			</While>
-			<If Condition="not HasQuest(67954)">
-				<GetTo ZoneId="612" XYZ="-655.024, 40.43195, 375.967" />
-				<If Condition="IsQuestAcceptQualified(67954)">
-					<PickUpQuest NpcId="1019132" QuestId="67954" XYZ="-655.024, 40.43195, 375.967" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(67954) == 1">
-				<GetTo ZoneId="612" XYZ="-636.8048, 130, -528.6183" />
-				<TalkTo NpcId="1018759" XYZ="-636.8048, 130, -528.6183" QuestId="67954" StepId="1" />
-			</If>
-			<If Condition="GetQuestStep(67954) == 2">
-				<GetTo ZoneId="612" XYZ="-654.4267, 40.77283, 371.9727" />
-				<TalkTo NpcId="1019130" XYZ="-665.3696, 43.59457, 364.4006" QuestId="67954" StepId="2" />
-				<GetTo ZoneId="612" XYZ="-654.4267, 40.77283, 371.9727" />
-			</If>
-			<If Condition="GetQuestStep(67954) == 3">
-				<GetTo ZoneId="612" XYZ="-654.4267, 40.77283, 371.9727" />
-				<MoveTo XYZ="-671.3284, 43.59459, 369.9063" UseMesh="False" />
-				<LLEmoteNpc NpcId="1019130" Emote="soothe" XYZ="-665.3696, 43.59457, 364.4006" Radius="10" QuestId="67954" StepId="3" />
-				<MoveTo XYZ="-671.3284, 43.59459, 369.9063" UseMesh="False" Distance="0.5" />
-				<MoveTo XYZ="-654.4267, 40.77283, 371.9727" UseMesh="False" Distance="0.5" />
-			</If>
-			<If Condition="GetQuestStep(67954) == 4">
-				<GetTo ZoneId="612" XYZ="-381.8876, 40.28381, 484.8248" />
-				<WaitWhile Condition="GetQuestStep(67954) == 4" />
-			</If>
-			<If Condition="GetQuestStep(67954) == 5">
-				<GetTo ZoneId="612" XYZ="-381.8876, 40.28381, 484.8248" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<UserDialog DialogText="Please complete the solo duty What She Always Wanted.\n\nRemember to heal Gatty and use Benediction on Sylphie after she gets raised." />
-			</If>
-			<If Condition="GetQuestStep(67954) == 255">
-				<GetTo ZoneId="612" XYZ="-382.7115, 40.27582, 484.3669" />
-				<TurnIn QuestId="67954" NpcId="1019588" XYZ="-382.7115, 40.27582, 484.3669" />
-				<UseInventoryItem ItemId="67954" />
-				<AutoInventoryEquip />
-			</If>
+		  <LLToast Message="Beginning White Mage class quest 'What She Always Wanted'" />
+		  <While Condition="ClassName != ClassJobType.WhiteMage">
+		    <ChangeClass Job="WhiteMage" />
+		  </While>
+		  <If Condition="not HasQuest(67954)">
+		    <GetTo ZoneId="612" XYZ="-655.024, 40.43195, 375.967" />
+		    <If Condition="IsQuestAcceptQualified(67954)">
+		      <PickUpQuest NpcId="1019132" QuestId="67954" XYZ="-655.024, 40.43195, 375.967" />
+		    </If>
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 1">
+		    <GetTo ZoneId="612" XYZ="-636.8048, 130, -528.6183" />
+		    <TalkTo NpcId="1018759" XYZ="-636.8048, 130, -528.6183" QuestId="67954" StepId="1" />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 2">
+		    <GetTo ZoneId="612" XYZ="-665.3696, 43.594574, 364.40063" />
+		    <TalkTo NpcId="1019130" XYZ="-665.3696, 43.594574, 364.40063" QuestId="67954" StepId="2" />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 3">
+		    <GetTo ZoneId="612" XYZ="-665.3696, 43.594574, 364.40063" />
+		    <EmoteNPC NpcId="1019130" Emote="soothe" XYZ="-665.3696, 43.59457, 364.4006" condition="not ff14bot.RemoteWindows.SelectString.IsOpen" BlackListAfter="true" BlacklistDuration="8" />
+		    <TalkTo NpcId="1019130" XYZ="-665.3696, 43.59457, 364.4006" QuestId="67954" StepId="3" />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 4">
+		    <GetTo ZoneId="612" XYZ="-381.8876, 40.28381, 484.8248" />
+		    <WaitWhile Condition="GetQuestStep(67954) == 4" />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 5">
+		    <UserDialog QuestId="67954" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for What She Always Wanted manually, then restart this profile." />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 6">
+		    <WaitWhile Condition="GetQuestStep(67954) == 6" />
+		  </If>
+		  <If Condition="GetQuestStep(67954) == 255">
+		    <GetTo ZoneId="612" XYZ="-382.7115, 40.27582, 484.3669" />
+		    <!-- Reserve inventory space before the quest opens its reward window. -->
+		    <If Condition="GetQuestStep(67954) == 255 and InventoryManager.FreeSlots &lt; 1">
+		      <If Condition="IsGlobalClient() and IsJapaneseClient()">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="クエスト報酬を受け取るには、所持品に1枠以上の空きが必要です。所持品を整理してから「Continue Profile」を押してください。" />
+		      </If>
+		      <If Condition="IsGlobalClient() and IsFrenchClient()">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="Libérez au moins 1 emplacement dans votre inventaire pour recevoir la récompense de quête, puis cliquez sur « Continue Profile »." />
+		      </If>
+		      <If Condition="IsGlobalClient() and IsGermanClient()">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="Mache mindestens 1 Inventarplatz für die Questbelohnung frei und klicke dann auf „Continue Profile“." />
+		      </If>
+		      <If Condition="IsChineseClient() and not IsTCClient()">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="领取任务奖励需要至少 1 个背包空位。请清理背包后点击“Continue Profile”继续。" />
+		      </If>
+		      <If Condition="IsTCClient()">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="領取任務獎勵需要至少 1 個背包空位。請清理背包後點擊「Continue Profile」繼續。" />
+		      </If>
+		      <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="퀘스트 보상을 받으려면 소지품에 빈칸이 1개 이상 필요합니다. 소지품을 정리한 후 ‘Continue Profile’를 눌러 주세요." />
+		      </If>
+		      <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+		        <UserDialog QuestId="67954" StepId="255" IsBotContinueAllowed="True" DialogText="Free at least 1 inventory slot for the quest reward, then click Continue Profile." />
+		      </If>
+		      <WaitWhile Condition="GetQuestStep(67954) == 255 and InventoryManager.FreeSlots &lt; 1" />
+		    </If>
+		    <TurnIn QuestId="67954" NpcId="1019588" XYZ="-382.7115, 40.27582, 484.3669" />
+		    <UseInventoryItem ItemId="67954" />
+		    <AutoInventoryEquip />
+		  </If>
 		</If>
 
 	</Order>

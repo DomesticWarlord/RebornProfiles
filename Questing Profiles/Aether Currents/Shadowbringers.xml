@@ -313,21 +313,59 @@ Authors:  DomesticWarlord
       </If>
 
       <!-- What We Do for Family -->
-      <If Condition="not IsQuestCompleted(68980) and IsQuestCompleted(68861)">
-        <LLToast message="Working on quest 'What We Do for Family' to unlock The Rak'tika Greatwood Aether Currents" />
+      <If Condition="not IsQuestCompleted(68980) and IsQuestCompleted(68861) and Core.Player.ClassLevel &gt; 69">
+        <!-- Quest and Level rows place the route in territory 817. Check the minimum level before approaching the issuer. -->
         <If Condition="not HasQuest(68980)">
+          <!-- Match the quest and zone names shown in the client's journal and map. -->
+          <If Condition="IsGlobalClient() and IsJapaneseClient()">
+            <LLToast message="「ラケティカ大森林」の風脈を解放するため、クエスト「想い残りし砦」を進行中です。" />
+          </If>
+          <If Condition="IsGlobalClient() and IsFrenchClient()">
+            <LLToast message="Quête « Un peu de poison » en cours pour débloquer les vents éthérés dans la zone « Rak'tika »." />
+          </If>
+          <If Condition="IsGlobalClient() and IsGermanClient()">
+            <LLToast message="Quest „Gefährliches Heimweh“ läuft, um die Ätherquellen im Gebiet „Der Große Wald Rak'tika“ freizuschalten." />
+          </If>
+          <If Condition="IsChineseClient() and not IsTCClient()">
+            <LLToast message="正在进行任务「残存回忆的要塞」，以解锁「拉凯提卡大森林」的风脉泉。" />
+          </If>
+          <If Condition="IsTCClient()">
+            <LLToast message="正在進行任務「殘存回憶的要塞」，以解鎖「拉凱提卡大森林」的風脈泉。" />
+          </If>
+          <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+            <LLToast message="‘The Rak'tika Greatwood’의 풍맥을 개방하기 위해 ‘What We Do for Family’ 퀘스트를 진행 중입니다." />
+          </If>
+          <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+            <LLToast message="Working on quest 'What We Do for Family' to unlock The Rak'tika Greatwood Aether Currents" />
+          </If>
           <GetTo ZoneId="817" XYZ="-128.5743, -17.23699, 314.8941" />
           <If Condition="IsQuestAcceptQualified(68980)">
-            <PickupQuest QuestId="68980" NpcId="1029023" />
+            <PickupQuest QuestId="68980" NpcId="1029023" XYZ="-131.335, -16.4828, 316.304" />
           </If>
         </If>
         <If Condition="GetQuestStep(68980) == 1">
           <GetTo ZoneId="817" XYZ="-303.9355, 8.462777, 712.5338" />
-          <If condition="IsChineseClient() or IsTCClient()">
-            <EmoteNPC Emote="s 野玫瑰" NpcId="1029024" XYZ="-303.9355, 8.462777, 712.5338" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          <!-- Use TEXT_LUCKZE010_03444_SYSTEM_100_011 from the installed client because the password changes with language. -->
+          <If Condition="IsGlobalClient() and IsEnglishClient()">
+            <EmoteNPC Emote="s tuktu" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
           </If>
-          <If condition="IsGlobalClient()">
-            <EmoteNPC Emote="s tuktu" NpcId="1029024" XYZ="-303.9355, 8.462777, 712.5338" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          <If Condition="IsGlobalClient() and IsJapaneseClient()">
+            <EmoteNPC Emote="s のばら" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          </If>
+          <If Condition="IsGlobalClient() and IsGermanClient()">
+            <EmoteNPC Emote="s Wildrose" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          </If>
+          <If Condition="IsGlobalClient() and IsFrenchClient()">
+            <EmoteNPC Emote="s Orchidée" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          </If>
+          <If Condition="IsChineseClient() and not IsTCClient()">
+            <EmoteNPC Emote="s 野玫瑰" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          </If>
+          <If Condition="IsTCClient()">
+            <EmoteNPC Emote="s 野玫瑰" NpcId="1029024" XYZ="-301.534, 8.68231, 711.299" QuestId="68980" StepId="1" BlacklistDuration="8" BlackListAfter="true" />
+          </If>
+          <If Condition="not (IsTCClient() or IsChineseClient() or (IsGlobalClient() and (IsEnglishClient() or IsJapaneseClient() or IsGermanClient() or IsFrenchClient())))">
+            <UserDialog QuestId="68980" StepId="1" IsBotContinueAllowed="False" DialogText="Use Say to speak the phrase from your quest journal. This client language has no verified phrase." />
           </If>
           <WaitWhile Condition="not GetQuestStep(68980) == 2" />
         </If>
@@ -699,7 +737,7 @@ Authors:  DomesticWarlord
       </If>
       <If Condition="not IsAetherCurrentCompleted(814,5)">
         <GetTo ZoneId="814" XYZ="-30.19238, 329.4344, -29.77593" />
-        <RunCode Name="2010042" />
+        <MoveTo XYZ="-62.15416, 344.1438, -19.85907" Distance="1" UseMesh="False" />
         <UseObject NpcId="2010042" XYZ="-62.91296, 345.1133, -16.55609" Condition="not IsAetherCurrentCompleted(814,5)" />
       </If>
       <If Condition="not IsAetherCurrentCompleted(814,6)">

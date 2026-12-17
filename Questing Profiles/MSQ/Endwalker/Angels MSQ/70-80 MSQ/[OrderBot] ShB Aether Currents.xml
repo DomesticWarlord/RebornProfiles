@@ -1513,7 +1513,7 @@ Authors:  Sodimm
         <If Condition="GetQuestStep(68896) == 1">
           <GetTo ZoneId="814" XYZ="-450.7294, 8.987022, 536.5689"/>
           <MoveTo XYZ="-446.2806, 7.657999, 536.1563" Distance="1" UseMesh="False"/>
-          <TalkTo NpcId="1030741" XYZ="-446.2806, 7.657999, 536.1563" Distance="4.5f" QuestId="68896" StepId="1"/>
+          <TalkTo NpcId="1030741" XYZ="-446.2806, 7.657999, 536.1563" InteractDistance="4.5" QuestId="68896" StepId="1"/>
         </If>
         <If Condition="GetQuestStep(68896) == 2">
           <If Condition="not IsOnMap(814)">

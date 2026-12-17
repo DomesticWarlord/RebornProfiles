@@ -87,28 +87,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(67233) == 1">
-				<GetTo ZoneId="180" XYZ="-230.3044, 63.88775, -257.4655" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014742" XYZ="-230.3044, 63.88775, -257.4655" IgnoreNpcIds="106" QuestId="67233" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-326.3487, 50.94748, -293.0001" Radius="30" /> <!-- Basalt Golems -->
-						<HotSpot XYZ="-267.8587, 64.49454, -326.4917" Radius="15" /> <!-- Training Incendiaries -->
-						<HotSpot XYZ="-261.3108, 64.49661, -321.2787" Radius="15" /> <!-- Training Incendiaries -->
-						<HotSpot XYZ="-352.6323, 64.43831, -318.4867" Radius="15" /> <!-- Training Incendiaries -->
-						<HotSpot XYZ="-302.0219, 32.44505, -438.1323" Radius="30" /> <!-- Docile Miacids & Docile Tigers -->
-						<HotSpot XYZ="-292.2504, 4.416262, -591.8564" Radius="20" /> <!-- Rostnsthal the Reborn -->
-						<HotSpot XYZ="-294.1122, 5.640141, -557.4016" Radius="20" /> <!-- Rostnsthal the Reborn -->
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4196" /> <!-- Docile Tiger -->
-						<TargetMob Id="4195" /> <!-- Docile Miacid -->
-						<TargetMob Id="4194" /> <!-- Training Incendiary -->
-						<TargetMob Id="4192" /> <!-- Rostnsthal the Reborn -->
-						<TargetMob Id="365" /> <!-- Basalt Golem -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67233" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Master of Marksmanship manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67233) == 255">
 				<GetTo ZoneId="418" XYZ="-154.3146, 16.99999, -53.3609" />
@@ -226,32 +205,18 @@
 			<While Condition="GetQuestStep(67236) == 2">
 				<GetTo ZoneId="418" XYZ="-155.5963, 16.97958, -38.37653" />
 				<NoCombatMoveTo Name="Sharp-eyed Loiterer" XYZ="-155.5963, 16.97958, -38.37653" />
-				<LLUseSpell SpellId="2874" NpcId="1014752" XYZ="-155.5963, 16.97958, -38.37653" UseTimes="1" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 0" />
+				<LLUseSpell SpellId="2874" NpcId="1014752" XYZ="-155.5963, 16.97958, -38.37653" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 0" />
 				<MoveTo Name="Squinty-eyed Loiterer" XYZ="52.99451, 24.07172, -25.07062" />
-				<LLUseSpell SpellId="2874" NpcId="1014753" XYZ="52.99451, 24.07172, -25.07062" UseTimes="1" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 1" />
+				<LLUseSpell SpellId="2874" NpcId="1014753" XYZ="52.99451, 24.07172, -25.07062" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 1" />
 				<MoveTo Name="Shifty-eyed Loiterer" XYZ="114.1832, -7.146736, 83.66516" />
-				<LLUseSpell SpellId="2874" NpcId="1014754" XYZ="114.1832, -7.146736, 83.66516" UseTimes="1" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 2" />
+				<LLUseSpell SpellId="2874" NpcId="1014754" XYZ="114.1832, -7.146736, 83.66516" QuestId="67236" StepId="2" Condition="GetQuestById(67236).QuestI8AH == 2" />
 			</While>
 			<If Condition="GetQuestStep(67236) == 3">
 				<GetTo ZoneId="418" XYZ="-154.3146, 16.99999, -53.3609" />
 				<TalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="67236" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67236) == 4">
-				<GetTo ZoneId="155" XYZ="232.6543, 251.8195, 127.2145" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014760" XYZ="232.6543, 251.8195, 127.2145" QuestId="67236" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="227.4021, 252.2051, 121.2458" Radius="250" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4202" Weight="4000" /> <!-- Unstoppable Dragonfly -->
-						<TargetMob Id="4201" Weight="3000" /> <!-- Unstoppable Aevis -->
-						<TargetMob Id="4200" Weight="2000" /> <!-- Unstoppable Wyvern -->
-						<TargetMob Id="1440" Weight="1000" /> <!-- Svara -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67236" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Securing the Locks manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67236) == 5">
 				<GetTo ZoneId="155" XYZ="207.4464, 255.9751, 82.26135" />
@@ -312,29 +277,7 @@
 				<HandOver ItemId="2001815" QuestId="67238" SelectStringOverride="0" StepId="3" NpcId="1014770" XYZ="-16.28143, 16.00967, -6.668213" />
 			</If>
 			<If Condition="GetQuestStep(67238) == 4">
-				<If Condition="not IsQuestCompleted(66060)">
-					<If Condition="not IsOnMap(137)">
-						<GetTo ZoneId="137" XYZ="427.0542, 15.1703, 706.7216" />
-					</If>
-					<If Condition="IsOnMap(137) and not (IsOnSubMap(167) or IsOnSubMap(205) or IsOnSubMap(206) or IsOnSubMap(209) or IsOnSubMap(210) or IsOnSubMap(211))">
-						<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003589" XYZ="20.46234, 34.07887, 222.156" />
-					</If>
-				</If>
-				<GetTo ZoneId="137" XYZ="427.0542, 15.1703, 706.7216" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014772" XYZ="427.0542, 15.1703, 706.7216" QuestId="67238" StepId="4">
-					<HotSpots>
-						<!-- The Thing from the Deep -->
-						<HotSpot XYZ="427.0542, 15.1703, 706.7216" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4207" Weight="3000" /> <!-- Peckish Bell -->
-						<TargetMob Id="4206" Weight="2000" /> <!-- Peckish Snipper -->
-						<TargetMob Id="4208" Weight="1000" /> <!-- The Thing from the Deep -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67238" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Blood on the Sands manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67238) == 255">
 				<GetTo ZoneId="418" XYZ="-154.3146, 16.99999, -53.3609" />
@@ -366,11 +309,11 @@
 			<While Condition="GetQuestStep(67239) == 3">
 				<GetTo ZoneId="418" XYZ="-133.8369, 18.94346, -12.1004" />
 				<MoveTo Name="Sharp-eyed Loiterer" XYZ="-133.8369, 18.94346, -12.1004" />
-				<LLUseSpell SpellId="2874" NpcId="1014777" XYZ="-133.8369, 18.94346, -12.1004" UseTimes="1" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 0" />
+				<LLUseSpell SpellId="2874" NpcId="1014777" XYZ="-133.8369, 18.94346, -12.1004" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 0" />
 				<MoveTo Name="Shifty-eyed Loiterer" XYZ="-94.31604, 19.0083, -16.495" />
-				<LLUseSpell SpellId="2874" NpcId="1014779" XYZ="-94.31604, 19.0083, -16.495" UseTimes="1" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 1" />
+				<LLUseSpell SpellId="2874" NpcId="1014779" XYZ="-94.31604, 19.0083, -16.495" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 1" />
 				<MoveTo Name="Squinty-eyed Loiterer" XYZ="-160.3571, 26.37823, -88.9754" />
-				<LLUseSpell SpellId="2874" NpcId="1014778" XYZ="-160.3571, 26.37823, -88.9754" UseTimes="1" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 2" />
+				<LLUseSpell SpellId="2874" NpcId="1014778" XYZ="-160.3571, 26.37823, -88.9754" QuestId="67239" StepId="3" Condition="GetQuestById(67239).QuestI8AH == 2" />
 			</While>
 			<If Condition="GetQuestStep(67239) == 4">
 				<GetTo ZoneId="418" XYZ="-154.3146, 16.99999, -53.3609" />
@@ -404,36 +347,7 @@
 				<TalkTo NpcId="1014784" XYZ="224.2924, 302, -276.8445" QuestId="67240" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67240) == 2">
-				<GetTo ZoneId="155" XYZ="224.2924, 302, -276.8445" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014784" XYZ="224.2924, 302, -276.8445" QuestId="67240" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="224.9279, 302.0623, -289.6067" Radius="90" /> <!-- Black Standard -->
-						<HotSpot XYZ="223.1152, 302.4795, -166.6133" Radius="90" /> <!-- Crimson Standard -->
-						<HotSpot XYZ="269.8252, 302.9373, -190.8752" Radius="90" /> <!-- Ambush Site -->
-						<HotSpot XYZ="215.0148, 311.9706, -233.4478" Radius="90" /> <!-- Signal Mortar -->
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Black Standard" NpcId="2006369" />
-						<InteractObject Name="Crimson Standard" NpcId="2006370" />
-						<InteractObject Name="Ambush Site" NpcId="2005848" />
-						<InteractObject Name="Signal Mortar" NpcId="2006175" />
-						<InteractObject Name="Townsperson" NpcId="2005851" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="4213" Weight="9000" /> <!-- House Durendaire Chirurgeon -->
-						<TargetMob Id="4217" Weight="8000" /> <!-- House Dzemael Archer -->
-						<TargetMob Id="4214" Weight="7000" /> <!-- House Durendaire Banneret -->
-						<TargetMob Id="4216" Weight="6000" /> <!-- House Dzemael Banneret -->
-						<TargetMob Id="2086" Weight="5000" /> <!-- House Durendaire Knight -->
-						<TargetMob Id="4218" Weight="4000" /> <!-- House Dzemael Knight -->
-						<TargetMob Id="4219" Weight="3000" /> <!-- Hardheel Marcheterre -->
-						<TargetMob Id="4215" Weight="2000" /> <!-- Rochedalaix of the Van -->
-						<TargetMob Id="4211" Weight="1000" /> <!-- Crimson Standard -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67240" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Power of a Tourney manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67240) == 3">
 				<GetTo ZoneId="155" XYZ="222.0645, 302, -189.0135" />
@@ -548,21 +462,7 @@
 				<LLUseSpell SpellId="2874" NpcId="1014810" XYZ="117.174, -22.01733, 32.79163" QuestId="67243" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67243) == 4">
-				<GetTo ZoneId="397" XYZ="319.6917, 161.108, 147.4479" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014811" XYZ="319.6917, 161.108, 147.4479" QuestId="67243" StepId="4">
-					<HotSpots>
-						<!-- Black Iron Bridge -->
-						<HotSpot XYZ="342.5803, 161.108, 86.93054" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4220" Weight="3000" /> <!-- Assault Aevis -->
-						<TargetMob Id="4221" Weight="2000" /> <!-- Assault Biast -->
-						<TargetMob Id="4222" Weight="1000" /> <!-- Assault Dragon -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67243" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Joye-ful Reunion manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67243) == 5">
 				<GetTo ZoneId="397" XYZ="397.0549, 161.1822, -98.10034" />
@@ -725,21 +625,7 @@
 				<TalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="67248" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(67248) == 3">
-				<GetTo ZoneId="397" XYZ="-631.281, 96.94948, -461.6312" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014841" XYZ="-631.281, 96.94948, -461.6312" QuestId="67248" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-643.6691, 97.27626, -453.7558" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4225" Weight="4000" /> <!-- Assault Dragonfly -->
-						<TargetMob Id="4220" Weight="3000" /> <!-- Assault Aevis -->
-						<TargetMob Id="3339" Weight="2000" /> <!-- Assault Wyvern -->
-						<TargetMob Id="4224" Weight="1000" /> <!-- Veri Selen -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67248" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Rise of the Machinists manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67248) == 255">
 				<GetTo ZoneId="418" XYZ="-154.3146, 16.99999, -53.3609" />
@@ -837,20 +723,7 @@
 				<TalkTo NpcId="1022157" XYZ="-323.9643, 239.9684, 372.9152" QuestId="68443" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(68443) == 2">
-				<GetTo ZoneId="155" XYZ="-395.9564, 240.1496, 340.5966" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022163" XYZ="-395.9564, 240.1496, 340.5966" QuestId="68443" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-398.5793, 234.0653, 323.0976" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6365" Weight="3000" /> <!-- Bandit Musketman -->
-						<TargetMob Id="6364" Weight="2000" /> <!-- Bandit Axeman -->
-						<TargetMob Id="6366" Weight="1000" /> <!-- Battle Torama -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68443" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Release the Hounds manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68443) == 3">
 				<WaitWhile Condition="not GetQuestStep(68443) == 4" />
@@ -923,23 +796,7 @@
 				<TalkTo NpcId="1014577" XYZ="-154.3146, 16.99999, -53.3609" QuestId="68445" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(68445) == 2">
-				<GetTo ZoneId="418" XYZ="12.31396, -12.02088, 40.26843" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1012251" XYZ="12.31396, -12.02088, 40.26843" QuestId="68445" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="101.2243, -20.02087, 68.80534" Radius="90" />
-						<HotSpot XYZ="19.16391, 1.268871, 97.71813" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6374" Weight="5000" /> <!-- Dragonfire -->
-						<TargetMob Id="6370" Weight="4000" /> <!-- Turned Inquisitor -->
-						<TargetMob Id="6372" Weight="3000" /> <!-- Turned Knight -->
-						<TargetMob Id="6371" Weight="2000" /> <!-- High-handed Knight -->
-						<TargetMob Id="6373" Weight="1000" /> <!-- Baroness Melisie -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68445" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Mongrel and the Knight manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68445) == 3">
 				<WaitWhile Condition="not GetQuestStep(68445) == 255" />

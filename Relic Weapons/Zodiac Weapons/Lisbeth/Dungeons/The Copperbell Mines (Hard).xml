@@ -53,7 +53,7 @@
 			<MoveTo XYZ="75.27923, -12, -48.8298" usemesh="false"/>
 			<MoveTo XYZ="62.11007, -12, -47.82242" usemesh="false"/>
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<MoveTo XYZ="63.42701, -9.924997, -32.56057" usemesh="false"/>
 			<MoveTo XYZ="58.37302, -9.425433, -1.363082"/>
@@ -63,7 +63,7 @@
 			<MoveTo XYZ="34.97526, -37.87014, 90.38844"/>
 			<Grind GrindRef="SecondBoss" While="GetInstanceTodo(1) == 0"/> <!-- Fight Second Boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>			
 		</If>
 		<!-- Defeat Ouranos 0/1 -->
@@ -153,11 +153,14 @@
 			</If>		
 			<Grind GrindRef="FinalBoss" While="not GameObjectManager.GetObjectByNPCId(2289).CurrentHealth == 0"/> <!-- Fight Final Boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>			
 		</If>			
 	</If>

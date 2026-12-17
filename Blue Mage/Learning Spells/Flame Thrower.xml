@@ -135,7 +135,12 @@
 				</If>
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty/>
+					<If Condition="DutyManager.InInstance and PartyManager.IsInParty and DirectorManager.ActiveDirector != null and not IsDutyEnded()">
+					  <UserDialog IsBotContinueAllowed="False" DialogText="This route is for solo farming. Finish the duty with your party and restart outside the instance." />
+					</If>
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and (not PartyManager.IsInParty or IsDutyEnded())">
+					  <LLLeaveDuty />
+					</If>
 				</While>			
 			</If>		
 		</If>
@@ -164,7 +169,7 @@
 			<Hotspot Radius="200" XYZ="111.4667,-2.443486,-40.1763" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Illuminati Commander" Id="2548" Weight="1" />			
+			<TargetMob Id="2548" Weight="1" />
         </TargetMobs>
 	</GrindArea>  
 	<GrindArea name="SecondBoss">

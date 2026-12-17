@@ -30,10 +30,10 @@
           <If condition="not IsOnMap(959)">
             <TeleportTo Name="Bestways Burrow" AetheryteId="175" />
           </If>
-          <FlyTo AllowedVariance="1" ZoneId="959" XYZ="-26.54576, -132.0223, -445.9344" Land="True" />
+          <FlyTo AllowedVariance="1" XYZ="-26.54576, -132.0223, -445.9344" Land="True" />
           <UseTransport NpcId="2013249" InteractDistance="3.0" XYZ="-26.99323, -130.4189, -443.595" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="959" XYZ="-166.3198, -49.2998, -285.7143" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-166.3198, -49.2998, -285.7143" Land="True" />
         <TalkTo NpcId="1045899" XYZ="-164.9958, -49.30212, -284.2299" QuestId="70323" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70323) == 2">
@@ -41,38 +41,38 @@
           <If condition="not IsOnMap(959)">
             <TeleportTo Name="Bestways Burrow" AetheryteId="175" />
           </If>
-          <FlyTo AllowedVariance="1" ZoneId="959" XYZ="-26.54576, -132.0223, -445.9344" Land="True" />
+          <FlyTo AllowedVariance="1" XYZ="-26.54576, -132.0223, -445.9344" Land="True" />
           <UseTransport NpcId="2013249" InteractDistance="3.0" XYZ="-26.99323, -130.4189, -443.595" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="959" XYZ="-191.6618, -49.19972, -264.0702" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-191.6618, -49.19972, -264.0702" Land="True" />
         <TalkTo NpcId="1044402" XYZ="-193.8964, -49.19972, -262.1348" QuestId="70323" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70323) == 3">
         <If condition="not IsOnMap(957)">
           <TeleportTo Name="Yedlihmad" AetheryteId="169" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="957" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
         <TalkTo NpcId="1042300" XYZ="-76.82922, 39.97754, 309.9871" QuestId="70323" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70323) == 4">
         <If condition="not IsOnMap(957)">
           <TeleportTo Name="Yedlihmad" AetheryteId="169" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="957" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
         <TalkTo NpcId="1045901" XYZ="-79.6369, 39.98132, 311.7875" QuestId="70323" StepId="4" />
       </If>
       <If Condition="GetQuestStep(70323) == 5">
         <If condition="not IsOnMap(957)">
           <TeleportTo Name="Yedlihmad" AetheryteId="169" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="957" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
         <TalkTo NpcId="1042300" XYZ="-76.82922, 39.97754, 309.9871" QuestId="70323" StepId="5" />
       </If>
       <If Condition="GetQuestStep(70323) == 255">
         <If condition="not IsOnMap(957)">
           <TeleportTo Name="Yedlihmad" AetheryteId="169" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="957" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-78.11559, 39.98602, 314.4515" Land="True" />
         <TurnIn QuestId="70323" NpcId="1045901" XYZ="-79.6369, 39.98132, 311.7875" />
       </If>
     </If>
@@ -83,7 +83,7 @@
         <If condition="not IsOnMap(957)">
           <TeleportTo Name="Yedlihmad" AetheryteId="169" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="957" XYZ="-78.06567, 39.98629, 314.5107" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-78.06567, 39.98629, 314.5107" Land="True" />
         <If Condition="IsQuestAcceptQualified(70324)">
           <PickupQuest QuestId="70324" NpcId="1045901" />
         </If>
@@ -116,7 +116,7 @@
         <If condition="not IsOnMap(960)">
           <TeleportTo Name="Reah Tahra" AetheryteId="179" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="960" XYZ="-384.9497, 80.98089, 601.7337" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-384.9497, 80.98089, 601.7337" Land="True" />
         <UseTransport NpcId="2013445" InteractDistance="3.0" XYZ="-386.8315, 80.85742, 603.6621" QuestId="70324" />
       </If>
       <If Condition="GetQuestStep(70324) == 255">

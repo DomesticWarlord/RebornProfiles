@@ -17,8 +17,8 @@
 				<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 				<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 			</If>
-			<MoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
-			<RunCode name="EnterBozjan"/>
+			<MoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
+			<UserDialog IsBotContinueAllowed="False" DialogText="Enter the Bozjan Southern Front manually, then restart Time to Focus inside the field zone." />
 		</If>
       <LisbethTravel ZoneId="920" XYZ="-206.4861, 5, 817.5731"/>
       <If Condition="IsQuestAcceptQualified(69482)">

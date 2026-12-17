@@ -32,7 +32,12 @@
 				<Grind GrindRef="ADS" while="GetInstanceTodo(0) == 0"/> <!-- Kill ADS -->
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty/>
+					<If Condition="DutyManager.InInstance and PartyManager.IsInParty and DirectorManager.ActiveDirector != null and not IsDutyEnded()">
+					  <UserDialog IsBotContinueAllowed="False" DialogText="This route is for solo farming. Finish the duty with your party and restart outside the instance." />
+					</If>
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and (not PartyManager.IsInParty or IsDutyEnded())">
+					  <LLLeaveDuty />
+					</If>
 				</While>				
 			</If>
 		</If>
@@ -42,7 +47,12 @@
 	<If condition="(ActionManager.KnownBlueMageSpells.ContainsKey(11387))">
 		<While condition="DutyManager.InInstance">	
 			<WaitTimer WaitTime="5" />
-			<LLLeaveDuty/>
+			<If Condition="DutyManager.InInstance and PartyManager.IsInParty and DirectorManager.ActiveDirector != null and not IsDutyEnded()">
+			  <UserDialog IsBotContinueAllowed="False" DialogText="This route is for solo farming. Finish the duty with your party and restart outside the instance." />
+			</If>
+			<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and (not PartyManager.IsInParty or IsDutyEnded())">
+			  <LLLeaveDuty />
+			</If>
 		</While>	
 		<LLoadProfile Path="../BLU Level Quest Spells.xml"/>
 	</If>

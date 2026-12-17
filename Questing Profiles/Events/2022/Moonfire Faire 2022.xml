@@ -21,18 +21,18 @@
           <TeleportTo AetheryteId="11" />
           >
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="137" XYZ="724.2964, 10.40185, 265.2536" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="724.2964, 10.40185, 265.2536" Land="True" />
         <TalkTo NpcId="1042685" XYZ="734.6456, 11.27637, 262.9586" QuestId="70076" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70076) == 2">
         <TalkTo NpcId="1042685" XYZ="734.6456, 11.27637, 262.9586" QuestId="70076" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70076) == 3">
-        <FlyTo AllowedVariance="0" ZoneId="137" XYZ="741.2688, 12.52906, 197.351" Land="True" />
+        <FlyTo AllowedVariance="0" XYZ="741.2688, 12.52906, 197.351" Land="True" />
         <TalkTo NpcId="1042700" XYZ="741.9698, 12.5386, 180.3463" QuestId="70076" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70076) == 4">
-        <FlyTo AllowedVariance="1" ZoneId="137" XYZ="753.1476, 9.597548, 325.0428" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="753.1476, 9.597548, 325.0428" Land="True" />
         <UseObject NpcId="2012958" XYZ="752.9868, 9.567322, 327.4739" QuestId="70076" StepId="4" />
       </If>
       <If Condition="GetQuestStep(70076) == 255">
@@ -44,7 +44,7 @@
     <!-- Fhul Me Once -->
     <If Condition="IsQuestCompleted(70076) and not IsQuestCompleted(70077)">
       <If Condition="not HasQuest(70077)">
-        <FlyTo AllowedVariance="1" ZoneId="137" XYZ="756.2885, 9.519217, 339.922" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="756.2885, 9.519217, 339.922" Land="True" />
         <GetTo ZoneId="137" XYZ="756.2885, 9.519217, 339.922" />
         <If Condition="IsQuestAcceptQualified(70077)">
           <PickupQuest QuestId="70077" NpcId="1042707" />

@@ -322,7 +322,7 @@
       <TalkTo NpcId="1032866" XYZ="274.1283, 8.18297, -409.8421" QuestId="69370" StepId="2"/>
     </If>
     <If Condition="GetQuestStep(69370) == 3">
-      <LisbethTravel ZoneId="614" XYZ="-257.9786, 53.2175, -645.0977" Land="True"/>
+      <LisbethTravel ZoneId="614" XYZ="-257.9786, 53.2175, -645.0977" SkipLanding="False"/>
       <TalkTo NpcId="1032867" XYZ="-258.5336, 53.21751, -644.8921" QuestId="69370" StepId="3"/>
     </If>
     <If Condition="GetQuestStep(69370) == 255">
@@ -392,7 +392,7 @@
 		  <UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>
       <If Condition="IsQuestAcceptQualified(69380)">
-	    <MoveTo ZoneId="915" XYZ="9.81843, 2.87424, -50.29003"/>
+	    <MoveTo XYZ="9.81843, 2.87424, -50.29003"/>
         <RunCode name="FireintheForge"/>
       </If>
     </If>
@@ -408,7 +408,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>
-      <MoveTo ZoneId="915" XYZ="9.81843, 2.87424, -50.29003"/>
+      <MoveTo XYZ="9.81843, 2.87424, -50.29003"/>
       <TurnIn ItemId="2002994" QuestId="69380" NpcId="1032903" XYZ="9.048584, 2.969442, -52.99463"/>	
     </If>	
 	

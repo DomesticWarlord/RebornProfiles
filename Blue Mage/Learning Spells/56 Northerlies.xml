@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="SlateYeti">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="72.98383, 229.4418, 509.0287" name="SlateYeti"/>
 						<Hotspot radius="50" xyz="92.89478, 218.7926, 455.8756" name="SlateYeti"/>

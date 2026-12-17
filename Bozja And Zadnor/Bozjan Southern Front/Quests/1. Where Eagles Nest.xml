@@ -17,7 +17,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>
-      <MoveTo ZoneId="915" XYZ="9.81843, 2.87424, -50.29003"/>
+      <MoveTo XYZ="9.81843, 2.87424, -50.29003"/>
       <If Condition="IsQuestAcceptQualified(69477)">
         <LLPickupQuest QuestId="69477" NpcId="1032881"/>
       </If>
@@ -30,7 +30,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>		
-      <MoveTo ZoneId="915" XYZ="-27.72526, -0.5876653, -33.76041"/>
+      <MoveTo XYZ="-27.72526, -0.5876653, -33.76041"/>
       <LLTalkTo NpcId="1034120" XYZ="-29.862, -0.4095392, -34.3786" QuestId="69477" StepId="1"/>
     </If>
     <If Condition="GetQuestStep(69477) == 2">
@@ -42,29 +42,29 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>	  
-		<MoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
+		<MoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
 		<RunCode name="EnterBozjan"/>
 	  </If>	
 	  <If Condition="IsOnMap(920)">
 		<MoveTo XYZ="-201.9532,5.020142,846.952" />
 		<RunCode name="LearnUtyasAegis"/>
-		<MoveTo ZoneId="920" XYZ="-215.457, 5, 832.8793"/>
+		<MoveTo XYZ="-215.457, 5, 832.8793"/>
 		<LLTalkTo NpcId="1034001" XYZ="-216.4492, 4.999997, 830.8689" QuestId="69477" StepId="2"/>	  
 	  </If>	
     </If>
     <If Condition="GetQuestStep(69477) == 3">
-      <MoveTo ZoneId="920" XYZ="-160.1792, 22.09807, 814.0138"/>
+      <MoveTo XYZ="-160.1792, 22.09807, 814.0138"/>
       <LLTalkTo NpcId="1034207" XYZ="-159.0143, 22.09807, 813.0768" QuestId="69477" StepId="3"/>
     </If>
     <If Condition="GetQuestStep(69477) == 4">
-      <MoveTo ZoneId="920" XYZ="-206.3452, 5, 817.8428"/>
+      <MoveTo XYZ="-206.3452, 5, 817.8428"/>
       <LLTalkTo NpcId="1034461" XYZ="-207.2633, 5, 816.4338" QuestId="69477" StepId="4"/>
     </If>
     <If Condition="GetQuestStep(69477) == 255">
-      <MoveTo ZoneId="920" XYZ="-206.3452, 5, 817.8428"/>
+      <MoveTo XYZ="-206.3452, 5, 817.8428"/>
       <TurnIn QuestId="69477" NpcId="1034004" XYZ="-207.2633, 5, 816.495"/>
 	  <MoveTo XYZ="-194.9791, 5, 807.6998" />
-	  <LLTalkTo NpcId="1032428" XYZ="-207.2633, 5, 816.4338" UseTimes="1"/>
+	  <LLTalkTo NpcId="1032428" XYZ="-207.2633, 5, 816.4338"/>
     </If>
 	
 	<LLoadProfile Path="../Start.xml"/>

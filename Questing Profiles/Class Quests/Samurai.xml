@@ -54,20 +54,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(68096) == 1">
-				<GetTo ZoneId="131" XYZ="-89.28058, 2.150003, 59.73901" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1023637" XYZ="-89.28058, 2.150003, 59.73901" QuestId="68096" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-89.29291, -13.12956, 0.07605382" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6684" Weight="3000" /> <!-- Loyal Grunt -->
-						<TargetMob Id="6111" Weight="2000" /> <!-- Musosai -->
-						<TargetMob Id="6683" Weight="1000" /> <!-- Beroald the Last Standing -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68096" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Master Musosai manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68096) == 2">
 				<GetTo ZoneId="131" XYZ="-89.28058, 2.150003, 59.73901" />
@@ -156,20 +143,7 @@
 				<TalkTo NpcId="1006273" XYZ="619.0126, 23.93624, 455.1002" QuestId="68098" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(68098) == 5">
-				<GetTo ZoneId="137" XYZ="673.5483, 11.59444, 390.7378" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021866" ItemId="2002195" XYZ="673.5483, 11.59444, 390.7378" QuestId="68098" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="0.5338305, 16.36709, 16.24026" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="5764" Weight="3000" /> <!-- Vanara -->
-						<TargetMob Id="6113" Weight="2000" /> <!-- Adjunct Ostyrgrein -->
-						<TargetMob Id="6112" Weight="1000" /> <!-- Sham Shinobi -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68098" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Blood on the Deck manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68098) == 6">
 				<WaitWhile Condition="GetQuestStep(68098) == 6" />
@@ -296,19 +270,7 @@
 				<UseObject NpcId="2008328" XYZ="-17.28851, 5.477966, 29.70923" Radius="10" QuestId="68101" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68101) == 3">
-				<GetTo ZoneId="397" XYZ="-217.8226, 112.3331, -243.946" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021894" XYZ="-217.8226, 112.3331, -243.946" QuestId="68101" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-217.0828, 112.9773, -158.4048" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6710" Weight="2000" /> <!-- Violent Wind -->
-						<TargetMob Id="6111" Weight="1000" /> <!-- Musosai -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68101" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Face of True Evil manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68101) == 4">
 				<WaitWhile Condition="not GetQuestStep(68101) == 255" />
@@ -419,19 +381,7 @@
 				<TalkTo NpcId="1022197" XYZ="46.21948, 8.02, 144.7928" QuestId="68104" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(68104) == 6">
-				<GetTo ZoneId="628" XYZ="37.33875, 5.951231, -133.959" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022201" XYZ="37.33875, 5.951231, -133.959" QuestId="68104" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="38.98654, 10.50397, -196.7926" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6110" Weight="2000" /> <!-- Traitorous Sekiseigumi -->
-						<TargetMob Id="6095" Weight="1000" /> <!-- Shiden Skyscream -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68104" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Matsuba Mayhem manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68104) == 7">
 				<WaitWhile Condition="not GetQuestStep(68104) == 255" />
@@ -509,18 +459,7 @@
 				<TalkTo NpcId="1022377" XYZ="124.6814, 15, -154.8333" QuestId="68106" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68106) == 3">
-				<GetTo ZoneId="613" XYZ="787.1976, 1.587234, 80.03345" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022215" XYZ="787.1976, 1.587234, 80.03345" QuestId="68106" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="808.847, 0.9577323, 69.79609" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6096" Weight="1000" /> <!-- Ugetsu, Slayer of a Thousand Souls -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68106" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Battle on Bekko manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68106) == 4">
 				<WaitWhile Condition="GetQuestStep(68106) == 4" />

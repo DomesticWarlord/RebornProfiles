@@ -77,15 +77,15 @@ Modified: DomesticWarlord86
 					<LisbethTravel ZoneId="152" XYZ="21.53701, -6.152399, 250.1149"/>
 				</If>			
 				<GetTo ZoneId="152" XYZ="47.54366, 6.073428, 249.9388"/>
-				<LLTalkTo NpcId="1005564" XYZ="48.20313, 6.07347, 247.7913" UseTimes="1"/>		
+				<LLTalkTo NpcId="1005564" XYZ="48.20313, 6.07347, 247.7913"/>
 			</If>
-      <GetTo ZoneId="152" Subzone="76" XYZ="197.0248, 8.42153, 177.6225"/>
+      <GetTo ZoneId="152" XYZ="197.0248, 8.42153, 177.6225"/>
       <RunCode name="FragrantBloom"/> 
-      <GetTo ZoneId="152" Subzone="76" XYZ="234.9485, -1.490604, 106.2165"/>
+      <GetTo ZoneId="152" XYZ="234.9485, -1.490604, 106.2165"/>
       <RunCode name="FragrantBloom"/>	
-      <GetTo ZoneId="152" Subzone="76" XYZ="260.9749, -6.795566, 6.180478"/>
+      <GetTo ZoneId="152" XYZ="260.9749, -6.795566, 6.180478"/>
       <RunCode name="FragrantBloom"/>	
-      <GetTo ZoneId="152" Subzone="76" XYZ="247.21, -4.99402, -52.89931"/>
+      <GetTo ZoneId="152" XYZ="247.21, -4.99402, -52.89931"/>
       <LLTalkTo NpcId="1005571" XYZ="247.8217, -5.192553, -54.24591" QuestId="66790" StepId="2"/>	
     </If>		
     <If Condition="GetQuestStep(66790) == 3">
@@ -370,7 +370,7 @@ Modified: DomesticWarlord86
     </If>
     <If Condition="HasQuest(66793) and GetQuestStep(66793) == 2">
 	  <LisbethTravel ZoneId="152" XYZ="-233.8258, 1.707785, 300.9474" />
-      <MoveTo ZoneId="152" XYZ="-238.1172, 3.543448, 284.0251"/>
+      <MoveTo XYZ="-238.1172, 3.543448, 284.0251"/>
       <TalkTo NpcId="1000540" XYZ="-238.1172, 3.543448, 284.0251" QuestId="66793" StepId="2"/>
 	  <MoveTo XYZ="-233.426, 1.602258, 299.7328"/>
     </If>
@@ -793,7 +793,7 @@ Modified: DomesticWarlord86
       <TalkTo NpcId="2003349" InteractDistance="2.0" XYZ="360.83, -16.98328, -250.66" QuestId="66809"/>
       <SoTransport NpcId="2003339" InteractDistance="2.0" XYZ="358.2665, -19.91309, -207.3244" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003341" InteractDistance="2.0" XYZ="306.2943, -19.66895, -262.501" QuestId="66809" BlacklistAfter="True"/>
-      <TalkTo NpcId="2003350" InteractDistance="2.0" XYZ="261.1276, -21.28638, -269.9779" QuestId="66809" BlacklistAfter="True"/>
+      <TalkTo NpcId="2003350" InteractDistance="2.0" XYZ="261.1276, -21.28638, -269.9779" QuestId="66809"/>
       <RunCode Name="EnableMount"/>
     </If>
     <If Condition="HasQuest(66809) and GetQuestStep(66809) == 2 and (GetQuestById(66809).QuestI8E == 33 or GetQuestById(66809).QuestI8E == 32)">
@@ -801,10 +801,10 @@ Modified: DomesticWarlord86
       <SoTransport NpcId="2003338" InteractDistance="2.0" XYZ="303.8529, -16.00671, -152.2087" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003255" InteractDistance="2.0" XYZ="339.9862, -19.05853, -154.3146" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003338" InteractDistance="2.0" XYZ="303.8529, -16.00671, -152.2087" QuestId="66809" BlacklistAfter="True"/>
-      <TalkTo NpcId="2003254" InteractDistance="2.0" XYZ="332.2346, -18.72284, -202.3804" QuestId="66809" BlacklistAfter="True"/>
+      <TalkTo NpcId="2003254" InteractDistance="2.0" XYZ="332.2346, -18.72284, -202.3804" QuestId="66809"/>
       <SoTransport NpcId="2003339" InteractDistance="2.0" XYZ="358.2665, -19.91309, -207.3244" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003341" InteractDistance="2.0" XYZ="306.2943, -19.66895, -262.501" QuestId="66809" BlacklistAfter="True"/>
-      <TalkTo NpcId="2003350" InteractDistance="2.0" XYZ="261.1276, -21.28638, -269.9779" QuestId="66809" BlacklistAfter="True"/>
+      <TalkTo NpcId="2003350" InteractDistance="2.0" XYZ="261.1276, -21.28638, -269.9779" QuestId="66809"/>
       <RunCode Name="EnableMount"/>
     </If>
     <If Condition="HasQuest(66809) and GetQuestStep(66809) == 2 and GetQuestById(66809).QuestI8E == 16">
@@ -812,10 +812,10 @@ Modified: DomesticWarlord86
       <SoTransport NpcId="2003338" InteractDistance="2.0" XYZ="303.8529, -16.00671, -152.2087" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003255" InteractDistance="2.0" XYZ="339.9862, -19.05853, -154.3146" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003338" InteractDistance="2.0" XYZ="303.8529, -16.00671, -152.2087" QuestId="66809" BlacklistAfter="True"/>
-      <TalkTo NpcId="2003254" InteractDistance="2.0" XYZ="332.2346, -18.72284, -202.3804" QuestId="66809" BlacklistAfter="True"/>
+      <TalkTo NpcId="2003254" InteractDistance="2.0" XYZ="332.2346, -18.72284, -202.3804" QuestId="66809"/>
       <SoTransport NpcId="2003339" InteractDistance="2.0" XYZ="358.2665, -19.91309, -207.3244" QuestId="66809" BlacklistAfter="True"/>
       <SoTransport NpcId="2003337" InteractDistance="2.0" XYZ="437.1556, -14.66394, -260.0596" QuestId="66809" BlacklistAfter="True"/>
-      <TalkTo NpcId="2003256" InteractDistance="2.0" XYZ="451.2854, -15.61005, -283.1922" QuestId="66809" BlacklistAfter="True"/>
+      <TalkTo NpcId="2003256" InteractDistance="2.0" XYZ="451.2854, -15.61005, -283.1922" QuestId="66809"/>
       <RunCode Name="EnableMount"/>
     </If>
     <If Condition="HasQuest(66809) and GetQuestStep(66809) == 3">

@@ -27,7 +27,7 @@
 	<While Condition="ItemCount(35833) &lt; &Vouchers;"> <!-- 35833 = Bicolor Gemstone Voucher -->
 		<While condition="ItemCount(26807) &gt; 950 and &Rank3Done; == 0">
 			<LisbethTravel Area="Garlemald" Position="-423.0033, 22.20428, 430.1808"/>
-			<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36255" Count="300"  XYZ="-426.8712,22.27852,430.106"/>	
+			<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36255" Count="300"/>
 		</While>
 		
 		<If Condition="&Leveling; == 0">

@@ -17,7 +17,7 @@
     <If Condition="not HasQuest(66751) and not IsQuestCompleted(66751)">
       <GetTo ZoneId="156" XYZ="34.59256, 21.25268, -643.4342"/>
       <If Condition="not IsQuestAcceptQualified(66751)">
-        <RunCode Name="Unlock_Normal_Mode"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the normal version of Haukke Manor and check the hard mode unlock prerequisites. Restart this profile when eligible." />
       </If>
       <If Condition="IsQuestAcceptQualified(66751)">
         <PickupQuest QuestId="66751" NpcId="1005523" XYZ="35.44666, 21.25268, -643.7629"/>
@@ -178,7 +178,10 @@
 			</If>
 			<While condition="DutyManager.InInstance">
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>
 		</If>
 	</If>

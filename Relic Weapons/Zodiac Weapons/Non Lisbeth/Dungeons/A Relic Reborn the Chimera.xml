@@ -14,7 +14,10 @@
 		<Grind GrindRef="Chimera" while="not GameObjectManager.GetObjectByNPCId(2162).CurrentHealth == 0"/> <!-- Defeat Dhorme Chimera -->
 		<While condition="DutyManager.InInstance">	
 			<WaitTimer WaitTime="10" />
-			<LLLeaveDuty/>
+			<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+			<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+			  <LLLeaveDuty />
+			</If>
 		</While>
 	</If>
 	

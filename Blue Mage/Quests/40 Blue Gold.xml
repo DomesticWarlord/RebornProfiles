@@ -17,7 +17,7 @@
 		</If>
 		<If Condition="GetQuestStep(68733) == 2">
 			<GetTo ZoneId="140" XYZ="195.5536, 52.77268, -40.28688" />
-			<TalkTo InteractDistance="3.0" QuestId="68733" StepId="1" NpcId="1026951" XYZ="195.5536, 52.77268, -40.28688" DialogOption="0"/>
+			<TalkTo InteractDistance="3.0" QuestId="68733" StepId="1" NpcId="1026951" XYZ="195.5536, 52.77268, -40.28688"/>
 		</If>
 		<If Condition="GetQuestStep(68733) == 255">
 			<GetTo ZoneId="131" XYZ="65.21245, 14.005, 90.06079" />

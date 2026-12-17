@@ -4,7 +4,7 @@
   Authors: DomesticWarlord86
 -->
 <Profile>
-  <Name></Name>
+  <Name>Irresistible</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
   
@@ -31,7 +31,7 @@
 			</While>				
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>		
-      <GetTo ZonId="915" SubZonId="0" XYZ="0.9804457, 3.105582, -57.64367"/>
+      <GetTo ZoneId="915" XYZ="0.9804457, 3.105582, -57.64367"/>
       <If Condition="IsQuestAcceptQualified(69637)">
         <RunCode name="Irresistible"/>
         <LLSmallTalk/>

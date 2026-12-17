@@ -185,9 +185,7 @@
 			<!-- Handover timeworn Stardust Rod --> 
 			<HandOver ItemId="2000992" NpcId="1003075" XYZ="440.7262, -0.9374562, -62.21112" QuestId="66659" StepId="2"/>
 		</If>
-		<If Condition="GetQuestStep(66659) == 3 and not HasAtLeast(2102,1)">
-			<RunCode name="NoSanguine"/>	
-		</If>
+		<!-- NeedBaseWeapon below already handles the missing Sanguine Scepter. -->
 		<If Condition="GetQuestStep(66659) == 3">
 			<While Condition="not HasAtLeast(2102,1)">
 				<RunCode name="NeedBaseWeapon"/>	
@@ -1050,7 +1048,7 @@
 				<UseObject NpcIds="2003994" XYZ="-336.8429, -22.38501, 435.5992"  Radius="25" UseTimes="1"/>
 			</If>
 			<While Condition="ff14bot.Managers.InventoryManager.GetBagByInventoryBagId(ff14bot.Enums.InventoryBagId.EquippedItems)[ff14bot.Enums.EquipmentSlot.MainHand].RawItemId != 2192">
-				<RunCode Name="UnfinishedOmnilex" />
+				<EquipWeapon ItemID="2192" />
 				<WaitTimer WaitTime="3" />
 			</While>			
 			<LLoadProfile Path="../Dungeons/A Relic Reborn the Hydra.xml"/>
@@ -1598,9 +1596,9 @@
 			<Hotspot Radius="200" XYZ="116.4779, 22.83719, -779.9639" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="U'Ghamaro Bedesman" Id="1834" Weight="1" />
-			<TargetMob Name="U'Ghamaro Quarryman" Id="1833" Weight="1" />
-			<TargetMob Name="U'Ghamaro Priest" Id="1835" Weight="1" />			
+			<TargetMob Id="1834" Weight="1" />
+			<TargetMob Id="1833" Weight="1" />
+			<TargetMob Id="1835" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornArtemis">
@@ -1611,9 +1609,9 @@
 			<Hotspot Radius="200" XYZ="655.6165, 302.7704, -34.64154" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Natalan Boldwing" Id="1843" Weight="1" />
-			<TargetMob Name="Natalan Windtalon" Id="1842" Weight="1" />
-			<TargetMob Name="Natalan Fogcaller" Id="1845" Weight="1" />			
+			<TargetMob Id="1843" Weight="1" />
+			<TargetMob Id="1842" Weight="1" />
+			<TargetMob Id="1845" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornGae">
@@ -1626,9 +1624,9 @@
 			<Hotspot Radius="200" XYZ="542.7427, 302.5898, -159.7233" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Natalan Swiftbeak" Id="1844" Weight="1" />
-			<TargetMob Name="Natalan Fogcaller" Id="1845" Weight="1" />
-			<TargetMob Name="Natalan Boldwing" Id="1843" Weight="1" />			
+			<TargetMob Id="1844" Weight="1" />
+			<TargetMob Id="1845" Weight="1" />
+			<TargetMob Id="1843" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornGae">
@@ -1641,9 +1639,9 @@
 			<Hotspot Radius="200" XYZ="542.7427, 302.5898, -159.7233" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Natalan Swiftbeak" Id="1844" Weight="1" />
-			<TargetMob Name="Natalan Fogcaller" Id="1845" Weight="1" />
-			<TargetMob Name="Natalan Boldwing" Id="1843" Weight="1" />			
+			<TargetMob Id="1844" Weight="1" />
+			<TargetMob Id="1845" Weight="1" />
+			<TargetMob Id="1843" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornSphairai">
@@ -1656,9 +1654,9 @@
 			<Hotspot Radius="200" XYZ="492.5307, 7.61186, -151.9724" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Zahar'ak Archer" Id="1838" Weight="1" />
-			<TargetMob Name="Zahar'ak Pugilist" Id="1839" Weight="1" />
-			<TargetMob Name="Zahar'ak Lancer" Id="1837" Weight="1" />			
+			<TargetMob Id="1838" Weight="1" />
+			<TargetMob Id="1839" Weight="1" />
+			<TargetMob Id="1837" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornYoshi">
@@ -1669,9 +1667,9 @@
 			<Hotspot Radius="200" XYZ="-420.8513, -33.8206, -342.9218" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Sapsa Shelfspine" Id="1829" Weight="1" />
-			<TargetMob Name="Sapsa Shelftooth" Id="1830" Weight="1" />
-			<TargetMob Name="Sapsa Shelfclaw" Id="1828" Weight="1" />			
+			<TargetMob Id="1829" Weight="1" />
+			<TargetMob Id="1830" Weight="1" />
+			<TargetMob Id="1828" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornCurtana">
@@ -1683,9 +1681,9 @@
 			<Hotspot Radius="200" XYZ="492.5307, 7.61186, -151.9724" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Zahar'ak Thaumaturge" Id="1840" Weight="1" />
-			<TargetMob Name="Zahar'ak Pugilist" Id="1839" Weight="1" />
-			<TargetMob Name="Zahar'ak Lancer" Id="1837" Weight="1" />			
+			<TargetMob Id="1840" Weight="1" />
+			<TargetMob Id="1839" Weight="1" />
+			<TargetMob Id="1837" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornOmnilex">
@@ -1696,9 +1694,9 @@
 			<Hotspot Radius="200" XYZ="-420.8513, -33.8206, -342.9218" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Sapsa Shelfspine" Id="1829" Weight="1" />
-			<TargetMob Name="Sapsa Shelftooth" Id="1830" Weight="1" />
-			<TargetMob Name="Sapsa Shelfclaw" Id="1828" Weight="1" />			
+			<TargetMob Id="1829" Weight="1" />
+			<TargetMob Id="1830" Weight="1" />
+			<TargetMob Id="1828" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornVeil">
@@ -1709,9 +1707,9 @@
 			<Hotspot Radius="200" XYZ="360.6288, -28.13311, -494.4661" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Sylpheed Snarl" Id="69" Weight="1" />
-			<TargetMob Name="Sylpheed Sigh" Id="68" Weight="1" />
-			<TargetMob Name="385.1223,-34,-419.1501" Id="67" Weight="1" />			
+			<TargetMob Id="69" Weight="1" />
+			<TargetMob Id="68" Weight="1" />
+			<TargetMob Id="67" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornBravura">
@@ -1725,9 +1723,9 @@
 			<Hotspot Radius="200" XYZ="116.4779, 22.83719, -779.9639" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="U'Ghamaro Bedesman" Id="1834" Weight="1" />
-			<TargetMob Name="U'Ghamaro Quarryman" Id="1833" Weight="1" />
-			<TargetMob Name="U'Ghamaro Roundsman" Id="1832" Weight="1" />			
+			<TargetMob Id="1834" Weight="1" />
+			<TargetMob Id="1833" Weight="1" />
+			<TargetMob Id="1832" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="RelicRebornThyrus">
@@ -1742,9 +1740,9 @@
 			<Hotspot Radius="200" XYZ="116.4779, 22.83719, -779.9639" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="U'Ghamaro Bedesman" Id="1834" Weight="1" />
-			<TargetMob Name="U'Ghamaro Quarryman" Id="1833" Weight="1" />
-			<TargetMob Name="U'Ghamaro Priest" Id="1835" Weight="1" />			
+			<TargetMob Id="1834" Weight="1" />
+			<TargetMob Id="1833" Weight="1" />
+			<TargetMob Id="1835" Weight="1" />
         </TargetMobs>
 	</GrindArea>	
   </GrindAreas>

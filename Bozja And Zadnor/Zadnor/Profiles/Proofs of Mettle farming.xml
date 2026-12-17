@@ -57,7 +57,7 @@
 				<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 				<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 			</If>
-			<MoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
+			<MoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
 			<RunCode name="EnterZadnor"/>
 		</If>  
 	  
@@ -71,12 +71,12 @@
 						<!-- Coming from Zone 2 -->
 						<If condition="IsOnSubMap(3669) or IsOnSubMap(3665)">
 							<NoCombatMoveTo XYZ="-354.9459, 286.4552, 760.5636"/>
-							<UseTransport NpcId="2011573" InteractDistance="3.0" XYZ="-356.466, 286.0303, 758.4497" UseTimes="1"/>						
+							<UseTransport NpcId="2011573" InteractDistance="3.0" XYZ="-356.466, 286.0303, 758.4497"/>
 						</If>						
 						<!-- Coming from Zone 3 -->
 						<If condition="IsOnSubMap(3670) or IsOnSubMap(3667)">
 							<NoCombatMoveTo XYZ="108.5128, 300.9673, -132.6214" />
-							<LLTransport NpcId="2011575" InteractDistance="3.0" XYZ="106.3706, 300.9536, -130.8157" UseTimes="1"/>
+							<LLTransport NpcId="2011575" InteractDistance="3.0" XYZ="106.3706, 300.9536, -130.8157"/>
 						</If>	
 					</If>				  
 					<If condition="ActionManager.IsReturnReady">

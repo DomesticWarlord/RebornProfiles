@@ -15,7 +15,10 @@
 		<Grind GrindRef="Hydra" While="not GameObjectManager.GetObjectByNPCId(2161).CurrentHealth == 0"/> <!-- Kill Hydra -->
 		<While condition="DutyManager.InInstance">	
 			<WaitTimer WaitTime="10" />
-			<LLLeaveDuty/>
+			<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+			<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+			  <LLLeaveDuty />
+			</If>
 		</While>
 	</If>
 
@@ -28,8 +31,8 @@
 			<Hotspot Radius="200" XYZ="-274.1956,17.22563,18.91162" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Hydra" Id="2161" Weight="1" />
-			<TargetMob Name="Wyvern" Id="656" Weight="2" />			
+			<TargetMob Id="2161" Weight="1" />
+			<TargetMob Id="656" Weight="2" />
         </TargetMobs>
 	</GrindArea>
   </GrindAreas>		

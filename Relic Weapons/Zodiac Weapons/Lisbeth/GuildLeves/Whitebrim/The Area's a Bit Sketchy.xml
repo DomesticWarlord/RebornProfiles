@@ -10,37 +10,38 @@
 	<Name>The Area's a Bit Sketchy</Name>
 	<KillRadius>50</KillRadius>
 	<BehaviorDirectory>..\..\Quest Behaviors</BehaviorDirectory>
-	<Order>	
-			<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(652)">
+	<Order>
+        <!-- LlamaUtilities separates battlecraft from company leves. Company IDs are 1 Maelstrom, 2 Twin Adder and 3 Immortal Flames. Preserve the fallback pickup order. -->
+			<If Condition="not HasLeve(652)">
 				<If Condition="not IsOnMap(155)">
 					<TeleportTo Name="155 " AetheryteId="23"/>
 				</If>			
 				<FlyTo XYZ="-443.8516, 211, -233.8817" land="true"/>
-				<ExPickupGuildLeve leveIds="652" leveType="Battlecraft" npcId="1002401" npcLocation="-441.1231,211,-235.5231" Timeout="5" /> <!-- The Area's a Bit Sketchy -->
-				<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(652)">
-					<ExPickupGuildLeve leveIds="651" leveType="Battlecraft" npcId="1002401" npcLocation="-441.1231,211,-235.5231" Timeout="5" /> <!-- You Look Good Enough To Eat -->				
-						<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(651)">
-							<ExPickupGuildLeve leveIds="650" leveType="Battlecraft" npcId="1002401" npcLocation="-441.1231,211,-235.5231" Timeout="5" /> <!-- Got a Gut Feeling about This -->
+				<PickupBattleLeve LeveIds="652" NpcId="1002401" ZoneId="155" XYZ="-441.1231,211,-235.5231" Timeout="5" /> <!-- The Area's a Bit Sketchy -->
+				<If Condition="not HasLeve(652)">
+					<PickupBattleLeve LeveIds="651" NpcId="1002401" ZoneId="155" XYZ="-441.1231,211,-235.5231" Timeout="5" /> <!-- You Look Good Enough To Eat -->
+						<If Condition="not HasLeve(651)">
+							<PickupBattleLeve LeveIds="650" NpcId="1002401" ZoneId="155" XYZ="-441.1231,211,-235.5231" Timeout="5" /> <!-- Got a Gut Feeling about This -->
 						</If>
 				</If>
 			</If>	
 
 			<!-- The Area's a Bit Sketchy -->
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(652)">
+			<If Condition="HasLeve(652)">
 				<LisbethTravel Area="Coerthas Central Highlands" Position="-413.8824, 223.8988, -157.1951"/>
-				<InitiateLeve LeveId="652"/> <!-- The Area's a Bit Sketchy -->
+				<LLInitiateLeve LeveId="652"/> <!-- The Area's a Bit Sketchy -->
 				<WaitTimer WaitTime="2" />
 				<UseObject InCombat="True" Radius="500" XYZ="-412.2287, 223.9546, -157.087" NpcIds="2001104" condition="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/>							
 				<WaitTimer WaitTime="2" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1002401" NpcLocation="-441.1231,211,-235.5231"/>
+				<TurnInLeve NpcId="1002401" XYZ="-441.1231,211,-235.5231"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>
 			
 			<!-- You Look Good Enough To Eat -->
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(651)">
+			<If Condition="HasLeve(651)">
 				<LisbethTravel Area="Coerthas Central Highlands" Position="-595.8066, 209.2229, -358.313"/>
-				<InitiateLeve LeveId="651"/> <!-- You Look Good Enough To Eat -->
+				<LLInitiateLeve LeveId="651"/> <!-- You Look Good Enough To Eat -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="YouLookGoodEnoughToEat" While="not HasAtLeast(2000881,6)"/>
 				<UseItem ItemId="2000881" InCombat="True" NpcIds="2000610" condition="not ff14bot.RemoteWindows.SelectYesno.IsOpen">	
@@ -52,14 +53,14 @@
 				</UseItem>
 				<WaitTimer WaitTime="2" />
 				<RunCode Name="CloseTimer"/>
-				<ExTurnInGuildLeve NpcId="1002401" NpcLocation="-441.1231,211,-235.5231"/>
+				<TurnInLeve NpcId="1002401" XYZ="-441.1231,211,-235.5231"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>
 
 			<!-- Got a Gut Feeling about This -->
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(650)">
+			<If Condition="HasLeve(650)">
 				<LisbethTravel Area="Coerthas Central Highlands" Position="-393.0016, 228.915, -147.3137"/>
-				<InitiateLeve LeveId="650"/> <!-- Got a Gut Feeling about This -->
+				<LLInitiateLeve LeveId="650"/> <!-- Got a Gut Feeling about This -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="GotaGutFeelingaboutThis" While="not HasAtLeast(2000880,5)"/>				
 				<UseItem ItemId="2000880" InCombat="True" NpcIds="2000610" condition="not ff14bot.RemoteWindows.SelectYesno.IsOpen">	
@@ -70,7 +71,7 @@
 				</UseItem>				
 				<WaitTimer WaitTime="2" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1002401" NpcLocation="-441.1231,211,-235.5231"/>
+				<TurnInLeve NpcId="1002401" XYZ="-441.1231,211,-235.5231"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>			
 
@@ -82,10 +83,10 @@
 			<Hotspot Radius="200" XYZ="-607.6644, 204.2211, -412.5702" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Snowpuppy" Id="1758" Weight="1" />
-			<TargetMob Name="Winter Nix" Id="1757" Weight="1" />
-			<TargetMob Name="Great White Torama" Id="1765" Weight="2" />			
-			<TargetMob Name="Milky Eye" Id="1759" Weight="2" />	
+			<TargetMob Id="1758" Weight="1" />
+			<TargetMob Id="1757" Weight="1" />
+			<TargetMob Id="1765" Weight="2" />
+			<TargetMob Id="1759" Weight="2" />
         </TargetMobs>		
 	</GrindArea>	
    	<GrindArea name="YouLookGoodEnoughToEat">
@@ -93,8 +94,8 @@
 			<Hotspot Radius="200" XYZ="-600.0139, 209.8965, -352.694" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Great White Torama" Id="1765" Weight="2" />
-			<TargetMob Name="Blizzard Biast" Id="1761" Weight="1" />		
+			<TargetMob Id="1765" Weight="2" />
+			<TargetMob Id="1761" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
     <GrindArea name="GotaGutFeelingaboutThis">

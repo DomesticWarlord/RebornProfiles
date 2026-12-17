@@ -17,10 +17,10 @@
 				<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 				<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 			</If>	
-			<NoCombatMoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
+			<NoCombatMoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
 			<RunCode name="EnterBozjan"/>
 		</If>	
-      <NoCombatMoveTo ZoneId="920" XYZ="-184.2033, 5, 813.766"/>	
+      <NoCombatMoveTo XYZ="-184.2033, 5, 813.766"/>
       <If Condition="IsQuestAcceptQualified(69481)">
         <LLPickupQuest QuestId="69481" NpcId="1034006"/>
       </If>

@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Pugilist -->
 		<If Condition="not IsQuestCompleted(66068) and Core.Me.Levels[ClassJobType.Pugilist] == 0">
 			<LLToast Message="Beginning Pugilist class quest 'Way of the Pugilist'"/>
@@ -59,7 +58,6 @@
 								<TargetMob Id="262" /> <!-- Star Marmot -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -74,7 +72,6 @@
 								<TargetMob Id="632" /> <!-- Huge Hornet -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -88,7 +85,6 @@
 							<TargetMobs>
 								<TargetMob Id="318" /> <!-- Snapping Shrew -->
 							</TargetMobs>
-
 
 						</GrindArea>
 					</Grind>
@@ -146,13 +142,13 @@
 				<If Condition="GetQuestById(66090).QuestI8A == 17">
 					<MoveTo Name="Trial Stone" XYZ="245.7159, 52.47571, 58.09106" />
 					<Dismount />
-					<LLUseSpell SpellId="53" Distance="1" NpcId="2001542" XYZ="245.7159, 52.47571, 58.09106" Condition="not Core.Player.InCombat" />
+					<LLUseSpell SpellId="53" UseDistance="1" NpcId="2001542" XYZ="245.7159, 52.47571, 58.09106" Condition="not Core.Player.InCombat" />
 					<WaitWhile Condition="GetQuestById(66090).QuestI8A == 17" />
 				</If>
 				<If Condition="GetQuestById(66090).QuestI8A == 33">
 					<MoveTo Name="Trial Stone" XYZ="222.513, 52.76848, 40.68093" />
 					<Dismount />
-					<LLUseSpell SpellId="53" Distance="2.5" NpcId="2001543" XYZ="224.0176, 52.23157, 41.36719" Condition="not Core.Player.InCombat" />
+					<LLUseSpell SpellId="53" UseDistance="2.5" NpcId="2001543" XYZ="224.0176, 52.23157, 41.36719" Condition="not Core.Player.InCombat" />
 					<WaitWhile Condition="GetQuestById(66090).QuestI8A == 33" />
 				</If>
 				<If Condition="GetQuestById(66090).QuestI8A == 49">
@@ -262,7 +258,6 @@
 							<TargetMob Id="266" /> <!-- Qiqirn Shellsweeper -->
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -297,7 +292,6 @@
 							<TargetMob Id="216" /> <!-- Toxic Toad -->
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -316,20 +310,7 @@
 				<TalkTo NpcId="1003822" XYZ="-27.39001, -2.056931, -146.9291" QuestId="66094" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(66094) == 5">
-				<GetTo ZoneId="141" XYZ="-241.413, 8.072021, -32.24237" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2001349" XYZ="-241.413, 8.072021, -32.24237" QuestId="66094" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-243.5387, 6.434249, -24.07663" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1305" Weight="3000" /> <!-- Chastity of the Alacran -->
-						<TargetMob Id="262" Weight="2000" /> <!-- Star Marmot -->
-						<TargetMob Id="932" Weight="1000" /> <!-- Patience of the Alacran -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66094" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Spirit Is Willing manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66094) == 6">
 				<GetTo ZoneId="141" XYZ="-242.8474, 7.405224, -29.31262" />
@@ -362,7 +343,7 @@
 			<While Condition="GetQuestStep(66098) == 2">
 				<GetTo ZoneId="145" XYZ="-234.2744, -27.51055, 213.4975" />
 				<Dismount />
-				<LLUseSpell SpellId="53" Distance="1" NpcId="2001390" XYZ="-230.5438, -27.51504, 251.6609" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 0 and not Core.Player.InCombat" />
+				<LLUseSpell SpellId="53" UseDistance="1" NpcId="2001390" XYZ="-230.5438, -27.51504, 251.6609" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 0 and not Core.Player.InCombat" />
 				<Grind while="HasQuest(66098) and GetQuestById(66098).QuestI8AH == 0">
 					<GrindArea name="Keeping_the_Spirit_Alive">
 						<Hotspots>
@@ -373,7 +354,7 @@
 						</TargetMobs>
 					</GrindArea>
 				</Grind>
-				<LLUseSpell SpellId="53" Distance="0.1" NpcId="2001389" XYZ="-244.6173, -25.80246, 230.886" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 1 and not Core.Player.InCombat" />
+				<LLUseSpell SpellId="53" UseDistance="0.1" NpcId="2001389" XYZ="-244.6173, -25.80246, 230.886" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 1 and not Core.Player.InCombat" />
 				<Grind while="HasQuest(66098) and GetQuestById(66098).QuestI8AH == 1">
 					<GrindArea name="Keeping_the_Spirit_Alive2">
 						<Hotspots>
@@ -384,7 +365,7 @@
 						</TargetMobs>
 					</GrindArea>
 				</Grind>
-				<LLUseSpell SpellId="53" Distance="0.5" NpcId="2001391" XYZ="-214.5668, -30.79744, 202.9852" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 2 and not Core.Player.InCombat" />
+				<LLUseSpell SpellId="53" UseDistance="0.5" NpcId="2001391" XYZ="-214.5668, -30.79744, 202.9852" QuestId="66098" StepId="2" Condition="GetQuestById(66098).QuestI8AH == 2 and not Core.Player.InCombat" />
 				<Grind while="HasQuest(66098) and GetQuestById(66098).QuestI8AH == 2">
 					<GrindArea name="Keeping_the_Spirit_Alive3">
 						<Hotspots>
@@ -402,18 +383,7 @@
 				<HandOver ItemId="2000367" QuestId="66098" StepId="3" NpcId="1003817" XYZ="-74.57086, 2.000005, -42.40485" />
 			</If>
 			<If Condition="GetQuestStep(66098) == 4">
-				<GetTo ZoneId="130" XYZ="-74.57086, 2.000005, -42.40485" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1003817" XYZ="-74.57086, 2.000005, -42.40485" QuestId="66098" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-69.05283, 0.9482071, -47.61369" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="751" /> <!-- Hamon Holyfist -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66098" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Keeping the Spirit Alive manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66098) == 255">
 				<GetTo ZoneId="130" XYZ="-74.57086, 2.000005, -42.40485" />
@@ -461,22 +431,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66102) == 4">
-				<GetTo ZoneId="146" XYZ="-147.3259, 25.91345, -359.762" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1003829" XYZ="-147.3259, 25.91345, -359.762" QuestId="66102" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-159.9906, 25.05829, -357.117" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="262" Weight="5000" /> <!-- Star Marmot -->
-						<TargetMob Id="829" Weight="4000" /> <!-- Alacran Bloodhound -->
-						<TargetMob Id="830" Weight="3000" /> <!-- Alacran Warhound -->
-						<TargetMob Id="828" Weight="2000" /> <!-- Rurukuta Tornstar -->
-						<TargetMob Id="831" Weight="1000" /> <!-- Bastet -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66102" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Star-crossed Rivals manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66102) == 255">
 				<GetTo ZoneId="130" XYZ="-74.57086, 2.000005, -42.40485" />
@@ -515,38 +470,10 @@
 				</Grind>
 			</If>
 			<If Condition="GetQuestStep(66103) == 3">
-				<GetTo ZoneId="146" XYZ="-301.5335, 5, 471.3053" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1003830" XYZ="-301.5335, 5, 471.3053" QuestId="66103" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-311.0773, 5, 471.3708" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Hamon Holyfist -->
-						<TargetMob Id="751" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66103" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Return of the Holyfist manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66103) == 4">
-				<GetTo ZoneId="130" XYZ="-21.80518, 4, -145.1896" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1003890" XYZ="-21.80518, 4, -145.1896" QuestId="66103" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-28.71414, 3.999999, -146.9265" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="757" Weight="6000" /> <!-- Kindness of the Alacran -->
-						<TargetMob Id="1307" Weight="5000" /> <!-- Humility of the Alacran -->
-						<TargetMob Id="1306" Weight="4000" /> <!-- Diligence of the Alacran -->
-						<TargetMob Id="756" Weight="3000" /> <!-- Temperance of the Alacran -->
-						<TargetMob Id="932" Weight="2000" /> <!-- Patience of the Alacran -->
-						<TargetMob Id="907" Weight="1000" /> <!-- Weggfarr Wideaxe -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66103" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Return of the Holyfist manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66103) == 255">
 				<GetTo ZoneId="130" XYZ="-74.57086, 2.000005, -42.40485" />
@@ -571,24 +498,9 @@
 				<GetTo ZoneId="131" XYZ="-30.47229, 13.59992, 95.26196" />
 				<TalkTo NpcId="1006749" XYZ="-30.47229, 13.59992, 95.26196" QuestId="66597" StepId="1" />
 			</If>
-			<While Condition="GetQuestStep(66597) == 2">
-				<GetTo ZoneId="141" XYZ="-232.8069, -28.79382, 125.2917" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<UseItem ItemId="2000951" NpcId="2002439" XYZ="-232.8069, -28.79382, 125.2917" UseTimes="1" BlacklistAfter="True" BlacklistDuration="2" />
-				<LLSimpleDuty ItemId="2000951" InteractNpcId="2002439" XYZ="-232.8069, -28.79382, 125.2917" QuestId="66597" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-231.698, -29.0454, 122.45" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1963" Weight="3000" /> <!-- Sil'dihn Spriggan -->
-						<TargetMob Id="1962" Weight="2000" /> <!-- Runagate Imp -->
-						<TargetMob Id="1961" Weight="1000" /> <!-- Rabisu -->
-					</TargetMobs>
-				</LLSimpleDuty>
-			</While>
+			<If Condition="GetQuestStep(66597) == 2">
+			  <UserDialog QuestId="66597" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Brother from Another Mother manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(66597) == 3">
 				<GetTo ZoneId="141" XYZ="-232.8069, -28.94641, 125.2917" />
 				<UseObject NpcId="2002440" XYZ="-232.8069, -28.94641, 125.2917" Radius="10" QuestId="66597" StepId="3" />
@@ -717,7 +629,7 @@
 				<While Condition="not IsTodoChecked(66601, 2, 2)">
 					<If Condition="not IsQuestCompleted(66060)">
 						<GetTo ZoneId="147" XYZ="212.0454, 24.92337, 65.03921" />
-						<ClimbHill Name="Stairs" Start="211.6043, 24.95354, 64.5901" End="218.0361, 29.38419, 60.17913" />
+						<ClimbHill Start="211.6043, 24.95354, 64.5901" End="218.0361, 29.38419, 60.17913" />
 					</If>
 					<GetTo ZoneId="147" XYZ="213.7025, 30.19751, 61.02075" />
 					<UseObject NpcId="2002448" XYZ="213.7025, 30.19751, 61.02075" Radius="10" UseTimes="1" QuestId="66601" StepId="2" />
@@ -739,7 +651,6 @@
 							<TargetMob Id="675" /> <!-- Mindful Mercenary -->
 							<TargetMob Id="674" /> <!-- Menacing Mercenary -->
 						</TargetMobs>
-
 
 					</GrindArea>
 				</Grind>
@@ -772,25 +683,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66602) == 1">
-				<GetTo ZoneId="156" XYZ="117.0387, -5.6613, -537.7056" />
-				<Dismount />
-				<MoveTo Name="Widargelt" XYZ="109.36, -5.169723, -535.2126" Distance="0.5" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty XYZ="109.8366, -5.201663, -535.4407" QuestId="66602" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="112.9144, -5.426363, -536.2955" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1906" Weight="6000" /> <!-- Ala Mhigan Shaman -->
-						<TargetMob Id="1904" Weight="5000" /> <!-- Ala Mhigan Bowman -->
-						<TargetMob Id="1903" Weight="4000" /> <!-- Ala Mhigan Pikeman -->
-						<TargetMob Id="1905" Weight="3000" /> <!-- Ala Mhigan Axeman -->
-						<TargetMob Id="2204" Weight="2000" /> <!-- Spirit Pulse -->
-						<TargetMob Id="1416" Weight="1000" /> <!-- Widargelt the Watcher -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66602" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Five Easy Pieces manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66602) == 255">
 				<GetTo ZoneId="156" XYZ="104.7227, -4.938011, -533.5317" />
@@ -958,19 +851,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(67564) == 1">
-				<GetTo ZoneId="147" XYZ="-78.29407, 68.34659, -157.3358" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013997" XYZ="-78.29407, 68.34659, -157.3358" QuestId="67564" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-86.20497, 67.49268, -149.5923" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4226" Weight="2000" /> <!-- O'tchakha of the Endless Day -->
-						<TargetMob Id="4227" Weight="1000" /> <!-- D'zentsa of the Endless Night -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67564" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Against the Shadow manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67564) == 2">
 				<GetTo ZoneId="147" XYZ="-78.29407, 68.34659, -157.3358" />
@@ -1070,20 +951,7 @@
 				<TalkTo NpcId="1014012" XYZ="-142.1684, 26.76425, -357.5037" QuestId="67567" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67567) == 2">
-				<GetTo ZoneId="146" XYZ="-143.0839, 26.65499, -358.114" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014011" XYZ="-143.0839, 26.65499, -358.114" QuestId="67567" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-96.32603, 14.76366, -234.0453" Radius="250" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4229" Weight="10000" /> <!-- Shadow Spirit Pulse -->
-						<TargetMob Id="4228" Weight="2000" /> <!-- H'raha Tia Fistborn -->
-						<TargetMob Id="4230" Weight="1000" /> <!-- Shadow Monk -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67567" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Appetite for Destruction manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67567) == 255">
 				<GetTo ZoneId="146" XYZ="-149.3401, 12.68588, -260.9141" />
@@ -1125,46 +993,47 @@
 
 		<!-- Return of the Monk -->
 		<If Condition="not IsQuestCompleted(67963) and IsQuestCompleted(67962) and Core.Me.Levels[ClassJobType.Pugilist] &gt; 62">
-			<LLToast Message="Beginning Monk class quest 'Return of the Monk'"/>
-			<While Condition="ClassName != ClassJobType.Monk">
-				<ChangeClass Job="Monk" />
-			</While>
-			<If Condition="not HasQuest(67963)">
-				<GetTo ZoneId="156" XYZ="15.85406, 28.62082, -682.765" />
-				<If Condition="IsQuestAcceptQualified(67963)">
-					<PickUpQuest NpcId="1013971" QuestId="67963" XYZ="15.85406, 28.62082, -682.765" />
-				</If>
-			</If>
-			<If Condition="GetQuestStep(67963) == 1">
-				<GetTo ZoneId="612" XYZ="76.92065, 62.19928, -669.4591" />
-				<TalkTo NpcId="1022384" XYZ="76.92065, 62.19928, -669.4591" QuestId="67963" StepId="1" />
-			</If>
-			<If Condition="GetQuestStep(67963) == 2">
-				<GetTo ZoneId="620" XYZ="49.94275, 118.3919, -746.0899" />
-				<TalkTo NpcId="1022387" XYZ="49.94275, 118.3919, -746.0899" QuestId="67963" StepId="2" />
-			</If>
-			<If Condition="GetQuestStep(67963) == 3">
-				<GetTo ZoneId="620" XYZ="51.13293, 118.4443, -789.2729" />
-				<TalkTo NpcId="1022390" XYZ="51.13293, 118.4443, -789.2729" QuestId="67963" StepId="3" />
-			</If>
-			<While Condition="GetQuestStep(67963) == 4">
-				<GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
-				<RunCode Name="True_Strike" />
-				<WaitTimer WaitTime="2" />
-			</While>
-			<If Condition="GetQuestStep(67963) == 5">
-				<GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
-				<LLUseSpell SpellId="74" NpcId="2008451" XYZ="46.55518, 117.9979, -784.2374" QuestId="67963" StepId="5" />
-			</If>
-			<If Condition="GetQuestStep(67963) == 6">
-				<GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
-				<LLUseSpell SpellId="53" NpcId="2008451" XYZ="46.55518, 117.9979, -784.2374" QuestId="67963" StepId="6" />
-			</If>
-			<If Condition="GetQuestStep(67963) == 255">
-				<GetTo ZoneId="620" XYZ="51.13293, 118.4443, -789.2729" />
-				<TurnIn QuestId="67963" NpcId="1022390" XYZ="51.13293, 118.4443, -789.2729" />
-				<AutoInventoryEquip />
-			</If>
+		  <LLToast Message="Beginning Monk class quest 'Return of the Monk'" />
+		  <While Condition="ClassName != ClassJobType.Monk">
+		    <ChangeClass Job="Monk" />
+		  </While>
+		  <If Condition="not HasQuest(67963)">
+		    <GetTo ZoneId="156" XYZ="15.85406, 28.62082, -682.765" />
+		    <If Condition="IsQuestAcceptQualified(67963)">
+		      <PickUpQuest NpcId="1013971" QuestId="67963" XYZ="15.85406, 28.62082, -682.765" />
+		    </If>
+		  </If>
+		  <If Condition="GetQuestStep(67963) == 1">
+		    <GetTo ZoneId="612" XYZ="76.92065, 62.19928, -669.4591" />
+		    <TalkTo NpcId="1022384" XYZ="76.92065, 62.19928, -669.4591" QuestId="67963" StepId="1" />
+		  </If>
+		  <If Condition="GetQuestStep(67963) == 2">
+		    <GetTo ZoneId="620" XYZ="49.94275, 118.3919, -746.0899" />
+		    <TalkTo NpcId="1022387" XYZ="49.94275, 118.3919, -746.0899" QuestId="67963" StepId="2" />
+		  </If>
+		  <If Condition="GetQuestStep(67963) == 3">
+		    <GetTo ZoneId="620" XYZ="51.13293, 118.4443, -789.2729" />
+		    <TalkTo NpcId="1022390" XYZ="51.13293, 118.4443, -789.2729" QuestId="67963" StepId="3" />
+		  </If>
+		  <While Condition="GetQuestStep(67963) == 4">
+		    <GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
+		    <LLUseSpell SpellId="4262" TargetSelf="True" Condition="GetQuestStep(67963) == 4 and not Core.Me.HasAura(2513)" />
+		    <LLUseSpell SpellId="61" NpcId="2008451" XYZ="46.55518, 117.9979, -784.2374" Condition="GetQuestStep(67963) == 4 and Core.Me.HasAura(2513)" />
+		  </While>
+		  <If Condition="GetQuestStep(67963) == 5">
+		    <GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
+		    <LLUseSpell SpellId="74" NpcId="2008451" XYZ="46.55518, 117.9979, -784.2374" QuestId="67963" StepId="5" />
+		  </If>
+		  <While Condition="GetQuestStep(67963) == 6">
+		    <GetTo ZoneId="620" XYZ="46.55518, 117.9979, -784.2374" />
+		    <LLUseSpell SpellId="4262" TargetSelf="True" Condition="GetQuestStep(67963) == 6 and not Core.Me.HasAura(2513)" />
+		    <LLUseSpell SpellId="66" NpcId="2008451" XYZ="46.55518, 117.9979, -784.2374" Condition="GetQuestStep(67963) == 6 and Core.Me.HasAura(2513)" />
+		  </While>
+		  <If Condition="GetQuestStep(67963) == 255">
+		    <GetTo ZoneId="620" XYZ="51.13293, 118.4443, -789.2729" />
+		    <TurnIn QuestId="67963" NpcId="1022390" XYZ="51.13293, 118.4443, -789.2729" />
+		    <AutoInventoryEquip />
+		  </If>
 		</If>
 
 		<!-- Cross-fist Training -->
@@ -1239,22 +1108,7 @@
 				<TalkTo NpcId="1022439" XYZ="162.4017, 49.7417, -251.9112" QuestId="67965" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(67965) == 5">
-				<GetTo ZoneId="612" XYZ="-575.1583, 110.8993, -324.6967" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022442" XYZ="-575.1583, 110.8993, -324.6967" QuestId="67965" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-598.6672, 114.6781, -290.9337" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6114" Weight="5000" /> <!-- Corpse Brigade Barber -->
-						<TargetMob Id="332" Weight="4000" /> <!-- Corpse Brigade Firedancer -->
-						<TargetMob Id="6021" Weight="3000" /> <!-- Corpse Brigade Bowdancer -->
-						<TargetMob Id="331" Weight="2000" /> <!-- Corpse Brigade Knuckledancer -->
-						<TargetMob Id="5666" Weight="1000" /> <!-- Hewerald Ironaxe -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67965" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Choices and Paths manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67965) == 6">
 				<WaitWhile Condition="not GetQuestStep(67965) == 7" />
@@ -1287,25 +1141,7 @@
 				<HandOver ItemId="2002261" QuestId="67966" StepId="1" NpcId="1022532" XYZ="617.6089, 271.0004, -463.1266" />
 			</If>
 			<If Condition="GetQuestStep(67966) == 2">
-				<GetTo ZoneId="612" XYZ="75.63892, 62.11143, -665.3696" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022548" XYZ="75.63892, 62.11143, -665.3696" QuestId="67966" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="74.55685, 61.69615, -655.5299" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6667" Weight="8000" /> <!-- Salvaged Slasher -->
-						<TargetMob Id="6022" Weight="7000" /> <!-- Corpse Brigade Vanguard -->
-						<TargetMob Id="6114" Weight="6000" /> <!-- Corpse Brigade Barber -->
-						<TargetMob Id="332" Weight="5000" /> <!-- Corpse Brigade Firedancer -->
-						<TargetMob Id="6021" Weight="4000" /> <!-- Corpse Brigade Bowdancer -->
-						<TargetMob Id="331" Weight="3000" /> <!-- Corpse Brigade Knuckledancer -->
-						<TargetMob Id="5666" Weight="2000" /> <!-- Hewerald Ironaxe -->
-						<TargetMob Id="5667" Weight="1000" /> <!-- Io -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67966" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Power to Protect manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67966) == 3">
 				<WaitWhile Condition="not GetQuestStep(67966) == 4" />
@@ -1375,26 +1211,6 @@
 	        return false;
 			]]>
 		</CodeChunk>
-		<CodeChunk Name="True_Strike">
-			<![CDATA[
-				await Coroutine.Sleep(1000);
-				GameObject target = GameObjectManager.GetObjectByNPCId(2008451);
-				target.Target();
-				await Coroutine.Sleep(1000);
 
-				if(!Core.Me.HasAura(2513))
-				{
-					ActionManager.DoAction(4262,target);
-					await Coroutine.Sleep(3000);
-				}
-
-				if(Core.Me.HasAura(2513))
-				{
-					ActionManager.DoAction(54,target);
-					await Coroutine.Sleep(3000);
-				}
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
 	</CodeChunks>
 </Profile>

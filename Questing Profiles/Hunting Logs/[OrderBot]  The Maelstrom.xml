@@ -26,7 +26,7 @@
 <!-- End User Configuration -->
 <Profile>
 	<Name>[O] The Maelstrom (v3.0.1a)</Name>
-	<BehaviorDirectory>../Quest Behaviors</BehaviorDirectory>
+	<BehaviorDirectory />
 	<KillRadius>90</KillRadius>
 	<Order>
 
@@ -141,12 +141,7 @@
 				</Grind>
 			</If>
 			<If Condition="not HuntGCEntryCompleted(1,1) or not HuntGCEntryCompleted(1,2) or not HuntGCEntryCompleted(1,3)">
-				<If condition="Core.Player.ClassLevel &gt; 59">
-					<LoadPFWPFDungeon ProfileName="Halatali" QueueType="1" />
-				</If>
-				<If condition="Core.Player.ClassLevel &lt; 60">
-					<LoadPFWPFDungeon ProfileName="Halatali" QueueType="2" />
-				</If>
+				<UserDialog IsBotContinueAllowed="False" DialogText="Defeat the required Grand Company hunting log targets in Halatali manually. Leave the duty and restart this profile." />
 			</If>
 		</If>
 
@@ -263,12 +258,7 @@
 				</Grind>
 			</If>
 			<If Condition="not HuntGCEntryCompleted(2,2) or not HuntGCEntryCompleted(2,3) or not HuntGCEntryCompleted(2,4)">
-				<If condition="Core.Player.ClassLevel &gt; 59">
-					<LoadPFWPFDungeon ProfileName="The Sunken Temple of Qarn" QueueType="1" />
-				</If>
-				<If condition="Core.Player.ClassLevel &lt; 60">
-					<LoadPFWPFDungeon ProfileName="The Sunken Temple of Qarn" QueueType="2" />
-				</If>
+				<UserDialog IsBotContinueAllowed="False" DialogText="Defeat the required Grand Company hunting log targets in The Sunken Temple of Qarn manually. Leave the duty and restart this profile." />
 			</If>
 		</If>
 
@@ -400,12 +390,7 @@
 				</Grind>
 			</If>
 			<If Condition="not HuntGCEntryCompleted(3,8) or not HuntGCEntryCompleted(3,9)">
-				<If condition="Core.Player.ClassLevel &gt; 59">
-					<LoadPFWPFDungeon ProfileName="The Wanderer's Palace" QueueType="1" />
-				</If>
-				<If condition="Core.Player.ClassLevel &lt; 60">
-					<LoadPFWPFDungeon ProfileName="The Wanderer's Palace" QueueType="2" />
-				</If>
+				<UserDialog IsBotContinueAllowed="False" DialogText="Defeat the required Grand Company hunting log targets in The Wanderer's Palace manually. Leave the duty and restart this profile." />
 			</If>
 		</If>
 

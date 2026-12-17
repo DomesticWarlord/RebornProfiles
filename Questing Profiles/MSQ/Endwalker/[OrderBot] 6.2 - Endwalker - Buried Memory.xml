@@ -42,7 +42,7 @@
     <!-- Shadowed Remnants -->
     <If Condition="IsQuestCompleted(70128) and not IsQuestCompleted(70129)">
       <If Condition="not HasQuest(70129)">
-        <MoveTo ZoneId="1089" XYZ="-86.0939, 376.3865, -157.2264" />
+        <MoveTo XYZ="-86.0939, 376.3865, -157.2264" />
         <If Condition="IsQuestAcceptQualified(70129)">
           <PickupQuest QuestId="70129" NpcId="1042064" />
         </If>
@@ -103,23 +103,7 @@
         <TalkTo NpcId="1043806" XYZ="217.3953, -699.9557, 91.17261" QuestId="70130" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70130) == 3">
-        <If condition="IsOnSubMap(4188)">
-          <MoveTo XYZ="258.5255, -707.9906, 89.73161" />
-          <UseTransport NpcId="2013112" InteractDistance="3.0" XYZ="259.9318, -706.408, 90.01325" QuestId="70130" />
-        </If>
-        <MoveTo XYZ="-0.195353, -698.0104, -149.0991" />
-        <!--<UserDialog QuestId="70130" StepId="3" IsBotContinueAllowed="True" DialogText="Please manually complete the solo duty." />-->
-        <SimpleDuty InteractNpcId="1043808" XYZ="-0.195353, -698.0104, -149.0991" QuestId="70130" StepId="3">
-          <HotSpots>
-            <Hotspot Radius="90" XYZ="0, -698.0104, -162" name="Name" />
-          </HotSpots>
-          <TargetMobs>
-            <TargetMob Id="11408" Weight="1" /> <!-- Plundered Pawn -->
-            <TargetMob Id="11410" Weight="1" /> <!-- Plundered Steward -->
-            <TargetMob Id="11409" Weight="1" /> <!-- Plundered Butler -->
-            <TargetMob Id="11407" Weight="1" /> <!-- Scarmiglione -->
-          </TargetMobs>
-        </SimpleDuty>
+        <UserDialog QuestId="70130" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70130 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70130) == 4">
         <WaitWhile condition="GetQuestStep(70130) == 4" />

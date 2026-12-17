@@ -15,7 +15,7 @@
 	    <GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 	    <UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 	  </If>	
-      <GetTo ZonId="915" SubZonId="0" XYZ="20.58227, 0.09970956, -15.167"/>
+      <GetTo ZoneId="915" XYZ="20.58227, 0.09970956, -15.167"/>
       <If Condition="IsQuestAcceptQualified(69562)">
         <LLPickupQuest QuestId="69562" NpcId="1032880"/>
         <LLSmallTalk/>
@@ -38,7 +38,7 @@
 	    <GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 	    <UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 	  </If>	
-      <GetTo ZonId="915" SubZonId="0" XYZ="15.83466, 0.02431321, -17.38521"/>
+      <GetTo ZoneId="915" XYZ="15.83466, 0.02431321, -17.38521"/>
       <TurnIn QuestId="69562" NpcId="1032881" XYZ="16.70856, 0.03045718, -17.92938"/>
       <LLSmallTalk/>
     </If>

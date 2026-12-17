@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="Chigoe">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="155.276627,-8.3465 , -1.386267" name="Chigoe"/>
 						<Hotspot radius="50" xyz="155.276627,-8.3465 , -1.386267" name="Chigoe"/>

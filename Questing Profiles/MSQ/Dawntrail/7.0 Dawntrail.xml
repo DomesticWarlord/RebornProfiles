@@ -853,18 +853,7 @@
         <TalkTo NpcId="1048375" XYZ="-166.85742, -14.999356, 208.30078" QuestId="70419" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70419) == 2">
-        <GetTo ZoneId="1185" XYZ="-193.6689, 120.795235, -357.33368" />
-        <!-- <Hook Name="QTE" Operation="A" Location="TreeStart" /> -->
-        <UserDialog DialogText="Please manually complete the solo duty." QuestId="70419" StepId="2" />
-        <SimpleDuty InteractNpcId="1046681" XYZ="-194.78143, 120.795235, -359.24316" QuestId="70419" StepId="2">
-          <Hotspots>
-            <Hotspot Radius="90" XYZ="0, 0, 64" name="Name" />
-          </Hotspots>
-          <TargetMobs>
-            <TargetMob Id="12675" Weight="1" /> <!-- Gulool Ja Ja -->
-          </TargetMobs>
-        </SimpleDuty>
-        <!-- <Hook Name="QTE" Operation="R" Location="TreeStart" /> -->
+        <UserDialog QuestId="70419" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70419 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70419) == 3">
         <WaitWhile Condition="GetQuestStep(70419) == 3" />
@@ -1686,17 +1675,7 @@
         <TalkTo NpcId="1047678" XYZ="498.37476, -146.73578, 481.07104" QuestId="70444" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70444) == 3">
-        <GetTo ZoneId="1189" XYZ="358.7305, -113.97447, 592.7364" />
-        <UserDialog DialogText="Please manually complete the solo duty." QuestId="70444" StepId="3" />
-        <SimpleDuty InteractNpcId="1047682" XYZ="353.56665, -113.97447, 597.0397" QuestId="70444" StepId="3">
-          <Hotspots>
-            <Hotspot Radius="90" XYZ="341.6749, -113.97447, 599.0894" name="Name" />
-          </Hotspots>
-          <TargetMobs>
-            <TargetMob Id="12734" Weight="1" /> <!-- Gulool Ja Ja's Glory -->
-            <TargetMob Id="12738" Weight="10" /> <!-- Oath of Fire -->
-          </TargetMobs>
-        </SimpleDuty>
+        <UserDialog QuestId="70444" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70444 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70444) == 4">
         <WaitWhile Condition="GetQuestStep(70444) == 4" />
@@ -2913,17 +2892,7 @@
         <TalkTo NpcId="1048122" XYZ="647.60803, 145.90308, 679.1333" QuestId="70478" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70478) == 2">
-        <GetTo ZoneId="1191" XYZ="645.2147, 145.76584, 676.1951" />
-        <UserDialog DialogText="Please manually complete the solo duty." QuestId="70478" StepId="2" />
-
-        <SimpleDuty InteractNpcId="1048122" XYZ="647.60803, 145.90308, 679.1333" QuestId="70478" StepId="2">
-          <Hotspots>
-            <Hotspot Radius="90" XYZ="0, 0, 64" name="Name" />
-          </Hotspots>
-          <TargetMobs>
-            <TargetMob Id="12675" Weight="1" /> <!-- Gulool Ja Ja -->
-          </TargetMobs>
-        </SimpleDuty>
+        <UserDialog QuestId="70478" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70478 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70478) == 255">
         <GetTo ZoneId="1186" XYZ="352.70053, 70.00009, 4.8349557" />
@@ -3645,7 +3614,7 @@
         Logging.WriteDiagnostic($"Reloading profile to make sure all quests are done.");
         NeoProfileManager.Load(ff14bot.Settings.CharacterSettings.Instance.LastNeoProfile, false);
         NeoProfileManager.UpdateCurrentProfileBehavior();
-     
+
         ]]>
     </CodeChunk>
     <CodeChunk Name="Knowing the Hanuhanuu">

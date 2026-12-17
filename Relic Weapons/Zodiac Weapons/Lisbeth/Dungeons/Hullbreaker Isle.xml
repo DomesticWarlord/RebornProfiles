@@ -176,7 +176,7 @@
 	</GrindArea>	
 	<GrindArea name="KrakenArm">
         <Hotspots>
-			<Hotspot Radius="200" XYZ="-329.357, 1.9, 40.10876" usemesh="false"/>
+			<Hotspot Radius="200" XYZ="-329.357, 1.9, 40.10876"/>
         </Hotspots>
         <TargetMobs>
 			<TargetMob Id="2905" Weight="1" />	<!-- Kraken's Arm -->

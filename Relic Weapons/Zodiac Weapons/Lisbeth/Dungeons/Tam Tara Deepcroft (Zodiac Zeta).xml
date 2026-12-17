@@ -176,7 +176,10 @@
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
 					<RunCode name="EnableSideStep"/>
-					<LLLeaveDuty/>
+					<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+					  <LLLeaveDuty />
+					</If>
 				</While>	
 			</If>			
 		</If>
@@ -192,8 +195,8 @@
 			<Hotspot Radius="200" XYZ="48.82916,14.04632,-13.91929" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Galvanth the Dominator" Id="73" Weight="1" />
-			<TargetMob Name="Inconspicuous Imp" Id="456" Weight="1000" />		
+			<TargetMob Id="73" Weight="1" />
+			<TargetMob Id="456" Weight="1000" />
         </TargetMobs>
 	</GrindArea>
   </GrindAreas>		

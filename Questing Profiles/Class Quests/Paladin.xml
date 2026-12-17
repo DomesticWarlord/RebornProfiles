@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Gladiator -->
 		<If Condition="not IsQuestCompleted(65821) and Core.Me.Levels[ClassJobType.Gladiator] == 0">
 			<LLToast Message="Beginning Gladiator class quest 'Way of the Gladiator'"/>
@@ -189,21 +188,7 @@
 					<TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="65797" StepId="3" />
 				</If>
 				<If Condition="GetQuestStep(65797) == 4">
-					<GetTo ZoneId="141" XYZ="27.20679, 12.98535, 51.83484" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="2001426" XYZ="27.20679, 12.98535, 51.83484" GuardianNPCId="924" QuestId="65797" StepId="4">
-						<HotSpots>
-							<HotSpot XYZ="27.20679, 12.98535, 51.83484" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Duskwight Freelancer -->
-							<TargetMob Id="923" Weight="2000" />
-							<!-- Duskwight Freelancer Captain -->
-							<TargetMob Id="944" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="65797" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Ul'dah's Most Wanted manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(65797) == 5">
 					<!-- Bruce the Big -->
@@ -253,19 +238,7 @@
 				<TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="65824" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65824) == 4">
-				<GetTo ZoneId="141" XYZ="27.20679, 12.98535, 51.83484" /> <!-- Destination -->
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2001756" XYZ="27.20679, 12.98535, 51.83484" GuardianNPCId="924" QuestId="65824" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="27.20679, 12.98535, 51.83484" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="923" Weight="2000" /> <!-- Duskwight Freelancer -->
-						<TargetMob Id="944" Weight="1000" /> <!-- Duskwight Freelancer Captain -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65824" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Ul'dah's Most Wanted manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65824) == 5">
 				<GetTo ZoneId="141" XYZ="24.91797, 13, 50.15637" /> <!-- Bruce the Big -->
@@ -317,24 +290,7 @@
 				<TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="65798" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65798) == 4">
-				<!-- Aldis -->
-				<GetTo ZoneId="130" XYZ="24.12439, 7.199998, -102.7695" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1004091" XYZ="24.12439, 7.199998, -102.7695" GuardianNPCId="690" QuestId="65798" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="28.63875, 7.209999, -100.7327" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Amalj'aa Ravager -->
-						<TargetMob Id="1220" Weight="3000" />
-						<!-- Nameless Attacker -->
-						<TargetMob Id="925" Weight="2000" />
-						<!-- Stout Ambusher -->
-						<TargetMob Id="943" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65798" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for That Old Familiar Feeling manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65798) == 255">
 				<!-- Mylla -->
@@ -384,27 +340,7 @@
 				<TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="65799" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(65799) == 6">
-				<GetTo ZoneId="140" XYZ="-241.1688, 32.47634, 398.9165" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1004092" XYZ="-241.1688, 32.47634, 398.9165" GuardianNPCId="689" QuestId="65799" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="-223.3089, 31.50228, 379.9307" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Kindness of the Alacran -->
-						<TargetMob Id="928" Weight="5000" />
-						<!-- Humility of the Alacran -->
-						<TargetMob Id="1307" Weight="4000" />
-						<!-- Diligence of the Alacran -->
-						<TargetMob Id="1306" Weight="3000" />
-						<!-- Temperance of the Alacran -->
-						<TargetMob Id="929" Weight="2000" />
-						<!-- Charity of the Alacran -->
-						<TargetMob Id="1304" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65799" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Face of Thal manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65799) == 255">
 				<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
@@ -452,19 +388,7 @@
 				<TalkTo NpcId="1002277" XYZ="-97.550964, 7.05, 23.605652" QuestId="65800" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65800) == 5">
-				<GetTo ZoneId="145" XYZ="-520.5005, -21.46029, 123.4607" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1004141" XYZ="-520.5005, -21.46029, 123.4607" QuestId="65800" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-520.5005, -21.46029, 123.4607" Radius="10" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Zana Lyehga -->
-						<TargetMob Id="698" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65800" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for On Holy Ground manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65800) == 255">
 				<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
@@ -504,33 +428,7 @@
 				<HandOver ItemIds="2000404,2000411" QuestId="65801" StepId="3" NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" />
 			</If>
 			<If Condition="GetQuestStep(65801) == 4">
-				<GetTo ZoneId="145" XYZ="-19.97406, -30.99998, -33.95135" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1004142" ItemIds="2000404,2000411" XYZ="-19.97406, -30.99998, -33.95135" GuardianNPCId="689" QuestId="65801" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="25.42356, -6.015169, -16.08721" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Kindness of the Alacran -->
-						<TargetMob Id="928" Weight="8000" />
-						<!-- Humility of the Alacran -->
-						<TargetMob Id="1307" Weight="7000" />
-						<!-- Diligence of the Alacran -->
-						<TargetMob Id="1306" Weight="6000" />
-						<!-- Gotwin Halehex -->
-						<TargetMob Id="708" Weight="5000" />
-						<!-- Chastity of the Alacran -->
-						<TargetMob Id="1305" Weight="4000" />
-						<!-- Void Slave -->
-						<TargetMob Id="709" Weight="3000" />
-						<!-- Temperance of the Alacran -->
-						<TargetMob Id="929" Weight="2000" />
-						<!-- Gigirya the Guarded -->
-						<TargetMob Id="1301" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65801" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Rematch manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65801) == 255">
 				<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
@@ -685,23 +583,7 @@
 			</If>
 			<If Condition="HasQuest(66595)">
 				<If Condition="GetQuestStep(66595) == 1">
-					<GetTo ZoneId="146" XYZ="-407.4312, 7.156433, 525.6886" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="2002356" XYZ="-407.4312, 7.156433, 525.6886" QuestId="66595" StepId="1">
-						<HotSpots>
-							<HotSpot XYZ="-407.4312, 7.156433, 525.6886" Radius="90" />
-						</HotSpots>
-						<!-- Sultansworn Elite -->
-						<TargetMobs>
-							<TargetMob Id="1911" Weight="3000" />
-							<!-- Sultansworn Squire -->
-							<TargetMob Id="1912" Weight="2000" />
-							<!-- Jenlyns Straightblade -->
-							<TargetMob Id="1421" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="66595" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Parley in the Sagolii manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(66595) == 255">
 					<GetTo ZoneId="131" XYZ="-20.82861, 29.99996, -2.426208" />
@@ -729,36 +611,7 @@
 					<TalkTo NpcId="1007829" XYZ="26.93213, 13, 44.41895" QuestId="66596" StepId="1" />
 				</If>
 				<If Condition="GetQuestStep(66596) == 2">
-					<GetTo ZoneId="155" XYZ="-756.1141, 225.7498, 16.35813" />
-					<Dismount />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-\					<LLSimpleDuty XYZ="-770.8876, 225.3577, 25.59108" QuestId="66596" StepId="2">
-						<HotSpots>
-							<HotSpot XYZ="-775.9493, 224.9029, 29.37635" Radius="90" />
-							<HotSpot XYZ="-893.0953, 229.5414, -11.88684" Radius="90" />
-						</HotSpots>
-						<InteractObjects>
-							<InteractObject Name="Glowing Grimoire" NpcId="2002296" />
-						</InteractObjects>
-						<TargetMobs>
-							<!-- Manipulated Ogre -->
-							<TargetMob Id="1892" Weight="7000" />
-							<!-- Manipulated Eye -->
-							<TargetMob Id="1897" Weight="6000" />
-							<!-- Unholy Grimoire -->
-							<TargetMob Id="2145" Weight="5000" />
-							<!-- Death's Embrace Assassin -->
-							<TargetMob Id="1895" Weight="4000" />
-							<!-- Death's Embrace Executioner -->
-							<TargetMob Id="1893" Weight="3000" />
-							<!-- Vyraal -->
-							<TargetMob Id="2144" Weight="2000" />
-							<!-- Death's Embrace Master -->
-							<TargetMob Id="1894" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="66596" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Keeping the Oath manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(66596) == 255">
 					<GetTo ZoneId="131" XYZ="-20.82861, 29.99996, -2.426208" />
@@ -898,24 +751,7 @@
 					<TalkTo NpcId="1014058" XYZ="-138.3536, 88.59643, -577.0504" QuestId="67570" StepId="6" />
 				</If>
 				<If Condition="GetQuestStep(67570) == 7">
-					<GetTo ZoneId="397" XYZ="-788.0217, 113.1513, -589.807" />
-					<LLSimpleDuty InteractNpcId="1014059" XYZ="-788.0217, 113.1513, -589.807" QuestId="67570" StepId="7">
-						<HotSpots>
-							<HotSpot XYZ="-795.9286, 114.8638, -615.1248" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Unholy Grimoire -->
-							<TargetMob Id="2145" Weight="5000" />
-							<!-- Manipulated Gaze -->
-							<TargetMob Id="4099" Weight="4000" />
-							<!-- Death's Embrace Assassin -->
-							<TargetMob Id="1895" Weight="3000" />
-							<!-- Death's Embrace Executioner -->
-							<TargetMob Id="1893" Weight="2000" />
-							<!-- Death's Embrace Controller -->
-							<TargetMob Id="4232" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="67570" StepId="7" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Big Sollerets to Fill manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(67570) == 8">
 					<GetTo ZoneId="397" XYZ="-788.0217, 113.1513, -589.807" />
@@ -1064,26 +900,9 @@
 					<GetTo ZoneId="397" XYZ="452.903, 130.7996, -850.1869" />
 					<TalkTo NpcId="1014097" XYZ="452.903, 130.7996, -850.1869" QuestId="67573" StepId="4" />
 				</If>
-				<While Condition="GetQuestStep(67573) == 5">
-					<GetTo ZoneId="397" XYZ="457.2061, 130.7996, -848.6" />
-					<RunCode Name="This_Little_Sword_of_Mine" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="1014099" XYZ="457.2061, 130.7996, -848.6" QuestId="67573" StepId="5">
-						<HotSpots>
-							<HotSpot XYZ="451.9409, 130.7996, -838.3819" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Sworn Shield -->
-							<TargetMob Id="4234" Weight="4000" />
-							<!-- Solkzagyl The Loyal -->
-							<TargetMob Id="1808" Weight="2000" />
-							<!-- Constaint Solidblade -->
-							<TargetMob Id="4233" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
-				</While>
+				<If Condition="GetQuestStep(67573) == 5">
+				  <UserDialog QuestId="67573" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for This Little Sword of Mine manually, then restart this profile." />
+				</If>
 				<If Condition="GetQuestStep(67573) == 6">
 					<GetTo ZoneId="397" XYZ="454.5204, 130.7996, -850.2479" />
 					<TalkTo NpcId="1014102" XYZ="454.5204, 130.7996, -850.2479" QuestId="67573" StepId="6" />
@@ -1152,26 +971,7 @@
 					<UseObject NpcId="2008101" XYZ="-82.44458, 1.937866, 60.77661" Radius="10" QuestId="68108" StepId="1" />
 				</If>
 				<If Condition="GetQuestStep(68108) == 2">
-					<!-- Tournament Registrar -->
-					<GetTo ZoneId="131" XYZ="-87.17487, 1.949965, 57.35864" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="1021271" XYZ="-87.17487, 1.949965, 57.35864" QuestId="68108" StepId="2">
-						<HotSpots>
-							<HotSpot XYZ="-89.40569, -13.12956, 0.000111495" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Gosdsphere -->
-							<TargetMob Id="6310" Weight="4000" />
-							<!-- Ser Handeloup of the One Heart -->
-							<TargetMob Id="6309" Weight="3000" />
-							<!-- The Bronze Bull -->
-							<TargetMob Id="6308" Weight="2000" />
-							<!-- Bartholomew of the Silver Sallet -->
-							<TargetMob Id="6307" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="68108" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for In Thal's Name manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(68108) == 3">
 					<WaitWhile Condition="GetQuestStep(68108) == 3" />
@@ -1241,73 +1041,85 @@
 
 		<!-- Fade to Black Lotus -->
 		<If Condition="IsQuestCompleted(68109) and not IsQuestCompleted(68110) and Core.Me.Levels[ClassJobType.Gladiator] &gt; 67">
-			<LLToast Message="Beginning Paladin class quest 'Fade to Black Lotus'"/>
-			<While Condition="ClassName != ClassJobType.Paladin">
-				<ChangeClass Job="Paladin" />
-			</While>
-			<If Condition="not HasQuest(68110)">
-				<!-- Mylla -->
-				<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
-				<If Condition="IsQuestAcceptQualified(68110)">
-					<PickUpQuest NpcId="1001739" QuestId="68110" XYZ="-94.52972, 6.500001, 39.81079" />
-				</If>
-			</If>
-			<If Condition="HasQuest(68110)">
-				<If Condition="GetQuestStep(68110) == 1">
-					<!-- Mylla -->
-					<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
-					<TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="68110" StepId="1" />
-				</If>
-				<If Condition="GetQuestStep(68110) == 2">
-					<!-- Tournament Registrar -->
-					<GetTo ZoneId="131" XYZ="-87.17487, 1.949965, 57.35864" />
-					<TalkTo NpcId="1021271" XYZ="-87.17487, 1.949965, 57.35864" QuestId="68110" StepId="2" />
-				</If>
-				<If Condition="GetQuestStep(68110) == 3">
-					<!-- Destitute Citizen -->
-					<GetTo ZoneId="131" XYZ="65.4369, 7.920917, -37.89106" />
-					<WaitWhile Condition="GetQuestStep(68110) == 3" />
-				</If>
-				<While Condition="GetQuestStep(68110) == 4">
-					<!-- Destitute Citizen -->
-					<GetTo ZoneId="131" XYZ="97.45935, 8, -11.94781" />
-					<TalkTo NpcId="1021378" XYZ="97.45935, 8, -11.94781" QuestId="68110" StepId="4" />
-					<TalkTo NpcId="1021380" XYZ="105.6687, 8, 4.714966" QuestId="68110" StepId="4" />
-					<TalkTo NpcId="1021379" XYZ="81.01013, 8, -73.62476" QuestId="68110" StepId="4" />
-				</While>
-				<If Condition="GetQuestStep(68110) == 5">
-					<!-- Suspicious Fellow -->
-					<GetTo ZoneId="131" XYZ="138.5366, 4, 51.37708" />
-					<If condition="IsChineseClient()">
-						<LLSendChat Say="可恩·久付" QuestId="68110" StepId="5" />
-					</If>
-					<If condition="IsTCClient()">
-						<LogMessage Message="No Traditional Chinese information for this quest yet." />
-						<LLToast message="No Traditional Chinese information for this quest yet." />
-						<StopBot />
-					</If>
-					<If condition="IsGlobalClient()">
-						<LLSendChat Say="Doubt the truth" QuestId="68110" StepId="5" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(68110) == 6">
-					<!-- Burly Bloke -->
-					<GetTo ZoneId="141" XYZ="282.3987, 15.41418, 513.1456" />
-					<TalkTo NpcId="1021382" XYZ="282.3987, 15.41418, 513.1456" QuestId="68110" StepId="6" />
-					<WaitWhile Condition="GetQuestStep(68110) == 6" />
-				</If>
-				<If Condition="GetQuestStep(68110) == 7">
-					<!-- Scrubby Stripling -->
-					<GetTo ZoneId="141" XYZ="284.718, 15.77084, 512.5658" />
-					<TalkTo NpcId="1021383" XYZ="284.718, 15.77084, 512.5658" QuestId="68110" StepId="7" />
-				</If>
-				<If Condition="GetQuestStep(68110) == 255">
-					<!-- Mylla -->
-					<GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079" />
-					<TurnIn QuestId="68110" NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" />
-					<AutoInventoryEquip />
-				</If>
-			</If>
+		  <LLToast Message="Beginning Paladin class quest 'Fade to Black Lotus'"/>
+		  <While Condition="ClassName != ClassJobType.Paladin">
+		    <ChangeClass Job="Paladin"/>
+		  </While>
+		  <If Condition="not HasQuest(68110)">
+		    <!-- Mylla -->
+		    <GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079"/>
+		    <If Condition="IsQuestAcceptQualified(68110)">
+		      <PickUpQuest NpcId="1001739" QuestId="68110" XYZ="-94.52972, 6.500001, 39.81079"/>
+		    </If>
+		  </If>
+		  <If Condition="HasQuest(68110)">
+		    <If Condition="GetQuestStep(68110) == 1">
+		      <!-- Mylla -->
+		      <GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079"/>
+		      <TalkTo NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079" QuestId="68110" StepId="1"/>
+		    </If>
+		    <If Condition="GetQuestStep(68110) == 2">
+		      <!-- Tournament Registrar -->
+		      <GetTo ZoneId="131" XYZ="-87.17487, 1.949965, 57.35864"/>
+		      <TalkTo NpcId="1021271" XYZ="-87.17487, 1.949965, 57.35864" QuestId="68110" StepId="2"/>
+		    </If>
+		    <If Condition="GetQuestStep(68110) == 3">
+		      <!-- Destitute Citizen -->
+		      <GetTo ZoneId="131" XYZ="65.4369, 7.920917, -37.89106"/>
+		      <WaitWhile Condition="GetQuestStep(68110) == 3"/>
+		    </If>
+		    <While Condition="GetQuestStep(68110) == 4">
+		      <!-- Destitute Citizen -->
+		      <GetTo ZoneId="131" XYZ="97.45935, 8, -11.94781"/>
+		      <TalkTo NpcId="1021378" XYZ="97.45935, 8, -11.94781" QuestId="68110" StepId="4"/>
+		      <TalkTo NpcId="1021380" XYZ="105.6687, 8, 4.714966" QuestId="68110" StepId="4"/>
+		      <TalkTo NpcId="1021379" XYZ="81.01013, 8, -73.62476" QuestId="68110" StepId="4"/>
+		    </While>
+		    <If Condition="GetQuestStep(68110) == 5">
+		      <!-- Suspicious Fellow -->
+		      <GetTo ZoneId="131" XYZ="138.5366, 4, 51.37708" />
+		      <!-- Exact Say text from JobPld680_02574 row 120 (password, confirmed by row 28). Match the game locale.
+		           Verified on Global and mainland China 2026.11.03 and Traditional Chinese 2026.09.14. -->
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'Eng'">
+		        <LLSendChat Say="Doubt the truth" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'Jap'">
+		        <LLSendChat Say="真実を疑え" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'Ger'">
+		        <LLSendChat Say="Nichts als Schall und Rauch" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'Fre'">
+		        <LLSendChat Say="La vérité n'est qu'une illusion" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'Chn'">
+		        <LLSendChat Say="怀疑真相" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="ff14bot.Managers.DataManager.CurrentLanguage.ToString() == 'TraditionalChinese'">
+		        <LLSendChat Say="懷疑真實" QuestId="68110" StepId="5" />
+		      </If>
+		      <If Condition="not (ff14bot.Managers.DataManager.CurrentLanguage.ToString() in ('Eng', 'Jap', 'Ger', 'Fre', 'Chn', 'TraditionalChinese'))">
+		        <UserDialog QuestId="68110" StepId="5" IsBotContinueAllowed="False" DialogText="Say the quest phrase shown in your journal. This client language has no verified phrase." />
+		      </If>
+		    </If>
+		    <If Condition="GetQuestStep(68110) == 6">
+		      <!-- Burly Bloke -->
+		      <GetTo ZoneId="141" XYZ="282.3987, 15.41418, 513.1456"/>
+		      <TalkTo NpcId="1021382" XYZ="282.3987, 15.41418, 513.1456" QuestId="68110" StepId="6"/>
+		      <WaitWhile Condition="GetQuestStep(68110) == 6"/>
+		    </If>
+		    <If Condition="GetQuestStep(68110) == 7">
+		      <!-- Scrubby Stripling -->
+		      <GetTo ZoneId="141" XYZ="284.718, 15.77084, 512.5658"/>
+		      <TalkTo NpcId="1021383" XYZ="284.718, 15.77084, 512.5658" QuestId="68110" StepId="7"/>
+		    </If>
+		    <If Condition="GetQuestStep(68110) == 255">
+		      <!-- Mylla -->
+		      <GetTo ZoneId="131" XYZ="-94.52972, 6.500001, 39.81079"/>
+		      <TurnIn QuestId="68110" NpcId="1001739" XYZ="-94.52972, 6.500001, 39.81079"/>
+		      <AutoInventoryEquip/>
+		    </If>
+		  </If>
 		</If>
 
 		<!-- Raising the Sword -->
@@ -1325,20 +1137,7 @@
 			</If>
 			<If Condition="HasQuest(68111)">
 				<If Condition="GetQuestStep(68111) == 1">
-					<!-- Tournament Registrar -->
-					<GetTo ZoneId="131" XYZ="-87.17487, 1.949965, 57.35864" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<LLSimpleDuty InteractNpcId="1021271" XYZ="-87.17487, 1.949965, 57.35864" QuestId="68111" StepId="1">
-						<HotSpots>
-							<HotSpot XYZ="-89.40569, -13.12956, 0.000111495" Radius="90" />
-						</HotSpots>
-						<TargetMobs>
-							<!-- Aldis -->
-							<TargetMob Id="668" Weight="1000" />
-						</TargetMobs>
-					</LLSimpleDuty>
+				  <UserDialog QuestId="68111" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Raising the Sword manually, then restart this profile." />
 				</If>
 				<If Condition="GetQuestStep(68111) == 2">
 					<WaitWhile Condition="not GetQuestStep(68111) == 255" />
@@ -1396,11 +1195,6 @@
 	        return false;
 			]]>
 		</CodeChunk>
-		<CodeChunk Name="This_Little_Sword_of_Mine">
-			<![CDATA[
-				SpellData data;
-				if (!Core.Me.HasAura(79) && ActionManager.CurrentActions.TryGetValue(28, out data) && ActionManager.CanCast(data, Core.Me)) ActionManager.DoAction(28, Core.Me);
-			]]>
-		</CodeChunk>
+
 	</CodeChunks>
 </Profile>

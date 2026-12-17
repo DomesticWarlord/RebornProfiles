@@ -12,7 +12,6 @@ Author: Angles24, Manta, DomesticWarlord
 			<RunCode Name="SwitchCombatJob" />
 		</If>
 
-
 		<!-- Urqopacha -->
 		<If condition="not AetherCurrentManager.IsZoneComplete(1187)">
 
@@ -66,7 +65,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ The Flame Burns No More -->
 			<If Condition="not IsQuestCompleted(70591)">
 				<LLToast message="Working on quest 'The Flame Burns No More' to unlock Urqopacha Aether Currents" />
@@ -93,7 +91,6 @@ Author: Angles24, Manta, DomesticWarlord
 					<TurnIn QuestId="70591" NpcId="1051207" XYZ="425.07043, 118.935005, 606.13403" />
 				</If>
 			</If>
-
 
 			<!-- î‚¾ An Illuminating Ritual -->
 			<If Condition="not IsQuestCompleted(70583)">
@@ -213,7 +210,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ Ripe for the Offering -->
 			<If Condition="not IsQuestCompleted(70600)">
 				<LLToast message="Working on quest 'Ripe for the Offering' to unlock Kozama'uka Aether Currents" />
@@ -245,7 +241,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ All Good Potpacts Must Come to an End -->
 			<If Condition="not IsQuestCompleted(70621)">
 				<LLToast message="Working on quest 'All Good Potpacts Must Come to an End' to unlock Kozama'uka Aether Currents" />
@@ -276,7 +271,6 @@ Author: Angles24, Manta, DomesticWarlord
 					<TurnIn QuestId="70621" NpcId="1051264" XYZ="-444.78522, 122.890236, 342.85498" />
 				</If>
 			</If>
-
 
 			<!-- î‚¾ Divine Inspiration -->
 			<If Condition="not IsQuestCompleted(70610)">
@@ -362,48 +356,51 @@ Author: Angles24, Manta, DomesticWarlord
 			</If>
 
 			<!-- î‚¾ Secrets in the Cinderfield -->
-			<If Condition="not IsQuestCompleted(70630)">
-				<LLToast message="Working on quest 'Secrets in the Cinderfield' to unlock Yak T'el Aether Currents" />
-				<If Condition="not HasQuest(70630)">
-					<GetTo ZoneId="1189" XYZ="38.929848, 8.205902, -631.44556" />
-					<If Condition="IsQuestAcceptQualified(70630)">
-						<PickupQuest QuestId="70630" NpcId="1051073" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(70630) == 1">
-					<GetTo ZoneId="1189" XYZ="500.29205, 20.204037, -346.65247" />
-					<UseObject NpcId="2014310" InteractDistance="3.0" XYZ="499.8092, 20.126648, -345.84576" QuestId="70630" StepId="1" />
-				</If>
-				<While Condition="GetQuestStep(70630) == 2">
-					<!--
-			        Destination: 2014310
-			        NPC:1051074
-			        -->
-					<RunCode name="TurnOnMount" />
-					<GetTo ZoneId="1189" XYZ="499.8092, 20.126648, -345.84576" />
-					<If Condition="GameObjectManager.GetObjectByNPCId(2014310) and GameObjectManager.GetObjectByNPCId(2014310).IsVisible">
-						<UseTransport NpcId="2014310" XYZ="499.8092, 20.126648, -345.84576" />
-					</If>
-					<RunCode name="TurnOffMount" />
-					<MoveTo XYZ="507.52457, 15.410553, -304.49265" />
-					<WaitWhile Condition="GameObjectManager.GetObjectByNPCId(1051074) and Core.Me.Distance2D(GameObjectManager.GetObjectByNPCId(1051074)) &lt; 60" />
-					<MoveTo XYZ="521.96063, 9.361513, -216.76468" />
-					<WaitWhile Condition="GameObjectManager.GetObjectByNPCId(1051074) and Core.Me.Distance2D(GameObjectManager.GetObjectByNPCId(1051074)) &lt; 45" />
-					<MoveTo XYZ="532.7191, 12.370701, -159.50343" />
-					<WaitWhile Condition="GameObjectManager.GetObjectByNPCId(1051074) and Core.Me.Distance2D(GameObjectManager.GetObjectByNPCId(1051074)) &lt; 40" />
-					<MoveTo XYZ="603.8749, 18.505964, -52.535095" />
-					<WaitWhile Condition="GameObjectManager.GetObjectByNPCId(1051362) and not GameObjectManager.GetObjectByNPCId(1051362).IsVisible" />
-					<TalkTo NpcId="1051362" XYZ="627.7103, 17.481155, 2.9754639" QuestId="70630" StepId="2" />
-				</While>
-				<If Condition="GetQuestStep(70630) == 3">
-					<RunCode name="TurnOnMount" />
-					<GetTo ZoneId="1189" XYZ="626.394, 17.48116, 3.1051195" />
-					<TalkTo NpcId="1051362" XYZ="627.7103, 17.481155, 2.9754639" QuestId="70630" StepId="3" />
-				</If>
-				<If Condition="GetQuestStep(70630) == 255">
-					<GetTo ZoneId="1189" XYZ="38.75081, 8.205902, -634.4275" />
-					<TurnIn QuestId="70630" NpcId="1051073" XYZ="41.09253, 8.205902, -629.8467" />
-				</If>
+			<If Condition="IsQuestCompleted(70438) and not IsQuestCompleted(70630) and Core.Player.ClassLevel &gt; 89">
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「ヤクテル樹海」の風脈を解放するため、クエスト「灰戦場の繋がり」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « La paix sous les plaines cendrées » en cours pour débloquer les vents éthérés dans la zone « Yak T'el »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Das Geheimnis der Aschenfront“ läuft, um die Ätherquellen im Gebiet „Yak T'el“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「古战场的联系」，以解锁「亚克特尔树海」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「古戰場的聯繫」，以解鎖「亞克特爾樹海」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘Yak T'el’의 풍맥을 개방하기 위해 ‘Secrets in the Cinderfield’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'Secrets in the Cinderfield' to unlock Yak T'el Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(70630)">
+			    <GetTo ZoneId="1189" XYZ="38.929848, 8.205902, -631.44556" />
+			    <If Condition="IsQuestAcceptQualified(70630)">
+			      <PickupQuest QuestId="70630" NpcId="1051073" />
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(70630) == 1">
+			    <GetTo ZoneId="1189" XYZ="500.29205, 20.204037, -346.65247" />
+			    <UseObject NpcId="2014310" XYZ="499.8092, 20.126648, -345.84576" QuestId="70630" StepId="1" />
+			  </If>
+			  <If Condition="GetQuestStep(70630) == 2">
+			    <UserDialog QuestId="70630" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the stealth objective for Secrets in the Cinderfield manually, then restart this profile." />
+			  </If>
+			  <If Condition="GetQuestStep(70630) == 3">
+			    <BotSettings EnableMount="1" />
+			    <GetTo ZoneId="1189" XYZ="626.394, 17.48116, 3.1051195" />
+			    <TalkTo NpcId="1051362" XYZ="627.7103, 17.481155, 2.9754639" QuestId="70630" StepId="3" />
+			  </If>
+			  <If Condition="GetQuestStep(70630) == 255">
+			    <GetTo ZoneId="1189" XYZ="38.75081, 8.205902, -634.4275" />
+			    <TurnIn QuestId="70630" NpcId="1051073" XYZ="41.09253, 8.205902, -629.8467" />
+			  </If>
 			</If>
 
 			<!-- î‚¾ Aiming High -->
@@ -529,36 +526,57 @@ Author: Angles24, Manta, DomesticWarlord
 
 			<!-- î‚¾ When the Bill Comes Due -->
 			<If Condition="IsQuestCompleted(70452) and not IsQuestCompleted(70676)">
-				<LLToast message="Working on quest 'When the Bill Comes Due' to unlock Shaaloani Aether Currents" />
-				<If Condition="not HasQuest(70676)">
-					<GetTo ZoneId="1190" XYZ="376.03186, -0.2647332, 437.86014" />
-					<If Condition="IsQuestAcceptQualified(70676)">
-						<PickupQuest QuestId="70676" NpcId="1051283" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(70676) == 1">
-					<GetTo ZoneId="1190" XYZ="365.20456, 5.9371996, 427.1815" />
-					<TalkTo NpcId="1051284" XYZ="362.84424, 5.937199, 427.2068" QuestId="70676" StepId="1" />
-				</If>
-				<If Condition="GetQuestStep(70676) == 2">
-					<GetTo ZoneId="1190" XYZ="365.0697, 5.9371996, 427.12323" />
-					<TalkTo NpcId="1051284" XYZ="362.84424, 5.937199, 427.2068" QuestId="70676" StepId="2" />
-				</If>
-				<If Condition="GetQuestStep(70676) == 3">
-					<GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
-					<TalkTo NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" QuestId="70676" StepId="3" />
-				</If>
-				<If Condition="GetQuestStep(70676) == 3">
-					<GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
-					<TalkTo NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" QuestId="70676" StepId="3" />
-				</If>
-				<If Condition="GetQuestStep(70676) == 255">
-					<GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
-					<Dismount />
-					<RunCode name="When The Bill Comes Due" />
-				</If>
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「シャーローニ荒野」の風脈を解放するため、クエスト「金貸し男と、拒む男」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « Zitekkwa, l'usurier au grand cœur » en cours pour débloquer les vents éthérés dans la zone « Shaaloani »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Dubiose Geschäfte?“ läuft, um die Ätherquellen im Gebiet „Shaaloani“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「放债人与拒绝的男人」，以解锁「夏劳尼荒野」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「放債人與拒絕的男人」，以解鎖「夏勞尼荒野」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘Shaaloani’의 풍맥을 개방하기 위해 ‘When the Bill Comes Due’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'When the Bill Comes Due' to unlock Shaaloani Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(70676)">
+			    <GetTo ZoneId="1190" XYZ="376.03186, -0.2647332, 437.86014" />
+			    <If Condition="IsQuestAcceptQualified(70676)">
+			      <PickupQuest QuestId="70676" NpcId="1051283" />
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(70676) == 1">
+			    <GetTo ZoneId="1190" XYZ="365.20456, 5.9371996, 427.1815" />
+			    <TalkTo NpcId="1051284" XYZ="362.84424, 5.937199, 427.2068" QuestId="70676" StepId="1" />
+			  </If>
+			  <If Condition="GetQuestStep(70676) == 2">
+			    <GetTo ZoneId="1190" XYZ="365.0697, 5.9371996, 427.12323" />
+			    <TalkTo NpcId="1051284" XYZ="362.84424, 5.937199, 427.2068" QuestId="70676" StepId="2" />
+			  </If>
+			  <If Condition="GetQuestStep(70676) == 3">
+			    <GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
+			    <TalkTo NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" QuestId="70676" StepId="3" />
+			  </If>
+			  <If Condition="GetQuestStep(70676) == 3">
+			    <GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
+			    <TalkTo NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" QuestId="70676" StepId="3" />
+			  </If>
+			  <If Condition="GetQuestStep(70676) == 255">
+			    <GetTo ZoneId="1190" XYZ="275.41336, -4.5722146, 464.4625" />
+			    <Dismount />
+			    <EmoteNPC Emote="flex" NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" Condition="GetQuestStep(70676) == 255 and not ff14bot.RemoteWindows.JournalResult.IsOpen" BlacklistDuration="8" BlackListAfter="true" />
+			    <TurnIn QuestId="70676" NpcId="1051286" XYZ="272.72437, -4.5877395, 464.042" />
+			  </If>
 			</If>
-
 
 			<!-- î‚¾ Meeting of the Spirits -->
 			<If Condition="IsQuestCompleted(70452) and not IsQuestCompleted(70666)">
@@ -579,7 +597,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ A Bad Case of the Blue Devils -->
 			<If Condition="IsQuestCompleted(70459) and not IsQuestCompleted(70680)">
 				<LLToast message="Working on quest 'A Bad Case of the Blue Devils' to unlock Shaaloani Aether Currents" />
@@ -599,31 +616,47 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ Rroneek Seeker -->
 			<If Condition="IsQuestCompleted(70454) and not IsQuestCompleted(70674)">
-				<LLToast message="Working on quest 'Rroneek Seeker' to unlock Shaaloani Aether Currents" />
-				<If Condition="not HasQuest(70674)">
-					<GetTo ZoneId="1190" XYZ="289.30957, -15.721843, -479.92322" />
-					<If Condition="IsQuestAcceptQualified(70674)">
-						<PickupQuest QuestId="70674" NpcId="1050655" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(70674) == 1">
-					<GetTo ZoneId="1190" XYZ="447.3831, -17.280567, -153.77089" />
-					<TalkTo NpcId="1050656" XYZ="449.05762, -17.316843, -155.6878" QuestId="70674" StepId="1" />
-				</If>
-				<If Condition="GetQuestStep(70674) == 2">
-					<RunCode name="TurnOffMount" />
-					<WaitTimer WaitTime="5" />
-					<MoveTo XYZ="287.8685, -15.087224, -474.83096" />
-					<UseObject NpcId="2014057" XYZ="287.58667, -15.274292, -476.0052" QuestId="70674" StepId="2" />
-					<RunCode name="TurnOnMount" />
-				</If>
-				<If Condition="GetQuestStep(70674) == 255">
-					<MoveTo XYZ="289.18192, -14.730869, -473.35275" />
-					<TurnIn QuestId="70674" NpcId="1050655" XYZ="289.02112, -15.566031, -478.78235" />
-				</If>
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「シャーローニ荒野」の風脈を解放するため、クエスト「迷子の子ロネーク」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « Petit rroneek perdu » en cours pour débloquer les vents éthérés dans la zone « Shaaloani »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Das Schicksal der Rroneek“ läuft, um die Ätherquellen im Gebiet „Shaaloani“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「迷路的犎牛」，以解锁「夏劳尼荒野」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「迷路的犎牛」，以解鎖「夏勞尼荒野」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘Shaaloani’의 풍맥을 개방하기 위해 ‘Rroneek Seeker’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'Rroneek Seeker' to unlock Shaaloani Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(70674)">
+			    <GetTo ZoneId="1190" XYZ="289.30957, -15.721843, -479.92322"/>
+			    <If Condition="IsQuestAcceptQualified(70674)">
+			      <PickupQuest QuestId="70674" NpcId="1050655"/>
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(70674) == 1">
+			    <GetTo ZoneId="1190" XYZ="447.3831, -17.280567, -153.77089"/>
+			    <TalkTo NpcId="1050656" XYZ="449.05762, -17.316843, -155.6878" QuestId="70674" StepId="1"/>
+			  </If>
+			  <If Condition="GetQuestStep(70674) == 2">
+			    <UserDialog QuestId="70674" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the escort objective for Rroneek Seeker manually, then restart this profile." />
+			  </If>
+			  <If Condition="GetQuestStep(70674) == 255">
+			    <GetTo ZoneId="1190" XYZ="289.18192, -14.730869, -473.35275" />
+			    <TurnIn QuestId="70674" NpcId="1050655" XYZ="289.02112, -15.566031, -478.78235"/>
+			  </If>
 			</If>
 
 			<!-- Clickable Currents -->
@@ -702,7 +735,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ Aunty Knows Best -->
 			<If Condition="IsQuestCompleted(70467) and not IsQuestCompleted(70696)">
 				<LLToast message="Working on quest 'Aunty Knows Best' to unlock Heritage Found Aether Currents" />
@@ -726,41 +758,50 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ Phyt for Survival -->
 			<If Condition="IsQuestCompleted(70476) and not IsQuestCompleted(70692)">
-				<LLToast message="Working on quest 'Phyt for Survival' to unlock Heritage Found Aether Currents" />
-				<LLToast message="The escort portion of this ques sometimes messes up and loses the NPC. Watch it." />
-				<If Condition="not HasQuest(70692)">
-					<GetTo ZoneId="1191" XYZ="-593.05005, -2.6074233, -491.02072" />
-					<If Condition="IsQuestAcceptQualified(70692)">
-						<PickupQuest QuestId="70692" NpcId="1049501" />
-					</If>
-				</If>
-				<If Condition="GetQuestStep(70692) == 1">
-					<GetTo ZoneId="1191" XYZ="-449.99573, 37.34109, -270.49457" />
-					<TalkTo NpcId="1050666" XYZ="-446.79944, 37.14403, -266.62097" QuestId="70692" StepId="1" />
-					<WaitWhile Condition="not (GameObjectManager.GetObjectByNPCId(13503) and GameObjectManager.GetObjectByNPCId(13503).IsVisible)" />
-					<WaitTimer WaitTime="3" />
-				</If>
-				<While Condition="GetQuestStep(70692) == 2">
-					<RunCode name="TurnOffMount" />
-					<If Condition="not (GameObjectManager.GetObjectByNPCId(13503) and GameObjectManager.GetObjectByNPCId(13503).IsVisible)">
-						<RunCode name="TurnOnMount" />
-						<GetTo ZoneId="1191" XYZ="-446.79944,37.14403,-266.62097" />
-						<TalkTo NpcId="1050666" XYZ="-446.79944, 37.14403, -266.62097" />
-					</If>
-					<If Condition="GameObjectManager.GetObjectByNPCId(13503) and GameObjectManager.GetObjectByNPCId(13503).IsVisible">
-						<RunCode name="TurnOffMount" />
-						<TalkTo NpcId="1049501" XYZ="-592.7062, -2.4803436, -489.28055" />
-					</If>
-				</While>
-				<If Condition="GetQuestStep(70692) == 255">
-					<GetTo ZoneId="1191" XYZ="-594.3865, -2.4615846, -488.97617" />
-					<TurnIn QuestId="70692" NpcId="1049501" XYZ="-592.7062, -2.4803436, -489.28055" />
-				</If>
+			  <!-- Match the quest and zone names shown in the client's journal and map. -->
+			  <If Condition="IsGlobalClient() and IsJapaneseClient()">
+			    <LLToast message="「ヘリテージファウンド」の風脈を解放するため、クエスト「植物たちの生存戦略」を進行中です。" />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsFrenchClient()">
+			    <LLToast message="Quête « Stratégie de survie végétale » en cours pour débloquer les vents éthérés dans la zone « L'Hoirie recouvrée »." />
+			  </If>
+			  <If Condition="IsGlobalClient() and IsGermanClient()">
+			    <LLToast message="Quest „Der unvorsichtige Phytologe“ läuft, um die Ätherquellen im Gebiet „Ewiges Erbe“ freizuschalten." />
+			  </If>
+			  <If Condition="IsChineseClient() and not IsTCClient()">
+			    <LLToast message="正在进行任务「植物们的生存战略」，以解锁「遗产之地」的风脉泉。" />
+			  </If>
+			  <If Condition="IsTCClient()">
+			    <LLToast message="正在進行任務「植物們的生存戰略」，以解鎖「遺產之地」的風脈泉。" />
+			  </If>
+			  <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+			    <LLToast message="‘Heritage Found’의 풍맥을 개방하기 위해 ‘Phyt for Survival’ 퀘스트를 진행 중입니다." />
+			  </If>
+			  <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+			    <LLToast message="Working on quest 'Phyt for Survival' to unlock Heritage Found Aether Currents" />
+			  </If>
+			  <If Condition="not HasQuest(70692)">
+			    <GetTo ZoneId="1191" XYZ="-593.05005, -2.6074233, -491.02072"/>
+			    <If Condition="IsQuestAcceptQualified(70692)">
+			      <PickupQuest QuestId="70692" NpcId="1049501"/>
+			    </If>
+			  </If>
+			  <If Condition="GetQuestStep(70692) == 1">
+			    <GetTo ZoneId="1191" XYZ="-449.99573, 37.34109, -270.49457"/>
+			    <TalkTo NpcId="1050666" XYZ="-446.79944, 37.14403, -266.62097" QuestId="70692" StepId="1"/>
+			    <WaitWhile Condition="not (GameObjectManager.GetObjectByNPCId(13503) and GameObjectManager.GetObjectByNPCId(13503).IsVisible)"/>
+			    <WaitTimer WaitTime="3"/>
+			  </If>
+			  <If Condition="GetQuestStep(70692) == 2">
+			    <UserDialog QuestId="70692" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the escort objective for Phyt for Survival manually, then restart this profile." />
+			  </If>
+			  <If Condition="GetQuestStep(70692) == 255">
+			    <GetTo ZoneId="1191" XYZ="-594.3865, -2.4615846, -488.97617"/>
+			    <TurnIn QuestId="70692" NpcId="1049501" XYZ="-592.7062, -2.4803436, -489.28055"/>
+			  </If>
 			</If>
-
 
 			<!-- î‚¾ He Who Remembers -->
 			<If Condition="IsQuestCompleted(70476) and not IsQuestCompleted(70695)">
@@ -840,7 +881,6 @@ Author: Angles24, Manta, DomesticWarlord
 			<LogMessage Message="Going to unlock Living Memory Flying." />
 			<LLToast message="Going to unlock Living Memory Flying." />
 
-
 			<!-- î‚¾ Perplexing Puzzles, Endless Fun -->
 			<If Condition="(IsQuestCompleted(70488) and Core.Me.ClassLevel &gt; 89) and not IsQuestCompleted(70712)">
 				<LLToast message="Working on quest 'Perplexing Puzzles, Endless Fun' to unlock Living Memory Aether Currents" />
@@ -867,7 +907,6 @@ Author: Angles24, Manta, DomesticWarlord
 					<TurnIn QuestId="70712" NpcId="1050622" XYZ="669.36743, 40.305832, 417.31885" />
 				</If>
 			</If>
-
 
 			<!-- î‚¾ Well-wishing at the Wishing Well -->
 			<If Condition="(IsQuestCompleted(70486) and Core.Me.ClassLevel &gt; 89) and not IsQuestCompleted(70710)">
@@ -896,7 +935,6 @@ Author: Angles24, Manta, DomesticWarlord
 				</If>
 			</If>
 
-
 			<!-- î‚¾ Blueprint Protocol -->
 			<If Condition="(IsQuestCompleted(70491) and Core.Me.ClassLevel &gt; 89) and not IsQuestCompleted(70715)">
 				<LLToast message="Working on quest 'Blueprint Protocol' to unlock Living Memory Aether Currents" />
@@ -915,7 +953,6 @@ Author: Angles24, Manta, DomesticWarlord
 					<TurnIn QuestId="70715" NpcId="1050633" XYZ="619.5315, 27.724146, -172.01501" />
 				</If>
 			</If>
-
 
 			<!-- î‚¾ Volcanic Disruptions -->
 			<If Condition="(IsQuestCompleted(70491) and Core.Me.ClassLevel &gt; 89) and not IsQuestCompleted(70714)">
@@ -998,16 +1035,7 @@ Author: Angles24, Manta, DomesticWarlord
 	</Order>
 
 	<CodeChunks>
-		<CodeChunk Name="TurnOffMount">
-      <![CDATA[
-        ff14bot.Settings.CharacterSettings.Instance.UseMount = false;
-      ]]>
-    </CodeChunk>
-		<CodeChunk Name="TurnOnMount">
-      <![CDATA[
-        ff14bot.Settings.CharacterSettings.Instance.UseMount = true;
-      ]]>
-    </CodeChunk>
+
 		<CodeChunk Name="SwitchCombatJob">
             <![CDATA[
             var Combat = Enumerable.Range(8, 11).Append(0).Append(36);
@@ -1020,34 +1048,6 @@ Author: Angles24, Manta, DomesticWarlord
             }
             ]]>
         </CodeChunk>
-		<CodeChunk Name="When The Bill Comes Due">
-      <![CDATA[
-        var npcId = GameObjectManager.GameObjects.Where(r => r.IsTargetable && r.NpcId == 1051286).OrderBy(r => r.Distance()).FirstOrDefault();
 
-        npcId.Target();
-        ChatManager.SendChat("/flex");
-        await Coroutine.Wait(10000, () => Talk.DialogOpen);
-        await Buddy.Coroutines.Coroutine.Sleep(500);
-        while (!JournalResult.IsOpen)
-        {
-            Talk.Next();
-            await Coroutine.Wait(1000, () => !Talk.DialogOpen);
-            await Coroutine.Wait(1000, () => Talk.DialogOpen);
-            await Coroutine.Yield();
-						if (QuestLogManager.InCutscene)
-						{
-							await LlamaLibrary.Helpers.CrystallineMeanHelper.SkipCutscene();
-
-								await Coroutine.Yield();
-						}
-        }
-
-        if (JournalResult.IsOpen)
-        {
-            JournalResult.Complete();
-            await Coroutine.Wait(1000, () => !JournalResult.IsOpen);
-        }
-      ]]>
-    </CodeChunk>
 	</CodeChunks>
 </Profile>

@@ -4,7 +4,7 @@
   Authors: DomesticWarlord86
 -->
 <Profile>
-  <Name></Name>
+  <Name>Unlock Variant Dungeons</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
 
@@ -32,7 +32,7 @@
         <If condition="not IsOnMap(141)">
           <TeleportTo AetheryteId="53" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="141" XYZ="-228.2815, -32, 109.3752" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-228.2815, -32, 109.3752" Land="True" />
         <TalkTo NpcId="1043626" XYZ="-230.9453, -32, 110.1854" QuestId="70182" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70182) == 3">
@@ -42,7 +42,7 @@
         <If condition="not IsOnMap(141)">
           <TeleportTo Name="Black Brush Station" AetheryteId="53" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="141" XYZ="-227.3961, -32, 108.9964" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="-227.3961, -32, 108.9964" Land="True" />
         <TalkTo NpcId="1043626" XYZ="-230.9453, -32, 110.1854" QuestId="70182" StepId="4" />
       </If>
       <If Condition="GetQuestStep(70182) == 5">

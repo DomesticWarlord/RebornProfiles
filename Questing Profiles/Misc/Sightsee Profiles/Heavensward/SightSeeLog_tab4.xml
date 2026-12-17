@@ -10,37 +10,37 @@ Notes:    Path of knowing you need to jump off the cliff at the right angle and 
 
 		<!-- Statue of the Unsung(2162818) /pray 564.649, 186.474, 493.283  -->
 		<TeleportTo AetheryteId="78"/>
-		<FlyTo ZoneId="400" XYZ="564.649, 186.474, 493.283" Name="Statue of the Unsung" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="564.649, 186.474, 493.283" Name="Statue of the Unsung" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="pray"/>
 
 		<!-- Landlord Colony(2162819) /lookout 740.541, 202.987, -405.95  -->
 		<TeleportTo AetheryteId="78"/>
-		<FlyTo ZoneId="400" XYZ="740.541, 202.987, -405.95" Name="Landlord Colony" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="740.541, 202.987, -405.95" Name="Landlord Colony" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- The Old Father(2162820) /lookout -392.1, 113.008, 122.388  -->
 		<TeleportTo AetheryteId="78"/>
-		<FlyTo ZoneId="400" XYZ="-392.1, 113.008, 122.388" Name="The Old Father" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-392.1, 113.008, 122.388" Name="The Old Father" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Coldwind(2162821) /lookout -805.472, -89.4253, -824.851  -->
 		<TeleportTo AetheryteId="72"/>
-		<FlyTo ZoneId="401" XYZ="-805.472, -89.4253, -824.851" Name="Coldwind" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-805.472, -89.4253, -824.851" Name="Coldwind" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- The Shattered Back(2162822) /lookout 207.516, -12.7969, -779.469  -->
 		<TeleportTo AetheryteId="72"/>
-		<FlyTo ZoneId="401" XYZ="207.516, -12.7969, -779.469" Name="The Shattered Back" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="207.516, -12.7969, -779.469" Name="The Shattered Back" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Provenance(2162823) /lookout -629.845, -163.335, 308.732  -->
 		<TeleportTo AetheryteId="72"/>
-		<FlyTo ZoneId="401" XYZ="-629.845, -163.335, 308.732" Name="Provenance" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-629.845, -163.335, 308.732" Name="Provenance" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
@@ -48,7 +48,7 @@ Notes:    Path of knowing you need to jump off the cliff at the right angle and 
 		<If Condition="not IsOnMap(399)">
 			<GetTo ZoneId="399" XYZ="-528.3641, 150.6786, -469.7975"/>
 		</If>
-		<FlyTo ZoneId="399" XYZ="-515.021, 150.299, -477.84" Name="The Sage's Cataract" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-515.021, 150.299, -477.84" Name="The Sage's Cataract" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
@@ -65,21 +65,21 @@ Notes:    Path of knowing you need to jump off the cliff at the right angle and 
 		<If Condition="not IsOnMap(399)">
 			<GetTo ZoneId="399" XYZ="-528.3641, 150.6786, -469.7975"/>
 		</If>
-		<FlyTo ZoneId="399" XYZ="401.3338, 203.3388, 441.7937" Name="The Daggers" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
-		<FlyTo ZoneId="399" XYZ="395.9238, 202.0362, 440.4389" Name="The Daggers" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="401.3338, 203.3388, 441.7937" Name="The Daggers" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="395.9238, 202.0362, 440.4389" Name="The Daggers" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Centrifugal Crystal Engine(2162827) /lookout -625.377, -168.824, -383.315  -->
 		<TeleportTo AetheryteId="74"/>
-		<FlyTo ZoneId="402" XYZ="-606.3791, -170.442, -428.0511" Name="Centrifugal Crystal Engine" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-606.3791, -170.442, -428.0511" Name="Centrifugal Crystal Engine" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162827"/>
 		<RunCode Name="lookout"/>
 		<TeleportTo AetheryteId="74" Force="True"/>
 		
 		<!-- Biomass Incubation Complex(2162828) /lookout 651.968, -50.186, -807.028  -->
 		<TeleportTo AetheryteId="74"/>
-		<FlyTo ZoneId="402" XYZ="669.0516, -33.26518, -830.8209" Name="Biomass Incubation Complex" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="669.0516, -33.26518, -830.8209" Name="Biomass Incubation Complex" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="MoveTo2162828"/>
 		<RunCode Name="lookout"/>

@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Archer -->
 		<If Condition="not IsQuestCompleted(65667) and Core.Me.Levels[ClassJobType.Archer] &lt; 1">
 			<LLToast Message="Beginning Archer class quest 'Way of the Archer'" />
@@ -426,22 +425,7 @@
 				<TalkTo NpcId="1000204" XYZ="226.337, 1.999909, 29.06836" QuestId="65604" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65604) == 4">
-				<GetTo ZoneId="154" XYZ="288.5634, -11.30695, 52.38416" /> <!-- Destination -->
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000962" XYZ="288.5634, -11.30695, 52.38416" QuestId="65604" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="330.0963, -7.740931, 38.75335" Radius="90" />
-						<HotSpot XYZ="393.3066, -5.87889, 75.15659" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="194" Weight="4000" /> <!-- Ixali Slowbeak -->
-						<TargetMob Id="193" Weight="3000" /> <!-- Ixali Lostwing -->
-						<TargetMob Id="192" Weight="2000" /> <!-- Ixali Dulltalon -->
-						<TargetMob Id="597" Weight="1000" /> <!-- Nezul Cattlan the Violator -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65604" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Violators Will Be Shot manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65604) == 5">
 				<GetTo ZoneId="132" XYZ="226.337, 1.999909, 29.06836" /> <!-- Silvairre -->
@@ -488,20 +472,7 @@
 				<GetTo ZoneId="153" XYZ="-165.8599, 8.412343, -63.5905" />
 			</While>
 			<If Condition="GetQuestStep(65606) == 4">
-				<GetTo ZoneId="153" XYZ="-295.8572, 23.57513, -192.34" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000136" XYZ="-295.8572, 23.57513, -192.34" QuestId="65606" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-296.4583, 22.86201, -189.2987" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1907" Weight="3000" /> <!-- Coeurlclaw Healer -->
-						<TargetMob Id="139" Weight="2000" /> <!-- Coeurlclaw Hunter -->
-						<TargetMob Id="140" Weight="1000" /> <!-- Coeurlclaw Poacher -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65606" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for To Catch a Poacher manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65606) == 5">
 				<GetTo ZoneId="153" XYZ="-167.1886, 9.014794, -64.75754" />
@@ -540,19 +511,7 @@
 				<UseObject NpcId="2000951" XYZ="-1.815857, 6.912292, -93.0343" Radius="10" QuestId="65607" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65607) == 4">
-				<GetTo ZoneId="148" XYZ="134.4777, -7, -69.99316" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1000534" XYZ="134.4777, -7, -69.99316" QuestId="65607" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="134.8309, -7, -73.4105" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="602" Weight="2000" /> <!-- Hunting Falcon -->
-						<TargetMob Id="598" Weight="1000" /> <!-- Leih Aliapoh -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65607" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Homecoming manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65607) == 255">
 				<GetTo ZoneId="132" XYZ="209.5521, 0.9999819, 35.01941" />
@@ -575,39 +534,10 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(65612) == 1">
-				<GetTo ZoneId="153" XYZ="278.6144, 8.346143, -38.22394" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1000795" XYZ="278.6144, 8.346143, -38.22394" QuestId="65612" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="281.1918, 8.232793, -37.9794" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1907" Weight="4000" /> <!-- Coeurlclaw Healer -->
-						<TargetMob Id="602" Weight="3000" /> <!-- Hunting Falcon -->
-						<TargetMob Id="550" Weight="2000" /> <!-- Coeurlclaw Trapper -->
-						<TargetMob Id="601" Weight="1000" /> <!-- Coeurlclaw Falconer -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65612" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The One That Got Away manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65612) == 2">
-				<GetTo ZoneId="153" XYZ="-90.74542, 0.01519775, 61.08191" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000709" XYZ="-90.74542, 0.01519775, 61.08191" QuestId="65612" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-91.351, -0.224, 61.2887" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1907" Weight="5000" /> <!-- Coeurlclaw Healer -->
-						<TargetMob Id="1935" Weight="4000" /> <!-- Coeurlclaw Hag -->
-						<TargetMob Id="139" Weight="3000" /> <!-- Coeurlclaw Hunter -->
-						<TargetMob Id="140" Weight="2000" /> <!-- Coeurlclaw Poacher -->
-						<TargetMob Id="600" Weight="1000" /> <!-- Pawah Mujuuk the Ghost -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65612" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The One That Got Away manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65612) == 255">
 				<GetTo ZoneId="132" XYZ="209.5521, 0.9999819, 35.01941" />
@@ -716,23 +646,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66624) == 1">
-				<GetTo ZoneId="154" XYZ="104.3259, -21.77466, 171.0078" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<UseItem NpcId="2002367" ItemId="2000952" XYZ="104.3259, -21.77466, 171.0078" UseTimes="1" BlacklistAfter="True" />
-				<LLSimpleDuty InteractNpcId="2002367" XYZ="104.3259, -21.77466, 171.0078" QuestId="66624" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="84.90596, -20.37475, 175.783" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="105" Weight="4000" /> <!-- Ixali Fogcaller -->
-						<TargetMob Id="1946" Weight="3000" /> <!-- Scout Wolf -->
-						<TargetMob Id="104" Weight="2000" /> <!-- Ixali Swiftbeak -->
-						<TargetMob Id="2149" Weight="1000" /> <!-- Ixali Sabreur -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66624" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Doing It the Bard Way manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66624) == 255">
 				<GetTo ZoneId="153" XYZ="16.46442, 6.750492, -7.339661" />
@@ -764,7 +678,7 @@
 				</While>
 				<While Condition="not IsTodoChecked(66625, 1, 0)">
 					<GetTo ZoneId="138" XYZ="-153.2514, -22.90211, 39.08057" />
-					<ClimbHill Name="Coral" Start="-153.2514, -22.90211, 39.08057" End="-158.3203, -21.86581, 41.20146" />
+					<ClimbHill Start="-153.2514, -22.90211, 39.08057" End="-158.3203, -21.86581, 41.20146" />
 					<UseObject NpcId="2002527" XYZ="-168.2918, -21.5, 44.14429" Radius="10" UseTimes="1" QuestId="66625" StepId="1" />
 				</While>
 				<If Condition="not IsTodoChecked(66625, 1, 2)">
@@ -796,24 +710,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66626) == 1">
-				<GetTo ZoneId="155" XYZ="72.09875, 227.1915, 380.8499" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<UseItem NpcId="2002373" ItemId="2000953" XYZ="72.09875, 227.1915, 380.8499" UseTimes="1" BlacklistAfter="True" />
-				<LLSimpleDuty InteractNpcId="2002373" XYZ="72.09875, 227.1915, 380.8499" QuestId="66626" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="72.09875, 227.1915, 380.8499" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="653" Weight="5000" /> <!-- Snow Wolf -->
-						<TargetMob Id="1901" Weight="4000" /> <!-- Yotoli Hueloc the Austere -->
-						<TargetMob Id="104" Weight="3000" /> <!-- Ixali Swiftbeak -->
-						<TargetMob Id="103" Weight="2000" /> <!-- Ixali Boldwing -->
-						<TargetMob Id="436" Weight="1000" /> <!-- Ixali Windtalon -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66626" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Requiem for the Fallen manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66626) == 255">
 				<GetTo ZoneId="155" XYZ="70.17627, 226.7221, 381.3076" />
@@ -844,7 +741,7 @@
 					<GetTo ZoneId="132" XYZ="232.0438, 1.999974, 45.57861" />
 				</If>
 				<If Condition="not IsOnMap(204)">
-					<UseTransport Name="Gods' Quiver Bow" InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
+					<UseTransport InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
 				</If>
 				<MoveTo Name="Jehantel" XYZ="1.235901, 0.5000253, -1.083435" />
 				<TalkTo NpcId="1014203" XYZ="1.235901, 0.5000253, -1.083435" QuestId="67249" StepId="2" />
@@ -854,7 +751,7 @@
 					<GetTo ZoneId="132" XYZ="232.0438, 1.999974, 45.57861" />
 				</If>
 				<If Condition="not IsOnMap(204)">
-					<UseTransport Name="Gods' Quiver Bow" InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
+					<UseTransport InteractDistance="3.0" NpcId="1000423" XYZ="232.0438, 1.999974, 45.57861" />
 				</If>
 				<MoveTo Name="Jehantel" XYZ="1.235901, 0.5000253, -1.083435" />
 				<TalkTo NpcId="1014203" XYZ="1.235901, 0.5000253, -1.083435" QuestId="67249" StepId="3" />
@@ -987,21 +884,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(67252) == 1">
-				<GetTo ZoneId="398" XYZ="218.4329, -104.7503, 592.0042" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014248" XYZ="218.4329, -104.7503, 592.0042" QuestId="67252" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="287.892, -94.5907, 606.653" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4319" Weight="4000" /> <!-- Reinforcement Steeldrone -->
-						<TargetMob Id="4316" Weight="3000" /> <!-- Gnath Low Patron -->
-						<TargetMob Id="4318" Weight="2000" /> <!-- Patronguard Firedrone -->
-						<TargetMob Id="4317" Weight="1000" /> <!-- Patronguard Steeldrone -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67252" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for When Gnaths Cry manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67252) == 2">
 				<GetTo ZoneId="398" XYZ="186.0837, -119.0711, 480.4912" />
@@ -1098,18 +981,7 @@
 				<TalkTo NpcId="1014274" XYZ="-449.9428, -4.031363, -716.4264" QuestId="67254" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67254) == 4">
-				<GetTo ZoneId="401" XYZ="-179.4614, 19.47363, -855.9854" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014275" XYZ="-179.4614, 19.47363, -855.9854" QuestId="67254" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-205.1639, 18.69864, -846.9409" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4239" /> <!-- Ligeia -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67254" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Ballad of Oblivion manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67254) == 5">
 				<GetTo ZoneId="401" XYZ="-451.8959, -4.897514, -713.8018" />
@@ -1205,20 +1077,7 @@
 				<TalkTo NpcId="1022520" XYZ="-610.956, 125.9273, -424.5823" QuestId="68428" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68428) == 3">
-				<GetTo ZoneId="612" XYZ="214.8622, 45.93671, -360.6165" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022522" XYZ="214.8622, 45.93671, -360.6165" QuestId="68428" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="190.0285, 44.22522, -328.5953" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6688" Weight="3000" /> <!-- Old Guard Bow -->
-						<TargetMob Id="6687" Weight="2000" /> <!-- Old Guard Spear -->
-						<TargetMob Id="6686" Weight="1000" /> <!-- Nourval of the Branching Path -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68428" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for One Autumn's Secret manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68428) == 4">
 				<WaitWhile Condition="GetQuestStep(68428) == 4" />
@@ -1292,22 +1151,7 @@
 				<TalkTo NpcId="1000168" XYZ="-75.48645, -0.5013741, -5.081299" QuestId="68430" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68430) == 3">
-				<GetTo ZoneId="154" XYZ="-248.5237, -75.63651, 426.9015" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022529" XYZ="-248.5237, -75.63651, 426.9015" QuestId="68430" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-271.5597, 10.421, 31.86492" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6689" Weight="5000" /> <!-- Binding -->
-						<TargetMob Id="6685" Weight="4000" /> <!-- Old Guard Staff -->
-						<TargetMob Id="6688" Weight="3000" /> <!-- Old Guard Bow -->
-						<TargetMob Id="6687" Weight="2000" /> <!-- Old Guard Spear -->
-						<TargetMob Id="6686" Weight="1000" /> <!-- Nourval of the Branching Path -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68430" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Sweet Dreams Are Made of Peace manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68430) == 4">
 				<WaitWhile Condition="GetQuestStep(68430) == 4" />

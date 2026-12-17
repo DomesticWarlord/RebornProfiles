@@ -21,7 +21,7 @@
 			</If>
 			<If Condition="GetQuestStep(70122) == 2">
 				<GetTo ZoneId="956" XYZ="-394.6471, -220.2028, 283.4612"/>
-				<TalkTo NpcId="1042799" DialogOption="0" XYZ="-395.3765, -220.2028, 285.6641" QuestId="70122" StepId="2"/>
+				<TalkTo NpcId="1042799" XYZ="-395.3765, -220.2028, 285.6641" QuestId="70122" StepId="2"/>
 			</If>
 			<If Condition="GetQuestStep(70122) == 3">
 				<GetTo ZoneId="963" XYZ="39.90234, -1.963596E-06, -48.82008"/>

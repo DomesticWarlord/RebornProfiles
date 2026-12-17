@@ -15,9 +15,12 @@ Blank Profile
       <MoveTo XYZ="101.0521, -7.000003, 0.02189992" Distance="0.5" />
       <MoveTo XYZ="132.1753, -5, -0.4345071" Distance="0.5" InCombat="True" />
       <Grind GrindRef="Gilgamesh" While="ObjectExistsWithId(2665)" /> <!-- Kill Gilgamesh -->
-      <While condition="DutyManager.InInstance and IsDutyEnded()">
+      <While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
         <WaitTimer WaitTime="5" />
-        <LLLeaveDuty />
+        <WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+        <If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+          <LLLeaveDuty />
+        </If>
       </While>
     </If>
 

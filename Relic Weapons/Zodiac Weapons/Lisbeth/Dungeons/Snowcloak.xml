@@ -76,7 +76,10 @@
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>			
 		</If>
 	</If>
@@ -90,7 +93,7 @@
 			<Hotspot Radius="200" XYZ="68.58003, 5.705406, -42.91619" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="White Bear" Id="3028" Weight="1" />		
+			<TargetMob Id="3028" Weight="1" />
         </TargetMobs>
 	</GrindArea> 
 	<GrindArea name="FirstBoss">
@@ -98,8 +101,8 @@
 			<Hotspot Radius="200" XYZ="59.66056,-2.5,-92.66923" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Wandil" Id="3038" Weight="1" />
-			<TargetMob Name="Psycheflayer " Id="1689" Weight="2" />			
+			<TargetMob Id="3038" Weight="1" />
+			<TargetMob Id="1689" Weight="2" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="SecondBoss">
@@ -107,7 +110,7 @@
 			<Hotspot Radius="200" XYZ="-105.7092,10.49999,-119.6159" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Yeti" Id="3040" Weight="1" />	
+			<TargetMob Id="3040" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="ClearRoom">
@@ -115,9 +118,9 @@
 			<Hotspot Radius="200" XYZ="-57.41408, 28.4, -9.616822" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Snowclops" Id="3032" Weight="1" />
-			<TargetMob Name="Hrimthurs" Id="3031" Weight="1" />
-			<TargetMob Name="Spriggan Tumbler" Id="3037" Weight="1" />			
+			<TargetMob Id="3032" Weight="1" />
+			<TargetMob Id="3031" Weight="1" />
+			<TargetMob Id="3037" Weight="1" />
         </TargetMobs>
 	</GrindArea>	
 	<GrindArea name="FinalBoss">
@@ -125,7 +128,7 @@
 			<Hotspot Radius="200" XYZ="5.630803,40.06769,66.31503" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Fenrir" Id="3044" Weight="1" />	
+			<TargetMob Id="3044" Weight="1" />
         </TargetMobs>
 	</GrindArea>	
   </GrindAreas>

@@ -192,8 +192,7 @@
         <TalkTo NpcId="1009376" XYZ="730.7391, 15.42845, -56.16852" QuestId="67010" StepId="3" />
       </If>
       <If Condition="GetQuestStep(67010) == 4">
-        <LoadPFWPFDungeon EquipGear="True" ProfileName="Syrcus Tower" QueueType="0" />
-        <UserDialog QuestId="67010" StepId="4" IsBotContinueAllowed="False" DialogText="Please manually complete the 24 player raid 'Syrcus Tower.'" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Syrcus Tower manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(67010) == 5">
         <WaitWhile condition="GetQuestStep(67010) == 5" />

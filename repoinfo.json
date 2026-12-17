@@ -1,7 +1,7 @@
 {
   "Name": "RebornProfiles",
-  "Url": "https://github.com/domesticwarlord86/RebornProfiles.git",
-  "Branch": "master",
+  "Url": "https://github.com/DomesticWarlord/RebornProfiles.git",
+  "Branch": "main",
   "CloneIfNotExist": true,
   "IsPrivate": false,
   "RepoType": "Profile",

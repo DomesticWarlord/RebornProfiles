@@ -47,85 +47,85 @@
 			<If condition="ItemCount(36242) &lt; &GajaHide;">	<!-- Gaja Hide -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36242) &lt; &GajaHide;">
 					<GetTo ZoneId="957" XYZ="218.6465, 4.763732, 658.8082"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037635" ItemId="36242" Count="5"  XYZ="218.6465, 4.763732, 658.8082"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037635" ItemId="36242" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36245) &lt; &KumbhiraSkin;">	<!-- Kumbhira Skin -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36245) &lt; &KumbhiraSkin;">
 					<GetTo ZoneId="957" XYZ="218.6465, 4.763732, 658.8082"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037635" ItemId="36245" Count="5"  XYZ="218.6465, 4.763732, 658.8082"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037635" ItemId="36245" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36243) &lt; &LuncheonToadSkin;">	<!-- Luncheon Toad Skin -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36243) &lt; &LuncheonToadSkin;">
 					<GetTo ZoneId="956" XYZ="423.5447, 166.2835, -424.0025"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037484" ItemId="36243" Count="5"  XYZ="423.5447, 166.2835, -424.0025"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037484" ItemId="36243" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36261) &lt; &BerkananSap;">	<!-- Berkanan Sap -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36261) &lt; &BerkananSap;">
 					<GetTo ZoneId="956" XYZ="423.5447, 166.2835, -424.0025"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037484" ItemId="36261" Count="5"  XYZ="423.5447, 166.2835, -424.0025"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037484" ItemId="36261" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36203) &lt; &AlmastyFur;">	<!-- Almasty Fur -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36203) &lt; &AlmastyFur;">
 					<GetTo ZoneId="958" XYZ="-426.8712, 22.27852, 430.106"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36203" Count="5"  XYZ="-426.8712, 22.27852, 430.106"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36203" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36244) &lt; &SaigaHide;">	<!-- Saiga Hide -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36244) &lt; &SaigaHide;">
 					<GetTo ZoneId="958" XYZ="-426.8712, 22.27852, 430.106"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36244" Count="5"  XYZ="-426.8712, 22.27852, 430.106"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037724" ItemId="36244" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36257) &lt; &MousseFlesh;">	<!-- Mousse Flesh -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36257) &lt; &MousseFlesh;">
 					<GetTo ZoneId="959" XYZ="19.63837, -132.9464, -460.7767"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037793" ItemId="36257" Count="5"  XYZ="19.63837, -132.9464, -460.7767"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037793" ItemId="36257" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36258) &lt; &LunatenderBlossom;">	<!-- Lunatender Blossom -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36258) &lt; &LunatenderBlossom;">
 					<GetTo ZoneId="959" XYZ="19.63837, -132.9464, -460.7767"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037793" ItemId="36258" Count="5"  XYZ="19.63837, -132.9464, -460.7767"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037793" ItemId="36258" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36260) &lt; &PetaloudaScales;">	<!-- Petalouda Scales -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36260) &lt; &PetaloudaScales;">
 					<GetTo ZoneId="961" XYZ="146.8375, 10.38586, 100.7247"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037909" ItemId="36260" Count="5"  XYZ="146.8375, 10.38586, 100.7247"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037909" ItemId="36260" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(36246) &lt; &OphiotaurosHide;">	<!-- Ophiotauros Hide -->
 				<While Condition="ItemCount(26807) &gt; 9 and ItemCount(36246) &lt; &OphiotaurosHide;">
 					<GetTo ZoneId="961" XYZ="146.8375, 10.38586, 100.7247"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1037909" ItemId="36246" Count="5"  XYZ="146.8375, 10.38586, 100.7247"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1037909" ItemId="36246" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(27773) &lt; &VampireCupVine;">	<!-- Vampire Cup Vine -->
 				<While Condition="ItemCount(26807) &gt; 4 and ItemCount(27773) &lt; &VampireCupVine;">
 					<GetTo ZoneId="817" XYZ="323.0792, 33.76286, -162.0356"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1027709" ItemId="27773" Count="5"  XYZ="323.0792, 33.76286, -162.0356"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1027709" ItemId="27773" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(27774) &lt; &VampireVineSap;">	<!-- Vampire Vine Sap -->
 				<While Condition="ItemCount(26807) &gt; 4 and ItemCount(27774) &lt; &VampireVineSap;">
 					<GetTo ZoneId="817" XYZ="323.0792, 33.76286, -162.0356"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1027709" ItemId="27774" Count="5"  XYZ="323.0792, 33.76286, -162.0356"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1027709" ItemId="27774" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(27736) &lt; &SeaSwallowSkin;">	<!-- Sea Swallow Skin -->
 				<While Condition="ItemCount(26807) &gt; 4 and ItemCount(27736) &lt; &SeaSwallowSkin;">
 					<GetTo ZoneId="818" XYZ="586.6024, 348.98, -173.6324"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1027766" ItemId="27736" Count="5"  XYZ="586.6024, 348.98, -173.6324"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1027766" ItemId="27736" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(27799) &lt; &CubusFlesh;">	<!-- Cubus Flesh -->
 				<While Condition="ItemCount(26807) &gt; 4 and ItemCount(27799) &lt; &CubusFlesh;">
 					<GetTo ZoneId="818" XYZ="586.6024, 348.98, -173.6324"/>
-					<BuyShopExchangeCurrency Dialog="True" NpcId="1027766" ItemId="27799" Count="5"  XYZ="586.6024, 348.98, -173.6324"/>
+					<BuyShopExchangeCurrency Dialog="True" NpcId="1027766" ItemId="27799" Count="5"/>
 				</While>
 			</If>
 			<If condition="ItemCount(26807) &gt; 9">

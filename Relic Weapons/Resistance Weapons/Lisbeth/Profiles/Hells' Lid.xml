@@ -29,7 +29,7 @@
 		<WaitTimer WaitTime="5" />
 		<LLJoinDuty DutyId="284" Undersized="False"/>
 	</If>
-	<While condition="DutyManager.InInstance and not IsDutyEnded()">
+	<While condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())">
 			<!-- Arrive at Demonsgate 0/1 -->
 			<If Condition="not GetInstanceTodo(0) == 1">
 				<Log Message="Arrive at Demonsgate" />
@@ -142,10 +142,13 @@
 			</If>
 			
 			<!-- Duty Has Ended, leaving -->
-			<While condition="IsDutyEnded() and DutyManager.InInstance">
+			<While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
 				<Log Message="Duty has ended, leaving..." />
 				<WaitTimer WaitTime="5" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>			
 		</While>	
 	</While>

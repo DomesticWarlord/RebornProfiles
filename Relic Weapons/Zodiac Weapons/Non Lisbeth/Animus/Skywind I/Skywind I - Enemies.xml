@@ -107,7 +107,7 @@
 		<!-- Kill Task 3 -->	
 		<GrindArea name="Eques">
 			<Hotspots>
-				<HotSpots Radius="500" Xyz="-463.8192, -8.046604, -456.6935" />
+				<HotSpot Radius="500" Xyz="-463.8192, -8.046604, -456.6935" />
 			</Hotspots>
 			<TargetMobs>
 				<TargetMob id="1811"  /> 

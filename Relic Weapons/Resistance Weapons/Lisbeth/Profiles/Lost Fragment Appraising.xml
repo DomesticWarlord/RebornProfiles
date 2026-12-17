@@ -9,7 +9,7 @@
   <Order>
   
 	<If Condition="IsOnMap(920)">
-		<MoveTo ZoneId="628" XYZ="-181.9944,5,859.2813" />
+		<MoveTo XYZ="-181.9944,5,859.2813" />
 		<RunCode name="AppraiseFragments"/>		
 	</If>
 	

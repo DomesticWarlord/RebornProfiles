@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
 Author: Angles24, Manta
 -->
@@ -15,88 +15,119 @@ Author: Angles24, Manta
 
       <!-- Best Delivered Cold -->
       <If Condition="IsQuestCompleted(69929) and not IsQuestCompleted(69752)">
-        <LLToast message="Working on quest 'Best Delivered Cold' to unlock Garlemald Aether Currents" />
+        <!-- Match the quest and zone names shown in the client's journal and map. -->
+        <If Condition="IsGlobalClient() and IsJapaneseClient()">
+          <LLToast message="「ガレマルド」の風脈を解放するため、クエスト「補給隊員と護衛旅」を進行中です。" />
+        </If>
+        <If Condition="IsGlobalClient() and IsFrenchClient()">
+          <LLToast message="Quête « De l'aide » en cours pour débloquer les vents éthérés dans la zone « Garlemald »." />
+        </If>
+        <If Condition="IsGlobalClient() and IsGermanClient()">
+          <LLToast message="Quest „Zusammen laufen“ läuft, um die Ätherquellen im Gebiet „Garlemald“ freizuschalten." />
+        </If>
+        <If Condition="IsChineseClient() and not IsTCClient()">
+          <LLToast message="正在进行任务「补给队员与护卫之旅」，以解锁「加雷马」的风脉泉。" />
+        </If>
+        <If Condition="IsTCClient()">
+          <LLToast message="正在進行任務「補給隊員與護衛之旅」，以解鎖「加雷馬」的風脈泉。" />
+        </If>
+        <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+          <LLToast message="‘Garlemald’의 풍맥을 개방하기 위해 ‘Best Delivered Cold’ 퀘스트를 진행 중입니다." />
+        </If>
+        <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+          <LLToast message="Working on quest 'Best Delivered Cold' to unlock Garlemald Aether Currents" />
+        </If>
         <If Condition="not HasQuest(69752)">
-          <GetTo ZoneId="958" XYZ="-432.7057, 22.1709, 461.7393" />
+          <GetTo ZoneId="958" XYZ="-432.7057, 22.1709, 461.7393"/>
           <If Condition="IsQuestAcceptQualified(69752)">
-            <PickupQuest QuestId="69752" NpcId="1040898" />
+            <PickupQuest QuestId="69752" NpcId="1040898"/>
           </If>
         </If>
         <If Condition="GetQuestStep(69752) == 1">
-          <GetTo ZoneId="958" XYZ="-234.2207, 22.20663, 443.829" />
-          <TalkTo NpcId="1040899" XYZ="-233.4478, 22.17031, 443.717" QuestId="69752" StepId="1" />
+          <GetTo ZoneId="958" XYZ="-234.2207, 22.20663, 443.829"/>
+          <TalkTo NpcId="1040899" XYZ="-233.4478, 22.17031, 443.717" QuestId="69752" StepId="1"/>
         </If>
         <If Condition="GetQuestStep(69752) == 2">
+          <!-- Mounted ground travel hides the accompanying officer. Walk so she stays available at the arrival trigger. -->
           <BotSettings EnableMount="0" />
           <Dismount />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="-175.2147, 6.432508, 452.7315" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="-111.4378, -4.181158, 455.8725" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="-46.31509, -12.25775, 461.884" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="20.97305, -17.84885, 475.6519" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="87.07187, -18.26883, 502.8705" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="144.5514, -18.53606, 534.6923" />
-          <WaitTimer WaitTime="3" />
-          <MoveTo XYZ="156.6338, -19.72869, 563.5786" />
+          <While Condition="GetQuestStep(69752) == 2">
+            <!-- Parting ways leaves 1040899 visible at the original start. Reacquire her there before traveling when she is stationary or missing. -->
+            <If Condition="not IsOnMap(958) or not (ObjectExistsWithId(1040899) and GameObjectManager.GetObjectByNPCId(1040899).IsVisible) or GameObjectManager.GetObjectByNPCId(1040899).Location.Distance(Vector3(-233.4478, 22.17031, 443.717)) &lt; 1">
+              <GetTo ZoneId="958" Fly="False" XYZ="-234.2207, 22.20663, 443.829" />
+              <TalkTo NpcId="1040899" XYZ="-233.4478, 22.17031, 443.717" QuestId="69752" StepId="2" />
+            </If>
+            <!-- The intermediate interest points are optional dialogue. Use ground travel to the required arrival range 9013795. -->
+            <If Condition="GetQuestStep(69752) == 2 and ObjectExistsWithId(1040899) and GameObjectManager.GetObjectByNPCId(1040899).IsVisible">
+              <GetTo ZoneId="958" Fly="False" XYZ="156.6338, -19.72869, 563.5786" />
+              <If Condition="GetQuestStep(69752) == 2 and ObjectExistsWithId(1040899) and GameObjectManager.GetObjectByNPCId(1040899).IsVisible and GameObjectManager.GetObjectByNPCId(1040899).Location.Distance(Core.Me.Location) &lt; 8">
+                <Dismount />
+                <TalkTo NpcId="1040899" XYZ="156.6338, -19.72869, 563.5786" QuestId="69752" StepId="2" />
+              </If>
+            </If>
+            <If Condition="GetQuestStep(69752) == 2">
+              <WaitTimer WaitTime="2" />
+            </If>
+          </While>
           <BotSettings EnableMount="1" />
-          <TalkTo NpcId="1040899" XYZ="156.6338, -19.72869, 563.5786" QuestId="69752" StepId="2" />
         </If>
         <If Condition="GetQuestStep(69752) == 255">
-          <GetTo ZoneId="958" XYZ="135.0165, -13.28034, 649.3398" />
-          <TurnIn QuestId="69752" NpcId="1041122" XYZ="134.844, -13.28632, 649.8054" />
+          <GetTo ZoneId="958" XYZ="135.0165, -13.28034, 649.3398"/>
+          <TurnIn QuestId="69752" NpcId="1041122" XYZ="134.844, -13.28632, 649.8054"/>
         </If>
       </If>
-
 
       <!--  Children Are Our Future -->
       <If Condition="IsQuestCompleted(69929) and not IsQuestCompleted(69768)">
-        <LLToast message="Working on quest 'Children Are Our Future' to unlock Garlemald Aether Currents" />
+        <!-- Match the quest and zone names shown in the client's journal and map. -->
+        <If Condition="IsGlobalClient() and IsJapaneseClient()">
+          <LLToast message="「ガレマルド」の風脈を解放するため、クエスト「子に語る希望」を進行中です。" />
+        </If>
+        <If Condition="IsGlobalClient() and IsFrenchClient()">
+          <LLToast message="Quête « Tu peux toujours courir ! » en cours pour débloquer les vents éthérés dans la zone « Garlemald »." />
+        </If>
+        <If Condition="IsGlobalClient() and IsGermanClient()">
+          <LLToast message="Quest „Junge, komm bald wieder“ läuft, um die Ätherquellen im Gebiet „Garlemald“ freizuschalten." />
+        </If>
+        <If Condition="IsChineseClient() and not IsTCClient()">
+          <LLToast message="正在进行任务「向孩子传达的希望」，以解锁「加雷马」的风脉泉。" />
+        </If>
+        <If Condition="IsTCClient()">
+          <LLToast message="正在進行任務「向孩子傳達的希望」，以解鎖「加雷馬」的風脈泉。" />
+        </If>
+        <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+          <LLToast message="‘Garlemald’의 풍맥을 개방하기 위해 ‘Children Are Our Future’ 퀘스트를 진행 중입니다." />
+        </If>
+        <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+          <LLToast message="Working on quest 'Children Are Our Future' to unlock Garlemald Aether Currents" />
+        </If>
         <If Condition="not HasQuest(69768)">
-          <GetTo ZoneId="958" XYZ="497.5773, 10.88766, -417.5886" />
+          <GetTo ZoneId="958" XYZ="497.5773, 10.88766, -417.5886"/>
           <If Condition="IsQuestAcceptQualified(69768)">
-            <PickupQuest QuestId="69768" NpcId="1040633" />
+            <PickupQuest QuestId="69768" NpcId="1040633"/>
           </If>
         </If>
         <If Condition="GetQuestStep(69768) == 1">
-          <GetTo ZoneId="958" XYZ="190.3089, 10.5, -630.0629" />
-          <TalkTo NpcId="1040634" XYZ="190.2646, 10.5, -630.2129" QuestId="69768" StepId="1" />
+          <GetTo ZoneId="958" XYZ="190.3089, 10.5, -630.0629"/>
+          <TalkTo NpcId="1040634" XYZ="190.2646, 10.5, -630.2129" QuestId="69768" StepId="1"/>
         </If>
         <If Condition="GetQuestStep(69768) == 2">
-          <GetTo ZoneId="958" XYZ="189.5133, 10.5, -668.4159" />
-          <TalkTo NpcId="2012377" XYZ="189.105, 10.48285, -668.9708" QuestId="69768" StepId="2" />
-          <WaitTimer WaitTime="5" />
-          <MoveTo XYZ="129.0151, 10.5, -677.1762" Distance="0.5" />
-          <WaitTimer WaitTime="20" />
-          <MoveTo XYZ="87.3292, 10.8, -647.3636" Distance="0.5" />
-          <WaitTimer WaitTime="20" />
-          <MoveTo XYZ="68.37976, 10.8, -628.6994" Distance="0.5" />
-          <WaitTimer WaitTime="50" />
-          <MoveTo XYZ="57.54534, 10.95075, -617.0526" Distance="0.5" />
-          <WaitTimer WaitTime="50" />
-          <GetTo ZoneId="958" XYZ="21.28329, 10.5, -588.5233" />
-          <WaitTimer WaitTime="2" />
-          <TalkTo NpcId="1040636" XYZ="21.74402, 10.5, -589.3187" QuestId="69768" StepId="2" />
+          <UserDialog QuestId="69768" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the stealth objective for Children Are Our Future manually, then restart this profile." />
         </If>
         <If Condition="GetQuestStep(69768) == 3">
-          <GetTo ZoneId="958" XYZ="-17.26477, 10.5, -532.194" />
-          <TalkTo NpcId="1040637" XYZ="-16.52557, 10.5, -532.1584" QuestId="69768" StepId="3" />
-          <WaitWhile Condition="not GetQuestStep(69768) == 4" />
+          <GetTo ZoneId="958" XYZ="-17.26477, 10.5, -532.194"/>
+          <TalkTo NpcId="1040637" XYZ="-16.52557, 10.5, -532.1584" QuestId="69768" StepId="3"/>
+          <WaitWhile Condition="not GetQuestStep(69768) == 4"/>
         </If>
         <If Condition="GetQuestStep(69768) == 4">
-          <GetTo ZoneId="958" XYZ="-18.08492, 10.5, -529.2372" />
-          <TalkTo NpcId="1040637" SelectStringOverride="0" XYZ="-16.52557, 10.5, -532.1584" QuestId="69768" StepId="4" />
+          <GetTo ZoneId="958" XYZ="-18.08492, 10.5, -529.2372"/>
+          <TalkTo NpcId="1040637" SelectStringOverride="0" XYZ="-16.52557, 10.5, -532.1584" QuestId="69768" StepId="4"/>
         </If>
         <If Condition="GetQuestStep(69768) == 255">
-          <GetTo ZoneId="958" XYZ="497.5773, 10.88766, -417.5886" />
-          <TurnIn QuestId="69768" NpcId="1040633" XYZ="497.5773, 10.88766, -417.5886" />
+          <GetTo ZoneId="958" XYZ="497.5773, 10.88766, -417.5886"/>
+          <TurnIn QuestId="69768" NpcId="1040633" XYZ="497.5773, 10.88766, -417.5886"/>
         </If>
       </If>
-
 
       <!-- In Pursuit of Power -->
       <If Condition="IsQuestCompleted(69929) and not IsQuestCompleted(70034)">
@@ -133,7 +164,6 @@ Author: Angles24, Manta
           <BotSettings EnableMount="1" />
         </If>
       </If>
-
 
       <!-- Stranded at the Station -->
       <If Condition="IsQuestCompleted(69929) and not IsQuestCompleted(70038)">
@@ -185,7 +215,6 @@ Author: Angles24, Manta
       <LogMessage Message="Going to unlock Mare Lamentorum Flying." />
       <LLToast message="Going to unlock Mare Lamentorum Flying." />
 
-
       <!-- Alluring Allag -->
       <If Condition="IsQuestCompleted(69942) and not IsQuestCompleted(69789)">
         <LLToast message="Working on quest 'Alluring Allag' to unlock Mare Lamentorum Aether Currents" />
@@ -232,7 +261,6 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- Name That Way -->
       <If Condition="IsQuestCompleted(69943) and not IsQuestCompleted(70052)">
         <LLToast message="Working on quest 'Name That Way' to unlock Mare Lamentorum Aether Currents" />
@@ -263,7 +291,6 @@ Author: Angles24, Manta
           <TurnIn QuestId="70052" NpcId="1041556" XYZ="113.1456, -133.0735, -465.1713" />
         </If>
       </If>
-
 
       <!-- Carrots: It's What's for Dinner -->
       <If Condition="IsQuestCompleted(69943) and not IsQuestCompleted(69777)">
@@ -341,7 +368,6 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- True Carrot Crimes -->
       <If Condition="IsQuestCompleted(69943) and not IsQuestCompleted(69776)">
         <LLToast message="Working on quest 'True Carrot Crimes' to unlock Mare Lamentorum Aether Currents" />
@@ -371,7 +397,6 @@ Author: Angles24, Manta
         <UseObject NpcId="2012010" XYZ="42.5905, 124.015, -167.03" Condition="not IsAetherCurrentCompleted(959, 8)" />
       </If>
 
-
       <If Condition="not IsAetherCurrentCompleted(959, 7)">
         <GetTo ZoneId="959" XYZ="-450.3835, -168, -621.6236" />
         <BotSettings EnableMount="0" />
@@ -387,7 +412,6 @@ Author: Angles24, Manta
         <BotSettings EnableMount="1" />
       </If>
 
-
       <If Condition="not IsAetherCurrentCompleted(959, 6)">
         <GetTo ZoneId="959" XYZ="302.1018, -144, -557.6024" />
         <BotSettings EnableMount="0" />
@@ -398,7 +422,6 @@ Author: Angles24, Manta
         <LLClimbHill Distance="2.5" Start="316.401, -154.978, -595.519" End="340.8135, -168, -607.7444" />
         <BotSettings EnableMount="1" />
       </If>
-
 
       <If Condition="not IsAetherCurrentCompleted(959, 5)">
         <GetTo ZoneId="959" XYZ="29.1046, -47.739, -550.408" />
@@ -415,7 +438,6 @@ Author: Angles24, Manta
 
       <LogMessage Message="Going to unlock Thavnair Flying." />
       <LLToast message="Going to unlock Thavnair Flying." />
-
 
       <!-- Alchemist or Dancer -->
       <If Condition="IsQuestCompleted(69952) and not IsQuestCompleted(69739)">
@@ -451,7 +473,6 @@ Author: Angles24, Manta
           <TurnIn QuestId="69739" NpcId="1037670" XYZ="-508.8426, -3.710991E-05, -20.76758" />
         </If>
       </If>
-
 
       <!-- In Agama's Footsteps -->
       <If Condition="IsQuestCompleted(69952) and not IsQuestCompleted(69793)">
@@ -496,7 +517,6 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- Radiant Patrol -->
       <If Condition="not IsQuestCompleted(69795)">
         <LLToast message="Working on quest 'Radiant Patrol' to unlock Thavnair Aether Currents" />
@@ -532,47 +552,41 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- Steppe Child -->
-      <If Condition="IsQuestCompleted(69952) and not IsQuestCompleted(70025)">
-        <LLToast message="Working on quest 'Steppe Child' to unlock Thavnair Aether Currents" />
-        <If Condition="not HasQuest(70025)">
-          <GetTo ZoneId="957" XYZ="202.4384, 1.769939, 726.8918" />
-          <If Condition="IsQuestAcceptQualified(70025)">
-            <PickupQuest QuestId="70025" NpcId="1041331" />
-            <LLSmallTalk />
+      <If Condition="IsQuestCompleted(69906) and not IsQuestCompleted(70025)">
+            <If condition="not HasQuest(70025)">
+      <!-- GetTo requires ZoneId/XYZ; preserve destination coordinates and omit unsupported subzones. See GetTo-migration-2026-10-14.md for zone evidence. -->
+              <GetTo ZoneId="957" XYZ="201.8331, 1.769939, 725.705" />
+              <If Condition="IsQuestAcceptQualified(70025)">
+                <PickupQuest QuestId="70025" NpcId="1041331" />
+              </If>
+            </If>
+            <If Condition="GetQuestStep(70025) == 1">
+              <GetTo ZoneId="957" XYZ="191.521, 14.11859, 492.4968" />
+              <TalkTo NpcId="1041333" XYZ="190.6919, 14.11859, 489.4635" QuestId="70025" StepId="1" />
+            </If>
+            <If Condition="GetQuestStep(70025) == 2">
+              <GetTo ZoneId="957" XYZ="125.4784, 16.49497, 539.5084" />
+              <TalkTo NpcId="1041334" XYZ="123.125, 16.52279, 537.8042" QuestId="70025" StepId="2" />
+            </If>
+            <If Condition="GetQuestStep(70025) == 3">
+              <GetTo ZoneId="957" XYZ="166.538, 41.49747, 410.0825" />
+              <Dismount/>
+              <WaitWhile condition="GetQuestStep(70025) == 3" />
+            </If>
+            <If Condition="GetQuestStep(70025) == 4">
+              <GetTo ZoneId="957" XYZ="167.4613, 41.62528, 410.0955" />
+              <TalkTo NpcId="1041338" XYZ="167.1626, 41.61481, 409.5369" QuestId="70025" StepId="4" />
+            </If>
+            <If Condition="GetQuestStep(70025) == 5">
+              <GetTo ZoneId="957" XYZ="126.0098, 17.27524, 535.975" />
+              <TalkTo NpcId="1041334" XYZ="123.125, 16.52279, 537.8042" QuestId="70025" StepId="5" />
+            </If>
+            <If Condition="GetQuestStep(70025) == 255">
+              <GetTo ZoneId="957" XYZ="189.6869, 15.13671, 513.1949" />
+              <TurnIn QuestId="70025" NpcId="1041332" XYZ="194.6898, 14.1186, 485.9845" />
+            </If>
           </If>
-        </If>
-        <If Condition="GetQuestStep(70025) == 1">
-          <GetTo ZoneId="957" XYZ="191.545, 14.11859, 490.847" />
-          <TalkTo NpcId="1041333" XYZ="190.6919, 14.11859, 489.4635" QuestId="70025" StepId="1" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 2">
-          <GetTo ZoneId="957" XYZ="124.4656, 16.76197, 537.5046" />
-          <TalkTo NpcId="1041334" XYZ="123.125, 16.52279, 537.8042" QuestId="70025" StepId="2" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 2">
-          <GetTo ZoneId="957" XYZ="166.8809, 41.56153, 409.7892" />
-          <TalkTo NpcId="1041338" XYZ="167.1626, 41.61481, 409.5369" QuestId="70025" StepId="2" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 3">
-          <GetTo ZoneId="957" XYZ="166.8462, 41.55914, 409.7457" />
-          <WaitWhile Condition="not GetQuestStep(70025) == 4" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 4">
-          <GetTo ZoneId="957" XYZ="166.6691, 41.55793, 409.3247" />
-          <TalkTo NpcId="1041338" XYZ="167.1626, 41.61481, 409.5369" QuestId="70025" StepId="4" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 5">
-          <GetTo ZoneId="957" XYZ="123.7382, 16.77437, 536.9589" />
-          <TalkTo NpcId="1041334" XYZ="123.125, 16.52279, 537.8042" QuestId="70025" StepId="5" />
-        </If>
-        <If Condition="GetQuestStep(70025) == 255">
-          <GetTo ZoneId="957" XYZ="194.0885, 14.1186, 487.1321" />
-          <TurnIn QuestId="70025" NpcId="1041332" XYZ="194.6898, 14.1186, 485.9845" />
-          <LLSmallTalk />
-        </If>
-      </If>
 
       <!-- Clickable currents -->
 
@@ -605,7 +619,6 @@ Author: Angles24, Manta
 
       <LogMessage Message="Going to unlock Elpis Flying." />
       <LLToast message="Going to unlock Elpis Flying." />
-
 
       <!-- Touring Anagnorisis, Part I -->
       <If Condition="IsQuestCompleted(69973) and not IsQuestCompleted(70043)">
@@ -648,50 +661,54 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- You and the Ailouros -->
-      <If Condition="IsQuestCompleted(69973) and not IsQuestCompleted(69824)">
-        <LLToast message="Working on quest 'You and the Ailouros' to unlock Elpis Aether Currents" />
+      <If Condition="IsQuestCompleted(69963) and not IsQuestCompleted(69824)">
+        <!-- Match the quest and zone names shown in the client's journal and map. -->
+        <If Condition="IsGlobalClient() and IsJapaneseClient()">
+          <LLToast message="「エルピス」の風脈を解放するため、クエスト「羽ばたけ、アイルーロス」を進行中です。" />
+        </If>
+        <If Condition="IsGlobalClient() and IsFrenchClient()">
+          <LLToast message="Quête « Patrouille anti-chamailleries » en cours pour débloquer les vents éthérés dans la zone « Elpis »." />
+        </If>
+        <If Condition="IsGlobalClient() and IsGermanClient()">
+          <LLToast message="Quest „Ein Kätzchen mit dem 6. Sinn“ läuft, um die Ätherquellen im Gebiet „Elpis“ freizuschalten." />
+        </If>
+        <If Condition="IsChineseClient() and not IsTCClient()">
+          <LLToast message="正在进行任务「飞翔吧迅尾兽」，以解锁「厄尔庇斯」的风脉泉。" />
+        </If>
+        <If Condition="IsTCClient()">
+          <LLToast message="正在進行任務「飛翔吧迅尾獸」，以解鎖「厄爾庇斯」的風脈泉。" />
+        </If>
+        <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+          <LLToast message="‘Elpis’의 풍맥을 개방하기 위해 ‘You and the Ailouros’ 퀘스트를 진행 중입니다." />
+        </If>
+        <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+          <LLToast message="Working on quest 'You and the Ailouros' to unlock Elpis Aether Currents" />
+        </If>
         <If Condition="not HasQuest(69824)">
-          <GetTo ZoneId="961" XYZ="-613.4554, -22.39482, 511.2069" />
+          <GetTo ZoneId="961" XYZ="-613.4554, -22.39482, 511.2069"/>
           <If Condition="IsQuestAcceptQualified(69824)">
-            <PickupQuest QuestId="69824" NpcId="1037969" />
-            <LLSmallTalk />
+            <PickupQuest QuestId="69824" NpcId="1037969"/>
+            <LLSmallTalk/>
           </If>
         </If>
-        <While Condition="GetQuestStep(69824) == 1">
-          <GetTo ZoneId="961" XYZ="-614.5603, -22.39482, 510.7697" />
-          <TalkTo InteractDistance="0.5" NpcId="1041141" XYZ="-614.313, -22.39482, 509.7277" UseTimes="1" BlacklistAfter="True" />
-          <WaitTimer WaitTime="2" />
-          <MoveTo XYZ="-654.0692, -22.39482, 501.2624" Distance="0.5" />
-          <WaitTimer WaitTime="2" />
-          <MoveTo XYZ="-684.5287, -25.72213, 445.0641" Distance="0.5" />
-          <WaitTimer WaitTime="2" />
-          <MoveTo XYZ="-735.5807, -25.99029, 486.281" Distance="0.5" />
-          <WaitTimer WaitTime="2" />
-          <GetTo ZoneId="961" XYZ="-819.6994, -38.65795, 506.4315" />
-          <WaitTimer WaitTime="2" />
-          <If Condition="ObjectExistsWithId(1041141) and GameObjectManager.GetObjectByNPCId(1041141).IsTargetable">
-            <TalkTo InteractDistance="0.5" NpcId="1041141" XYZ="-819.6994, -38.65795, 506.4315" QuestId="69824" StepId="1" />
-            <LLSmallTalk />
-            <WaitTimer WaitTime="2" />
-          </If>
-        </While>
+        <If Condition="GetQuestStep(69824) == 1">
+          <UserDialog QuestId="69824" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the follow objective for You and the Ailouros manually, then restart this profile." />
+        </If>
         <If Condition="GetQuestStep(69824) == 2">
-          <GetTo ZoneId="961" XYZ="-836.1776, -39.54974, 518.0913" />
-          <WaitWhile Condition="not GetQuestStep(69824) == 3" />
+          <GetTo ZoneId="961" XYZ="-836.1776, -39.54974, 518.0913"/>
+          <WaitWhile Condition="not GetQuestStep(69824) == 3"/>
         </If>
         <If Condition="GetQuestStep(69824) == 3">
-          <GetTo ZoneId="961" XYZ="-821.2098, -38.7635, 506.9723" />
-          <TalkTo NpcId="1041137" XYZ="-819.6994, -38.65795, 506.4315" QuestId="69824" StepId="3" />
+          <GetTo ZoneId="961" XYZ="-821.2098, -38.7635, 506.9723"/>
+          <TalkTo NpcId="1041137" XYZ="-819.6994, -38.65795, 506.4315" QuestId="69824" StepId="3"/>
         </If>
         <If Condition="GetQuestStep(69824) == 255">
-          <GetTo ZoneId="961" XYZ="-612.846, -22.39482, 510.5675" />
-          <TurnIn QuestId="69824" NpcId="1037969" XYZ="-611.902, -22.39482, 510.4294" />
-          <LLSmallTalk />
+          <GetTo ZoneId="961" XYZ="-612.846, -22.39482, 510.5675"/>
+          <TurnIn QuestId="69824" NpcId="1037969" XYZ="-611.902, -22.39482, 510.4294"/>
+          <LLSmallTalk/>
         </If>
       </If>
-
 
       <!-- An Expected Guest -->
       <If Condition="IsQuestCompleted(69973) and not IsQuestCompleted(70047)">
@@ -718,44 +735,68 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- The Perks of Being a Lost Flower  -->
-      <If Condition="IsQuestCompleted(69973) and not IsQuestCompleted(69849)">
-        <LLToast message="Working on quest 'The Perks of Being a Lost Flower' to unlock Elpis Aether Currents" />
+      <If Condition="IsQuestCompleted(69969) and not IsQuestCompleted(69849)">
+        <!-- Match the quest and zone names shown in the client's journal and map. -->
+        <If Condition="IsGlobalClient() and IsJapaneseClient()">
+          <LLToast message="「エルピス」の風脈を解放するため、クエスト「アカデミア院生の頼まれごと」を進行中です。" />
+        </If>
+        <If Condition="IsGlobalClient() and IsFrenchClient()">
+          <LLToast message="Quête « Discrètes indiscrétions » en cours pour débloquer les vents éthérés dans la zone « Elpis »." />
+        </If>
+        <If Condition="IsGlobalClient() and IsGermanClient()">
+          <LLToast message="Quest „Keine Peilung“ läuft, um die Ätherquellen im Gebiet „Elpis“ freizuschalten." />
+        </If>
+        <If Condition="IsChineseClient() and not IsTCClient()">
+          <LLToast message="正在进行任务「学院研究生的委托」，以解锁「厄尔庇斯」的风脉泉。" />
+        </If>
+        <If Condition="IsTCClient()">
+          <LLToast message="正在進行任務「學院研究生的委託」，以解鎖「厄爾庇斯」的風脈泉。" />
+        </If>
+        <If Condition="LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea">
+          <LLToast message="‘Elpis’의 풍맥을 개방하기 위해 ‘The Perks of Being a Lost Flower’ 퀘스트를 진행 중입니다." />
+        </If>
+        <If Condition="not ((IsGlobalClient() and IsJapaneseClient()) or (IsGlobalClient() and IsFrenchClient()) or (IsGlobalClient() and IsGermanClient()) or (IsChineseClient() and not IsTCClient()) or (IsTCClient()) or (LlamaLibrary.Memory.OffsetManager.ActiveRegion == LlamaLibrary.ClientRegion.Korea))">
+          <LLToast message="Working on quest 'The Perks of Being a Lost Flower' to unlock Elpis Aether Currents" />
+        </If>
         <If Condition="not HasQuest(69849)">
-          <GetTo ZoneId="961" XYZ="-483.6748, 141.6104, -98.98308" />
+          <GetTo ZoneId="961" XYZ="-483.6748, 141.6104, -98.98308"/>
           <If Condition="IsQuestAcceptQualified(69849)">
-            <PickupQuest QuestId="69849" NpcId="1041847" />
-            <LLSmallTalk />
+            <PickupQuest QuestId="69849" NpcId="1041847"/>
+            <LLSmallTalk/>
           </If>
         </If>
         <If Condition="GetQuestStep(69849) == 1">
-          <GetTo ZoneId="961" XYZ="259.7154, -10.17217, -95.59863" />
-          <TalkTo SelectStringOverride="0" NpcId="1041848" XYZ="258.3505, -10.14066, -95.71985" QuestId="69849" StepId="1" />
+          <GetTo ZoneId="961" XYZ="259.7154, -10.17217, -95.59863"/>
+          <TalkTo SelectStringOverride="0" NpcId="1041848" XYZ="258.3505, -10.14066, -95.71985" QuestId="69849" StepId="1"/>
         </If>
         <If Condition="GetQuestStep(69849) == 2">
+          <!-- Keep the student available for the arrival conversation by preserving the quest's walking route. -->
           <BotSettings EnableMount="0" />
           <Dismount />
-          <MoveTo XYZ="239.4212, -10.20134, -103.5353" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="157.5393, -10.1387, -112.7437" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="85.38768, -9.999712, -100.1428" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="21.70884, -10.25902, -72.21748" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="-34.05669, -10.35594, -28.70088" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="-105.4233, -11.83363, 19.42426" Distance="0.5" />
-          <WaitTimer WaitTime="1" />
-          <MoveTo XYZ="-176.1846, 12.13739, 7.393556 " Distance="0.5" />
-          <TalkTo NpcId="1041848" XYZ="-174.6134, 12.11427, 5.885252" QuestId="69849" StepId="2" />
+          <While Condition="GetQuestStep(69849) == 2">
+            <!-- A separated student returns to her original placement 9031223 and must be recruited there again. -->
+            <If Condition="not IsOnMap(961) or not (ObjectExistsWithId(1041848) and GameObjectManager.GetObjectByNPCId(1041848).IsVisible) or GameObjectManager.GetObjectByNPCId(1041848).Location.Distance(Vector3(258.3505, -10.14066, -95.71985)) &lt; 1">
+              <GetTo ZoneId="961" Fly="False" XYZ="259.7154, -10.17217, -95.59863" />
+              <TalkTo NpcId="1041848" XYZ="258.3505, -10.14066, -95.71985" QuestId="69849" StepId="2" />
+            </If>
+            <If Condition="GetQuestStep(69849) == 2 and ObjectExistsWithId(1041848) and GameObjectManager.GetObjectByNPCId(1041848).IsVisible">
+              <GetTo ZoneId="961" Fly="False" XYZ="-176.1846, 12.13739, 7.393556" />
+              <!-- The final approach enters range 9031229 on the upper ledge even if GetTo stops a few yalms short. -->
+              <If Condition="GetQuestStep(69849) == 2 and ObjectExistsWithId(1041848) and GameObjectManager.GetObjectByNPCId(1041848).IsVisible and GameObjectManager.GetObjectByNPCId(1041848).Location.Distance(Core.Me.Location) &lt; 8">
+                <TalkTo NpcId="1041848" XYZ="-174.6134, 12.11427, 5.885252" QuestId="69849" StepId="2" />
+              </If>
+            </If>
+            <If Condition="GetQuestStep(69849) == 2">
+              <WaitTimer WaitTime="2" />
+            </If>
+          </While>
           <BotSettings EnableMount="1" />
         </If>
         <If Condition="GetQuestStep(69849) == 255">
-          <GetTo ZoneId="961" XYZ="-483.2541, 141.5188, -99.38105" />
-          <TurnIn QuestId="69849" NpcId="1041847" XYZ="-484.2146, 141.8679, -97.21527" />
-          <LLSmallTalk />
+          <GetTo ZoneId="961" XYZ="-483.2541, 141.5188, -99.38105"/>
+          <TurnIn QuestId="69849" NpcId="1041847" XYZ="-484.2146, 141.8679, -97.21527"/>
+          <LLSmallTalk/>
         </If>
       </If>
 
@@ -772,7 +813,7 @@ Author: Angles24, Manta
       <If Condition="not IsAetherCurrentCompleted(961, 6)">
         <GetTo ZoneId="961" XYZ="-482.1349, 157.9294, -365.1474" />
         <!-- Passage to Ethoseletikos Boreas -->
-        <LLUseObject NpcId="2012536" XYZ="-481.8952, 157.3662, -367.5135" />
+        <LLUseObject NpcId="2012536" />
         <GetTo ZoneId="961" XYZ="-402.921, 327.757, -691.323" />
         <UseObject NpcId="2012025" XYZ="-402.921, 327.757, -691.323" Condition="not IsAetherCurrentCompleted(961, 6)" />
       </If>
@@ -791,7 +832,6 @@ Author: Angles24, Manta
 
       <LogMessage Message="Going to unlock Labyrinthos Flying." />
       <LLToast message="Going to unlock Labyrinthos Flying." />
-
 
       <!-- Gleaner's Wish -->
       <If Condition="IsQuestCompleted(69984) and not IsQuestCompleted(69856)">
@@ -818,7 +858,6 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!-- Let the Good Times Troll -->
       <If Condition="IsQuestCompleted(69984) and not IsQuestCompleted(69865)">
         <LLToast message="Working on quest 'Let the Good Times Troll' to unlock Labyrinthos Aether Currents" />
@@ -842,7 +881,6 @@ Author: Angles24, Manta
           <LLSmallTalk />
         </If>
       </If>
-
 
       <!-- Lost Little Troll -->
       <If Condition="IsQuestCompleted(69984) and not IsQuestCompleted(70016)">
@@ -878,7 +916,6 @@ Author: Angles24, Manta
           <TurnIn QuestId="70016" NpcId="1041670" XYZ="285.2368, 185.6545, -729.6711" />
         </If>
       </If>
-
 
       <!-- The Lad in Labyrinthos -->
       <If Condition="IsQuestCompleted(69984) and not IsQuestCompleted(70020)">
@@ -931,7 +968,6 @@ Author: Angles24, Manta
       <LogMessage Message="Going to unlock Ultima Thule Flying." />
       <LLToast message="Going to unlock Ultima Thule Flying." />
 
-
       <!-- Ending as One -->
       <If Condition="IsQuestCompleted(69999) and not IsQuestCompleted(69878)">
         <LLToast message="Working on quest 'Ending as One' to unlock Ultima Thule Aether Currents" />
@@ -944,13 +980,15 @@ Author: Angles24, Manta
         <If Condition="GetQuestStep(69878) == 1">
           <GetTo ZoneId="960" XYZ="-68.9697, 274.9611, -540.1641" />
           <Grind PostCombatDelay="3.0" While="not GetQuestStep(69878) == 255">
-            <Hotspots>
-              <Hotspot Radius="90" XYZ="-68.17052, 275.0176, -539.488" name="Name" />
-            </Hotspots>
-            <TargetMobs>
-              <TargetMob Id="10420" Weight="2" /> <!-- Drifting Ea -->
-              <TargetMob Id="10973" Weight="1" /> <!-- Unified Ea -->
-            </TargetMobs>
+            <GrindArea name="69878">
+              <Hotspots>
+                <Hotspot Radius="90" XYZ="-68.17052, 275.0176, -539.488" name="Name" />
+              </Hotspots>
+              <TargetMobs>
+                <TargetMob Id="10420" Weight="2" /> <!-- Drifting Ea -->
+                <TargetMob Id="10973" Weight="1" /> <!-- Unified Ea -->
+              </TargetMobs>
+            </GrindArea>
           </Grind>
         </If>
         <If Condition="GetQuestStep(69878) == 255">
@@ -958,7 +996,6 @@ Author: Angles24, Manta
           <TurnIn QuestId="69878" NpcId="1040876" XYZ="49.42395, 269.2568, -523.2472" />
         </If>
       </If>
-
 
       <!-- A Most Stimulating Discussion -->
       <If Condition="IsQuestCompleted(69999) and not IsQuestCompleted(69882)">
@@ -987,7 +1024,6 @@ Author: Angles24, Manta
         </If>
       </If>
 
-
       <!--  Combat Evolved -->
       <If Condition="IsQuestCompleted(69999) and not IsQuestCompleted(69890)">
         <LLToast message="Working on quest 'Combat Evolved' to unlock Ultima Thule Aether Currents" />
@@ -1008,7 +1044,6 @@ Author: Angles24, Manta
           <TurnIn ItemId="2003274" QuestId="69890" NpcId="1038043" XYZ="470.4203, 437.0018, 315.8159" />
         </If>
       </If>
-
 
       <!-- Learn to Love -->
       <If Condition="IsQuestCompleted(69999) and not IsQuestCompleted(69891)">

@@ -10,37 +10,38 @@
 	<Name>Go Home to Mama Leve</Name>
 	<KillRadius>50</KillRadius>
 	<BehaviorDirectory>..\..\Quest Behaviors</BehaviorDirectory>
-	<Order>	
-			<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(865)">
+	<Order>
+        <!-- LlamaUtilities separates battlecraft from company leves. Company IDs are 1 Maelstrom, 2 Twin Adder and 3 Immortal Flames. Preserve the fallback pickup order. -->
+			<If Condition="not HasLeve(865)">
 				<LisbethTravel Area="Mor Dhona" Position="461.1251, -4.846787, -472.2902"/>
-				<ExPickupGuildLeve leveIds="865" leveType="Maelstrom" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Go Home to Mama -->
-				<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(865)">
-					<ExPickupGuildLeve leveIds="863" leveType="Maelstrom" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- One Big Problem Solved -->	 				
+				<PickupGuildLeve LeveType="1" LeveIds="865" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Go Home to Mama -->
+				<If Condition="not HasLeve(865)">
+					<PickupGuildLeve LeveType="1" LeveIds="863" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- One Big Problem Solved -->
 				</If>
 			</If>	
 
 			<!-- Go Home to Mama -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(865)">
+			<If Condition="HasLeve(865)">
 				<LisbethTravel Area="Mor Dhona" Position="95.41457, -3.943151, -542.1063"/>
-				<InitiateLeve LeveId="865"/> <!-- Go Home to Mama -->
+				<LLInitiateLeve LeveId="865"/> <!-- Go Home to Mama -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="GoHometoMama" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>					
 			</If>
 
 
 			<!-- One Big Problem Solved -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(863)">
+			<If Condition="HasLeve(863)">
 				<LisbethTravel Area="Mor Dhona" Position="107.4845, -4.949415, -498.5645"/>
-				<InitiateLeve LeveId="863"/> <!-- One Big Problem Solved -->
+				<LLInitiateLeve LeveId="863"/> <!-- One Big Problem Solved -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="OneBigPorblemSolved" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>
 			
@@ -63,10 +64,10 @@
 			<Hotspot Radius="200" XYZ="100.3533, -3.846652, -545.5336" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Magitek Packer" Id="2237" Weight="1" />
-			<TargetMob Name="Imperial Secutor" Id="2235" Weight="1" />
-			<TargetMob Name="Imperial Hoplomachus" Id="2234" Weight="1" />
-			<TargetMob Name="Imperial Signifer" Id="2236" Weight="1" />	
+			<TargetMob Id="2237" Weight="1" />
+			<TargetMob Id="2235" Weight="1" />
+			<TargetMob Id="2234" Weight="1" />
+			<TargetMob Id="2236" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
   </GrindAreas>	

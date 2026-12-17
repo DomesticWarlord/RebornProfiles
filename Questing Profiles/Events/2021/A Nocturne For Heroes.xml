@@ -7,7 +7,7 @@
   <Name>A Nocturne for Heroes</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
-  
+
     <!-- Lisbeth check -->
 	<If condition="not LisbethPresent">
 	  <LLToast message="This profile requires the BotBase Lisbeth to run."/>
@@ -52,7 +52,7 @@
       <TurnIn QuestId="68694" NpcId="1026849" XYZ="-132.4636, 4, -75.05914"/>
       <LLSmallTalk/>
     </If>	
-		
+
     <!-- In the Dark of Night -->
     <If Condition="not HasQuest(68695) and not IsQuestCompleted(68695)">
       <LisbethTravel Zone="130" Subzone="621" Position="-129.6385, 4, -78.98674"/>
@@ -77,21 +77,9 @@
       <LisbethTravel Zone="133" Subzone="0" Position="-38.55002, 7.045372, -122.0371"/>
       <LLTalkTo NpcId="1026867" XYZ="-36.45386, 7.236626, -121.0193" QuestId="68695" StepId="2"/>
     </If>	
-    <While Condition="GetQuestStep(68695) == 3">
-			<While condition="not IsOnMap(152) and GetQuestStep(68695) == 3">
-				<LisbethTravel Zone="152" Subzone="75" Position="-235.2908, 12, 19.40991"/>
-			</While>	
-			<While condition="IsOnMap(152) and GetQuestStep(68695) == 3">			
-				<SimpleDuty InteractNpcId="2009664" XYZ="-237.6898, 11.97827, 18.2345" QuestId="68695" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-268.2384,11.57348,-25.65051" Radius="100"/>
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="7895" Weight="3000"/> <!-- Iseultalon  -->
-					</TargetMobs>
-				</SimpleDuty>
-			</While>
-    </While>	
+    <If Condition="GetQuestStep(68695) == 3">
+      <UserDialog QuestId="68695" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 68695 manually, then restart this profile." />
+    </If>
     <If Condition="GetQuestStep(68695) == 4">
       <LisbethTravel Zone="152" Subzone="75" Position="-306.7795, 11.25094, -13.49422"/>
       <LLTalkTo NpcId="1026871" XYZ="-305.7145, 11.0578, -12.19196" QuestId="68695" StepId="4"/>
@@ -143,7 +131,7 @@
       <TurnIn QuestId="68696" NpcId="1026869" XYZ="67.36853, -8.060707, 110.9178"/>
       <LLSmallTalk/>
     </If>		
-		
+
 		<If Condition="IsQuestCompleted(68696) and not HasLearnedMount(151)">
 			<LisbethTravel Area="The Gold Saucer" Position="-42.00428, 3.814697E-06, 8.764808"/>
 			<While condition="not HasLearnedMount(151)">
@@ -151,7 +139,7 @@
 				<WaitTimer WaitTime="26" />
 			</While>
 		</If>
-  
+
   </Order>
   <GrindAreas>
   </GrindAreas>

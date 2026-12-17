@@ -4,7 +4,7 @@
   Authors: DomesticWarlord86
 -->
 <Profile>
-  <Name></Name>
+  <Name>Unlock Binding Coil Of Bahamut</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
   
@@ -27,7 +27,7 @@
 				<GetTo ZoneId="140" XYZ="-482.4437, 17.07477, -386.8323"/>
 				<UseTransport NpcId="2001711" InteractDistance="3.0" XYZ="-480.9186, 17.99036, -386.862"/>		
 			</If>		
-      <MoveTo ZoneId="212" XYZ="-0.6841935, -3.000001, -55.89943"/>
+      <MoveTo XYZ="-0.6841935, -3.000001, -55.89943"/>
       <If Condition="IsQuestAcceptQualified(66695)">
         <LLPickupQuest QuestId="66695" NpcId="1007478"/>
         <LLSmallTalk/>

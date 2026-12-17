@@ -7,7 +7,7 @@
 	https://www.gameskinny.com/6tqzr/ffxiv-all-emote-unlocks-guide
 -->
 <Profile>
-  <Name></Name>
+  <Name>Emote Unlocks</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
   
@@ -589,7 +589,7 @@
         </If>
         <If Condition="GetQuestStep(69094) == 255">
           <LisbethTravel ZoneId="814" XYZ="-517.3772, 392.1036, -479.3842"/>
-          <RunCode Name="69094"/>
+          <EmoteNPC Emote="rally" WaitTime="3000" NpcId="1030786" UseTimes="1" XYZ="-519.646, 392.919, -482.7192" />
           <TurnIn QuestId="69094" NpcId="1030786" XYZ="-519.646, 392.919, -482.7192"/>
         </If>
       </If>
@@ -678,11 +678,11 @@
 				<UseTransport NpcId="1011215" InteractDistance="3.0" XYZ="-145.3727, 14.80313, -129.2592"/>			
 			</If>			
       <MoveTo XYZ="6.71195, 0.2249995, -0.5572193"/>
-      <UseObject NpcIds="2006243,2006244,2006245" XYZ="7.217468, 1.419067, 1.083313" QuestId="67405" StepId="1" While="GetQuestStep(67405) == 1"/>
+      <UseObject NpcIds="2006243,2006244,2006245" XYZ="7.217468, 1.419067, 1.083313" QuestId="67405" StepId="1" Condition="GetQuestStep(67405) == 1"/>
     </If>	
     <If Condition="GetQuestStep(67405) == 255">
       <GetTo ZoneId="419" XYZ="-250.0005, -20.03492, -89.00067"/>
-      <TurnIn DialogOption="4" QuestId="67405" NpcId="1012181" XYZ="-248.5543, -20.03492, -90.98956"/>
+      <TurnIn QuestId="67405" NpcId="1012181" XYZ="-248.5543, -20.03492, -90.98956"/>
       <LLSmallTalk/>
     </If>
     <!-- Contradicting Convictions -->
@@ -1019,7 +1019,7 @@
 				<GetTo ZoneId="419" XYZ="-142.7401, 14.80313, -130.4649"/>
 				<UseTransport NpcId="1011215" InteractDistance="3.0" XYZ="-145.3727, 14.80313, -129.2592"/>						
 			</If>			
-      <MoveTo ZoneId="427" XYZ="-4.844617, 0.02499956, -2.912869"/>
+      <MoveTo XYZ="-4.844617, 0.02499956, -2.912869"/>
 			<LLEmoteNpc NpcId="1017904" Emote="rally" XYZ="-6.424072, 0.02499956, -5.56958" QuestId="67897" StepId="3"/>
 			<LLSmallTalk/>
     </If>
@@ -1110,7 +1110,7 @@
     </If>	
     <If Condition="GetQuestStep(66962) == 2">
 			<GetTo ZoneId="129" XYZ="-265.5883, 8.199999, 176.2127" />
-      <MoveTo Zone="129" Subzone="702" XYZ="-262.0242, 16.34713, 191.5619"/>
+      <MoveTo XYZ="-262.0242, 16.34713, 191.5619"/>
       <LLTalkTo NpcId="1007797" XYZ="-260.731, 16.35219, 194.171" QuestId="66962" StepId="2"/>
     </If>	
     <If Condition="GetQuestStep(66962) == 255">

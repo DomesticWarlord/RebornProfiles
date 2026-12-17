@@ -10,36 +10,37 @@
 	<Name>Whitebrim Leves</Name>
 	<KillRadius>50</KillRadius>
 	<BehaviorDirectory>..\..\Quest Behaviors</BehaviorDirectory>
-	<Order>	
-			<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(868)">
+	<Order>
+        <!-- LlamaUtilities separates battlecraft from company leves. Company IDs are 1 Maelstrom, 2 Twin Adder and 3 Immortal Flames. Preserve the fallback pickup order. -->
+			<If Condition="not HasLeve(868)">
 				<GetTo ZoneId="156" XYZ="461.1251, -4.846787, -472.2902"/>
-				<ExPickupGuildLeve leveIds="868" leveType="Order" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- The Awry Salvages -->
-				<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(868)">
-					<ExPickupGuildLeve leveIds="869" leveType="Order" npcId="1007070" npcLocation="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Amateur Hour -->				
+				<PickupGuildLeve LeveType="2" LeveIds="868" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- The Awry Salvages -->
+				<If Condition="not HasLeve(868)">
+					<PickupGuildLeve LeveType="2" LeveIds="869" NpcId="1007070" ZoneId="156" XYZ="464.5914,-4.057395,-467.4297" Timeout="5" /> <!-- Amateur Hour -->
 				</If>
 			</If>	
 
 			<!-- Amateur Hour -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(869)">
+			<If Condition="HasLeve(869)">
 				<GetTo ZoneId="156" XYZ="125.8319, -11.72157, -473.2422"/>
-				<InitiateLeve LeveId="869"/> <!-- Amateur Hour -->
+				<LLInitiateLeve LeveId="869"/> <!-- Amateur Hour -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="AmateurHour" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>		
 			</If>
 
 			<!-- The Awry Salvages -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(868)">
+			<If Condition="HasLeve(868)">
 				<GetTo ZoneId="156" XYZ="143.9428, -15.46075, -470.8612"/>
-				<InitiateLeve LeveId="868"/> <!-- The Awry Salvages -->	
+				<LLInitiateLeve LeveId="868"/> <!-- The Awry Salvages -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="TheAwrySalvages" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1007070" NpcLocation="464.5914,-4.057395,-467.42973"/>
+				<TurnInLeve NpcId="1007070" XYZ="464.5914,-4.057395,-467.42973"/>
 				<LLoadProfile Path="../../Start.xml"/>					
 			</If>			
 		
@@ -52,10 +53,10 @@
 			<Hotspot Radius="200" XYZ="121.6689, -10.02974, -475.5452" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Downcast Hippocerf" Id="1762" Weight="1" />
-			<TargetMob Name="Dusty Devilet" Id="1788" Weight="2" />
-			<TargetMob Name="Lightning Sprite" Id="117" Weight="1" />
-			<TargetMob Name="Foul River Hapalit" Id="1770" Weight="1" />			
+			<TargetMob Id="1762" Weight="1" />
+			<TargetMob Id="1788" Weight="2" />
+			<TargetMob Id="117" Weight="1" />
+			<TargetMob Id="1770" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
  	<GrindArea name="TheAwrySalvages">
@@ -63,9 +64,9 @@
 			<Hotspot Radius="200" XYZ="141.1448, -14.39411, -475.5962" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Beggar Bhikkhu" Id="1772" Weight="1" />
-			<TargetMob Name="Hippogryph Pup" Id="1775" Weight="1" />
-			<TargetMob Name="Beggar Bonze" Id="1766" Weight="1" />			
+			<TargetMob Id="1772" Weight="1" />
+			<TargetMob Id="1775" Weight="1" />
+			<TargetMob Id="1766" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
   </GrindAreas>	

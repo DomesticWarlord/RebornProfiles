@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="GigglingGigantoad">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="100" xyz="-352.8664, 15.03115, -736.3968" />
 					<Hotspot radius="100" xyz="-309.7302, 15.06769, -765.5164" />

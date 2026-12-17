@@ -51,7 +51,9 @@
       <LLTalkTo NpcId="1036747" XYZ="677.9125, 296.0691, 636.3774" QuestId="69624" StepId="6"/>
     </If>
     <If Condition="GetQuestStep(69624) == 7">
-	  <LLLeaveDuty/>
+	  <If Condition="DutyManager.InInstance and IsOnMap(975)">
+        <LLLeaveDuty />
+      </If>
 	  <WaitTimer WaitTime="15" />
     </If>
     <If Condition="GetQuestStep(69624) == 255">

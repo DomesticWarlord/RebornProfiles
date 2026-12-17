@@ -25,7 +25,10 @@
 		</If>
 		<While condition="DutyManager.InInstance">	
 			<WaitTimer WaitTime="10" />
-			<LLLeaveDuty/>
+			<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+			<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+			  <LLLeaveDuty />
+			</If>
 		</While>
 	</If>
 
@@ -38,8 +41,8 @@
 			<Hotspot Radius="200" XYZ="-0.1087532, 2.384186E-07, 1.400909" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Titan" Id="1801" Weight="1" />
-			<TargetMob Name="Titan's Heart" Id="1802" Weight="2" />
+			<TargetMob Id="1801" Weight="1" />
+			<TargetMob Id="1802" Weight="2" />
         </TargetMobs>
 	</GrindArea>
   </GrindAreas>		

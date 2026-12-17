@@ -14,9 +14,12 @@
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
 
-    <While condition="DutyManager.InInstance and IsDutyEnded()">
+    <While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
       <WaitTimer WaitTime="5" />
-      <LLLeaveDuty />
+      <WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+      <If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+        <LLLeaveDuty />
+      </If>
     </While>
 
     <If condition="not DutyManager.InInstance">
@@ -51,9 +54,12 @@
           <ClimbHill Start="-35.48639, 0.1000001, -402.5649" End="-43.18461, 0.8999991, -413.7076" />
           <LLOpenChest />
 				</If>
-        <While condition="DutyManager.InInstance and IsDutyEnded()">
+        <While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty />
+					<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+					  <LLLeaveDuty />
+					</If>
 				</While>
       </If>
     </If>

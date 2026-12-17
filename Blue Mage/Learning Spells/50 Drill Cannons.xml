@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="Vanguard">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="100" xyz="-246.2222, 81.75178, -225.6007" />
 

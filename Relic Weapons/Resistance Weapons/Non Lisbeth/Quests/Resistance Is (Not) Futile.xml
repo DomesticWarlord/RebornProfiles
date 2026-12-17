@@ -10,7 +10,7 @@
   
     <!-- A Sober Proposal -->
     <If Condition="not HasQuest(69505) and not IsQuestCompleted(69505)">
-      <GetTo ZonId="915" SubZonId="0" XYZ="-25.48248, -0.6, -33.38734"/>
+      <GetTo ZoneId="915" XYZ="-25.48248, -0.6, -33.38734"/>
       <If Condition="IsQuestAcceptQualified(69505)">
         <LLPickupQuest QuestId="69505" NpcId="1034885"/>
         <LLSmallTalk/>

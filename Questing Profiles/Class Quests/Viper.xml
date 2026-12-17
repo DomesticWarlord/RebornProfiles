@@ -226,19 +226,7 @@
         <UseObject NpcId="2014381" XYZ="-64.59149, -0.5036011, 7.7667847" QuestId="70389" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70389) == 2">
-        <If condition="not GameObjectManager.GetObjectByNPCId(12829)">
-          <GetTo ZoneId="146" XYZ="-275.22067, 26.710363, 635.48816" />
-        </If>
-        <LLToast Message="For some reason Magitek has problems engaging this boss, you may need to step forward manually." />
-        <SimpleDuty InteractNpcId="1046388" XYZ="-275.01337, 27.017544, 636.8047" QuestId="70389" StepId="2">
-          <HotSpots>
-            <HotSpot Radius="10" XYZ="-404.71375, 0.14494014, 743.8048" name="Name" />
-          </HotSpots>
-          <TargetMobs>
-            <TargetMob Id="12829" Weight="1" /> <!-- Iq Soq Xmajun -->
-          </TargetMobs>
-        </SimpleDuty>
-        <TalkTo NpcId="1046388" XYZ="-275.01337, 27.017544, 636.8047" QuestId="70389" StepId="2" />
+        <UserDialog QuestId="70389" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Vengeance of the Viper manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70389) == 3">
         <WaitWhile Condition="GetQuestStep(70389) == 3" />

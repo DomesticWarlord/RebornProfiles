@@ -34,7 +34,7 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 
 		<!-- Tamamizu(2162856) /lookout 222.658, -91.8284, -422.329  -->
 		<RunCode Name="Tamamizu"/>
-		<FlyTo ZoneId="613" XYZ="325.3167, -118.1892, -307.942" Name="Tamamizu" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="325.3167, -118.1892, -307.942" Name="Tamamizu" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="mount"/>
 		<RunCode Name="MoveTo2162856"/>
 		<RunCode Name="dismount"/>
@@ -42,25 +42,25 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 
 		<!-- Shoal Rock(2162857) /lookout 575.1, 107.308, -638.601  -->
 		<TeleportTo AetheryteId="105"/>
-		<FlyTo ZoneId="613" XYZ="575.1, 107.308, -638.601" Name="Shoal Rock" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="575.1, 107.308, -638.601" Name="Shoal Rock" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Heaven-on-High(2162858) /lookout 130.555, 45.6131, -790.931  -->
 		<TeleportTo AetheryteId="105"/>
-		<FlyTo ZoneId="613" XYZ="130.555, 45.6131, -790.931" Name="Heaven-on-High" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="130.555, 45.6131, -790.931" Name="Heaven-on-High" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Sakazuki(2162859) /lookout 505.869, 58.9899, 790.208  -->
 		<TeleportTo AetheryteId="105"/>
-		<FlyTo ZoneId="613" XYZ="505.869, 58.9899, 790.208" Name="Sakazuki" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="505.869, 58.9899, 790.208" Name="Sakazuki" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- The Isle of Zekki(2162860) /lookout -565.897, 12.924, 263.349  -->
 		<TeleportTo AetheryteId="105"/>
-		<FlyTo ZoneId="613" XYZ="-408.4983, 56.2565, 270.3296" Name="The Isle of Zekki" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-408.4983, 56.2565, 270.3296" Name="The Isle of Zekki" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162860"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
@@ -68,34 +68,34 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 		
 		<!-- Isari(2162861) /lookout -751.046, 9.53925, -531.426  -->
 		<TeleportTo AetheryteId="105"/>
-		<FlyTo ZoneId="613" XYZ="-751.046, 9.53925, -531.426" Name="Isari" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-751.046, 9.53925, -531.426" Name="Isari" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- The Swallow's Compass(2162862) /lookout -453.11, 109.676, 264.357  -->
 		<TeleportTo AetheryteId="107"/>
-		<FlyTo ZoneId="614" XYZ="-453.11, 109.676, 264.357" Name="The Swallow's Compass" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-453.11, 109.676, 264.357" Name="The Swallow's Compass" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Castrum Fluminis(2162863) /lookout 445.415, 81.0676, 571.434  -->
 		<TeleportTo AetheryteId="107"/>
-		<FlyTo ZoneId="614" XYZ="469.5842, 95.10314, 581.6021" Name="Castrum Fluminis" ArrivalTolerance="0.3" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="469.5842, 95.10314, 581.6021" Name="Castrum Fluminis" ArrivalTolerance="0.3" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162863"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Namai(2162864) /lookout 642.79, 110.336, -155.603  -->
 		<TeleportTo AetheryteId="107"/>
-		<FlyTo ZoneId="614" XYZ="642.79, 110.336, -155.603" Name="Namai" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="642.79, 110.336, -155.603" Name="Namai" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Prism Lake(2162865) /lookout 446.661, 46.7262, -763.548  -->
 		<TeleportTo AetheryteId="108" Force="True"/>
-		<FlyTo ZoneId="614" XYZ="256.3585, 97.76368, -466.4644" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0" IgnoreIndoors="True"/>
-		<FlyTo ZoneId="614" XYZ="374.3729, 117.0498, -646.1437" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0"/>
-		<FlyTo ZoneId="614" XYZ="440.122, 77.76339, -769.577" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0"/>
+		<FlyTo XYZ="256.3585, 97.76368, -466.4644" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0" IgnoreIndoors="True"/>
+		<FlyTo XYZ="374.3729, 117.0498, -646.1437" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0"/>
+		<FlyTo XYZ="440.122, 77.76339, -769.577" Name="Prism Lake" ArrivalTolerance="0.5" Land="false" AllowedVariance="5.0"/>
 		<RunCode Name="MoveTo2162865"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
@@ -103,20 +103,20 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 		
 		<!-- Doma Castle(2162866) /lookout -327.712, 95.2907, -753.873  -->
 		<TeleportTo AetheryteId="108"/>
-		<FlyTo ZoneId="614" XYZ="-326.0971, 94.82681, -756.4219" Name="Doma Castle" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-326.0971, 94.82681, -756.4219" Name="Doma Castle" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162866"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Dairyu Moon Gates(2162867) /lookout -94.5898, 148.406, -44.7855  -->
 		<TeleportTo AetheryteId="108"/>
-		<FlyTo ZoneId="614" XYZ="-94.5898, 148.406, -44.7855" Name="Dairyu Moon Gates" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-94.5898, 148.406, -44.7855" Name="Dairyu Moon Gates" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Yuzuka Manor(2162868) /lookout -313.892, 61.0826, 508.244  -->
 		<TeleportTo AetheryteId="107" Force="True"/>
-		<FlyTo ZoneId="614" XYZ="-311.6648, 59.13145, 508.4693" Name="Yuzuka Manor" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-311.6648, 59.13145, 508.4693" Name="Yuzuka Manor" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
@@ -124,37 +124,37 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 
 		<!-- Ceol Aen(2162869) /lookout -360.572, 111.276, -583.2  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="-360.572, 111.276, -583.2" Name="Ceol Aen" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-360.572, 111.276, -583.2" Name="Ceol Aen" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Dotharl Khaa(2162870) /lookout -459.685, 33.9357, 527.162  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="-459.685, 33.9357, 527.162" Name="Dotharl Khaa" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-459.685, 33.9357, 527.162" Name="Dotharl Khaa" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- The Dusk Throne(2162871) /lookout -79.602, 76.8576, 613.155  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="-79.602, 76.8576, 613.155" Name="The Dusk Throne" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-79.602, 76.8576, 613.155" Name="The Dusk Throne" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Reunion(2162872) /lookout 649.37, 28.0002, 521.128  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="649.37, 28.0002, 521.128" Name="Reunion" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="649.37, 28.0002, 521.128" Name="Reunion" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Chakha Zoh(2162873) /pray -71.2841, 101.723, -442.454  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="-71.2841, 101.723, -442.454" Name="Chakha Zoh" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-71.2841, 101.723, -442.454" Name="Chakha Zoh" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="pray"/>
 
 		<!-- The Dawn Throne(2162874) /lookout 62.7058, 177.156, -12.8876  -->
 		<TeleportTo AetheryteId="109"/>
-		<FlyTo ZoneId="622" XYZ="62.7058, 177.156, -12.8876" Name="The Dawn Throne" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="62.7058, 177.156, -12.8876" Name="The Dawn Throne" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
@@ -176,7 +176,7 @@ Notes:    Missing: https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Shiokaze_
 
 		<!-- Specula Imperatoris #2(2162879) /lookout -53.8283, 315.133, 71.9961  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="-47.31294, 320.4661, 74.17723" Name="Specula Imperatoris #2" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-47.31294, 320.4661, 74.17723" Name="Specula Imperatoris #2" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162879"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>

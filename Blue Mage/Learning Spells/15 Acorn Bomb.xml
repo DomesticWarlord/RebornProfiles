@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="TreantSapling">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="50" xyz="394.453949,17.85671,86.986427" />
 					<Hotspot radius="50" xyz="276.3174, -4.681472, 50.38378" />

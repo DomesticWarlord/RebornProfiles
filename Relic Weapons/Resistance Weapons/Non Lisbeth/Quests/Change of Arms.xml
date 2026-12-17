@@ -4,7 +4,7 @@
   Authors: DomesticWarlord86
 -->
 <Profile>
-  <Name></Name>
+  <Name>Change of Arms</Name>
   <BehaviorDirectory></BehaviorDirectory>
   <Order>
   
@@ -15,14 +15,14 @@
   
     <!-- In the Queen's Image -->
     <If Condition="not HasQuest(69573) and not IsQuestCompleted(69573)">
-      <GetTo ZonId="915" SubZonId="0" XYZ="5.196827, 3.118057, -56.00948"/>
+      <GetTo ZoneId="915" XYZ="5.196827, 3.118057, -56.00948"/>
       <If Condition="IsQuestAcceptQualified(69573)">
         <LLPickupQuest QuestId="69573" NpcId="1032879"/>
         <LLSmallTalk/>
       </If>
     </If>
     <If Condition="GetQuestStep(69573) == 255">
-      <GetTo ZonId="915" SubZonId="0" XYZ="2.824108, 3.194337, -58.06374"/>
+      <GetTo ZoneId="915" XYZ="2.824108, 3.194337, -58.06374"/>
       <TurnIn QuestId="69573" NpcId="1032905" XYZ="1.113892, 3.312975, -59.55603"/>
       <LLSmallTalk/>
     </If>  
@@ -80,7 +80,7 @@
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>		
-        <GetTo ZonId="915" SubZonId="0" XYZ="0.4522509, 3.071334, -57.42433"/>
+        <GetTo ZoneId="915" XYZ="0.4522509, 3.071334, -57.42433"/>
         <TurnIn ItemId="32956" QuestId="69574" NpcId="1032905" XYZ="1.113892, 3.312975, -59.55603"/>
         <LLSmallTalk/>	
 	  </If>

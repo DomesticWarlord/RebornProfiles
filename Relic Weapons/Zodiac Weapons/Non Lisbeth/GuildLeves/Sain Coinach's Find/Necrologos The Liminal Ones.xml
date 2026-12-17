@@ -10,19 +10,20 @@
 	<Name>Necrologos: The Liminal Ones</Name>
 	<KillRadius>50</KillRadius>
 	<BehaviorDirectory>..\..\Quest Behaviors</BehaviorDirectory>
-	<Order>	
-			<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(657)">
+	<Order>
+        <!-- LlamaUtilities separates battlecraft from company leves. Company IDs are 1 Maelstrom, 2 Twin Adder and 3 Immortal Flames. Preserve the fallback pickup order. -->
+			<If Condition="not HasLeve(657)">
 				<GetTo ZoneId="156" XYZ="420.7729, -5.853507, -443.9117"/>
-				<ExPickupGuildLeve leveIds="657" leveType="Battlecraft" npcId="1004348" npcLocation="415.9761,-6.061038,-444.419" Timeout="5" /> <!-- Necrologos: The Liminal Ones -->
-				<If Condition="not ExBuddy.Windows.GuildLeve.HasLeve(657)">
-					<ExPickupGuildLeve leveIds="656" leveType="Battlecraft" npcId="1004348" npcLocation="415.9761,-6.061038,-444.419" Timeout="5" /> <!-- Turnabout's Fair Play -->
+				<PickupBattleLeve LeveIds="657" NpcId="1004348" ZoneId="156" XYZ="415.9761,-6.061038,-444.419" Timeout="5" /> <!-- Necrologos: The Liminal Ones -->
+				<If Condition="not HasLeve(657)">
+					<PickupBattleLeve LeveIds="656" NpcId="1004348" ZoneId="156" XYZ="415.9761,-6.061038,-444.419" Timeout="5" /> <!-- Turnabout's Fair Play -->
 				</If>
 			</If>	
 
 			<!-- Necrologos: The Liminal Ones -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(657)">
+			<If Condition="HasLeve(657)">
 				<GetTo ZoneId="156" XYZ="109.913, -5.043104, -496.5076"/>
-				<InitiateLeve LeveId="657"/> 
+				<LLInitiateLeve LeveId="657"/>
 				<WaitTimer WaitTime="2" />
 				<While condition="not GameObjectManager.GetObjectByNPCId(1769)">
 					<UseObject Radius="500" XYZ="103.42, -5.008227, -492.581" NpcId="2001098" UseTimes="1"/>
@@ -32,20 +33,20 @@
 				<Grind GrindRef="Denizen" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 				
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1004348" NpcLocation="415.9761,-6.061038,-444.419"/>
+				<TurnInLeve NpcId="1004348" XYZ="415.9761,-6.061038,-444.419"/>
 				<LLoadProfile Path="../../Start.xml"/>
 			</If>
 
 
 			<!-- Turnabout's Fair Play -->	
-			<If Condition="ExBuddy.Windows.GuildLeve.HasLeve(656)">
+			<If Condition="HasLeve(656)">
 				<GetTo ZoneId="156" XYZ="131.4192, -15.22016, -455.426"/>
-				<InitiateLeve LeveId="656"/> <!-- Turnabout's Fair Play -->
+				<LLInitiateLeve LeveId="656"/> <!-- Turnabout's Fair Play -->
 				<WaitTimer WaitTime="2" />
 				<Grind GrindRef="TurnaboutsFairPlay" While="not ff14bot.RemoteWindows.SelectYesno.IsOpen"/> 						
 				<WaitTimer WaitTime="1" />					
 				<RunCode Name="CloseTimer"/> 
-				<ExTurnInGuildLeve NpcId="1004348" NpcLocation="415.9761,-6.061038,-444.419"/>
+				<TurnInLeve NpcId="1004348" XYZ="415.9761,-6.061038,-444.419"/>
 				<LLoadProfile Path="../../Start.xml"/>			
 			</If>
 			
@@ -65,8 +66,8 @@
 			<Hotspot Radius="500" XYZ="131.5322, -14.72913, -461.6263" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Beggar Shramana" Id="1767" Weight="1" />
-			<TargetMob Name="Beggar Bonze" Id="1766" Weight="1" />
+			<TargetMob Id="1767" Weight="1" />
+			<TargetMob Id="1766" Weight="1" />
         </TargetMobs>		
 	</GrindArea>
   </GrindAreas>	

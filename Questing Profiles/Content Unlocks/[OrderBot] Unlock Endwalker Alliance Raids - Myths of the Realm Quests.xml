@@ -8,7 +8,8 @@ Author: Angles24
 <!DOCTYPE Profile [
 <!-- Profile Settings -->
 ]>
-<Profile>	
+<Profile>
+  <Name>Unlock Endwalker Alliance Raids - Myths of the Realm Quests</Name>
 	<Order>
 
     <!-- A Mission in Mor Dhona -->
@@ -30,23 +31,23 @@ Author: Angles24
 		<WaitWhile condition="not GetQuestStep(70072) == 4"/>
       </If>
       <If Condition="GetQuestStep(70072) == 4">
-        <MoveTo ZoneId="1061" XYZ="-0.9092521, 0.0500036, -18.98198"/>  
+        <MoveTo XYZ="-0.9092521, 0.0500036, -18.98198"/>
         <LLTalkTo NpcId="1042269" XYZ="1.449585, 0.05000399, -18.6618" QuestId="70072" StepId="4"/>
       </If>
     <If Condition="GetQuestStep(70072) == 5 and GetQuestById(70072).QuestI8A == 0">
-        <MoveTo ZoneId="1061" XYZ="-19.83358, -0.02842546, -56.85741"/>  
+        <MoveTo XYZ="-19.83358, -0.02842546, -56.85741"/>
       <LLTalkTo NpcId="2012865" XYZ="-21.21936, 0.7837547, -58.66461" QuestId="70072" StepId="5"/>
     </If>
     <If Condition="GetQuestStep(70072) == 5 and GetQuestById(70072).QuestI8A == 1">
-        <MoveTo ZoneId="1061" XYZ="-0.4469448, 0.9104424, 3.564876"/>  
+        <MoveTo XYZ="-0.4469448, 0.9104424, 3.564876"/>
       <LLTalkTo NpcId="2012863" XYZ="0.1327076, 2.960754, 6.778096" QuestId="70072" StepId="5"/>
     </If>
     <If Condition="GetQuestStep(70072) == 5 and GetQuestById(70072).QuestI8A == 2">
-        <MoveTo ZoneId="1061" XYZ="59.66141, 3.665856, 67.72073"/>  
+        <MoveTo XYZ="59.66141, 3.665856, 67.72073"/>
       <LLTalkTo NpcId="2012864" XYZ="59.83057, 5.020142, 69.10803" QuestId="70072" StepId="5"/>
     </If>
     <If Condition="GetQuestStep(70072) == 255">
-        <MoveTo ZoneId="1061" XYZ="3.943037, 0.09999967, 15.03655"/>  
+        <MoveTo XYZ="3.943037, 0.09999967, 15.03655"/>
         <TurnIn QuestId="70072" NpcId="1042273" XYZ="3.524841, 0.0999997, 14.14508"/>
     </If>
 	<!-- The Realm of the Gods -->
@@ -56,7 +57,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="6.178864, 0.09999967, 9.944291"/> 
+        <MoveTo XYZ="6.178864, 0.09999967, 9.944291"/>
         <If Condition="IsQuestAcceptQualified(70073)">
           <PickupQuest QuestId="70073" NpcId="1042275"/>
         </If>
@@ -67,7 +68,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="44.07832, 0.04999995, 6.831522"/> 
+        <MoveTo XYZ="44.07832, 0.04999995, 6.831522"/>
         <LLTalkTo NpcId="1042276" XYZ="45.76172, 0.05, 6.973328" QuestId="70073" StepId="1"/>
     </If>
 	<If Condition="GetQuestStep(70073) == 2">
@@ -78,7 +79,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="16.24576, 0.09999967, -1.845173"/> 
+        <MoveTo XYZ="16.24576, 0.09999967, -1.845173"/>
         <TurnIn QuestId="70073" NpcId="1042278" XYZ="12.13086, 0.0999997, -0.8392944"/>
       </If>
     <!-- A Divine Dilemma -->
@@ -88,7 +89,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="15.27397, 0.0999997, -1.546121"/> 
+        <MoveTo XYZ="15.27397, 0.0999997, -1.546121"/>
         <If Condition="IsQuestAcceptQualified(70074)">
           <PickupQuest QuestId="70074" NpcId="1042278"/>
         </If>
@@ -99,7 +100,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="15.27397, 0.0999997, -1.546121"/> 
+        <MoveTo XYZ="15.27397, 0.0999997, -1.546121"/>
         <LLTalkTo NpcId="1042279" XYZ="13.29053, 0.0999997, -2.243164" QuestId="70074" StepId="1"/>
       </If>
       <If Condition="GetQuestStep(70074) == 2">
@@ -160,7 +161,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="1.905984, 0.09999967, -2.454602"/>  
+        <MoveTo XYZ="1.905984, 0.09999967, -2.454602"/>
         <LLTalkTo NpcId="1042281" XYZ="1.937866, 0.0999997, -0.4425049" QuestId="70075" StepId="6"/>
       </If>
       <If Condition="GetQuestStep(70075) == 255">
@@ -188,7 +189,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="-87.08525, 3, 87.46436"/>  
+        <MoveTo XYZ="-87.08525, 3, 87.46436"/>
         <LLTalkTo NpcId="1044299" XYZ="-85.89307, 3, 84.58069" QuestId="70202" StepId="2"/>
       </If>
       <If Condition="GetQuestStep(70202) == 3">
@@ -199,7 +200,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="-8.916502, 0.0999997, 7.745884"/>  
+        <MoveTo XYZ="-8.916502, 0.0999997, 7.745884"/>
         <TurnIn QuestId="70202" NpcId="1044303" XYZ="-7.278625, 0.0999997, 5.874695"/>
       </If>
     <!-- In Heavenly Company -->
@@ -209,7 +210,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="-9.232393, 0.09999967, 7.293358"/>  
+        <MoveTo XYZ="-9.232393, 0.09999967, 7.293358"/>
         <If Condition="IsQuestAcceptQualified(70203)">
           <PickupQuest QuestId="70203" NpcId="1044304"/>
         </If>
@@ -282,7 +283,7 @@ Author: Angles24
           <LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 		  <UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
         </If>
-        <MoveTo ZoneId="1061" XYZ="-3.161015, 0.0999997, -2.22695"/>  
+        <MoveTo XYZ="-3.161015, 0.0999997, -2.22695"/>
         <LLTalkTo NpcId="1044335" XYZ="-1.388611, 0.0999997, 0.5950317" QuestId="70205" StepId="2"/>
       </If>
       <If Condition="GetQuestStep(70205) == 255">
@@ -303,7 +304,7 @@ Author: Angles24
           <LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 		  <UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
         </If>
-        <MoveTo ZoneId="1061" XYZ="6.048783, 0.09999967, 4.734942"/>  
+        <MoveTo XYZ="6.048783, 0.09999967, 4.734942"/>
         <LLTalkTo NpcId="1045968" XYZ="5.661072, 0.0999997, 5.844177" QuestId="70327" StepId="1"/>
       </If>
       <If Condition="GetQuestStep(70327) == 2">
@@ -311,7 +312,7 @@ Author: Angles24
           <LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 		  <UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
         </If>
-        <MoveTo ZoneId="1061" XYZ="1.471213, 0.09999967, 26.10737"/>  
+        <MoveTo XYZ="1.471213, 0.09999967, 26.10737"/>
         <LLTalkTo NpcId="1045971" XYZ="1.358032, 0.0999997, 27.2373" QuestId="70327" StepId="2"/>
       </If>
       <If Condition="GetQuestStep(70327) == 3">
@@ -330,7 +331,7 @@ Author: Angles24
 			<LisbethTravel ZoneId="156" XYZ="155.441, -27.14042, -439.3913"/> 
 			<UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
 		</If>
-        <MoveTo ZoneId="1061" XYZ="-0.2711698, 0.0999997, -13.41025"/>  
+        <MoveTo XYZ="-0.2711698, 0.0999997, -13.41025"/>
         <LLTalkTo NpcId="1045974" XYZ="2.365112, 0.0999997, -11.21539" QuestId="70327" StepId="5"/>
       </If>
       <If Condition="GetQuestStep(70327) == 6">
@@ -349,15 +350,15 @@ Author: Angles24
 		    <UseTransport NpcId="2012870" InteractDistance="3.0" XYZ="154.467, -26.29132, -437.4609"/>	  
           </If>
           <If Condition="not IsOnMap(1182)">
-            <MoveTo ZoneId="156" XYZ="-28.00031, 9.292725, 134.9354"/> 
+            <MoveTo XYZ="-28.00031, 9.292725, 134.9354"/>
 		    <UseTransport NpcId="2013457" InteractDistance="3.0" XYZ="-28.00031, 9.292725, 134.9354"/>	  
           </If>
         </If>		
         <If Condition="not IsOnMap(1182) and IsOnMap(1061)">
-          <MoveTo ZoneId="156" XYZ="-28.00031, 9.292725, 134.9354"/> 
+          <MoveTo XYZ="-28.00031, 9.292725, 134.9354"/>
 		  <UseTransport NpcId="2013457" InteractDistance="3.0" XYZ="-28.00031, 9.292725, 134.9354"/>	  
         </If>
-        <MoveTo ZoneId="1178" XYZ="944.0051, -950.0001, -940.2148"/>  
+        <MoveTo XYZ="944.0051, -950.0001, -940.2148"/>
         <If Condition="IsQuestAcceptQualified(70328)">
           <PickupQuest QuestId="70328" NpcId="1045985"/>
         </If>
@@ -379,9 +380,9 @@ Author: Angles24
         <LisbethTravel ZoneId="135" XYZ="86.39894, 68.34364, 350.6216"/> 
         <LLTalkTo NpcId="1045996" XYZ="85.9845, 68.34594, 348.989" QuestId="70328" StepId="4"/>
 		<WaitTimer WaitTime="30"/>
-        <MoveTo ZoneId="135" XYZ="45.0216, 71.30158, 376.2345"/> 
+        <MoveTo XYZ="45.0216, 71.30158, 376.2345"/>
 		<WaitTimer WaitTime="30"/>
-        <MoveTo ZoneId="135" Distance="0.5" XYZ="10.7088, 66.55367, 410.4637"/> 
+        <MoveTo Distance="0.5" XYZ="10.7088, 66.55367, 410.4637"/>
 		<WaitWhile condition="not GetQuestStep(70328) == 255"/>
       </If>
 	  <If Condition="GetQuestStep(70328) == 255">

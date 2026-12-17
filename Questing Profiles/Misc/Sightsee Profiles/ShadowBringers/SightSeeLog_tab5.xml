@@ -27,20 +27,20 @@ Notes:    Missing https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Bokairo_In
 
 		<!-- Castellum Velodyna(2162830) /lookout 24.0338, 98.3409, 274.329  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="19.55107, 116.7194, 263.4131" Name="Castellum Velodyna" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="19.55107, 116.7194, 263.4131" Name="Castellum Velodyna" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162830"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Gyr Kehim(2162831) /lookout 137.541, 84.6628, -257.796  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="137.541, 84.6628, -257.796" Name="Gyr Kehim" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="137.541, 84.6628, -257.796" Name="Gyr Kehim" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Schism(2162832) /lookout 87.9197, 80.5189, -709.338  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="77.93592, 77.89362, -671.9891" Name="Schism" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="77.93592, 77.89362, -671.9891" Name="Schism" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162832"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
@@ -48,45 +48,45 @@ Notes:    Missing https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Bokairo_In
 		
 		<!-- Castrum Oriens(2162833) /lookout -605.632, 184.012, -530.526  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="-589.4981, 198.6983, -511.2083" Name="Castrum Oriens" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-589.4981, 198.6983, -511.2083" Name="Castrum Oriens" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162833"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Dimwold(2162834) /lookout -640.44, 105.157, 250.174  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="-640.44, 105.157, 250.174" Name="Dimwold" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-640.44, 105.157, 250.174" Name="Dimwold" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Djanan Qhat(2162835) /lookout 753.328, 225.749, -249.632  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="753.328, 225.749, -249.632" Name="Djanan Qhat" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="753.328, 225.749, -249.632" Name="Djanan Qhat" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- The Peering Stones(2162836) /lookout 427.054, 254.995, 189.569  -->
 		<TeleportTo AetheryteId="98"/>
-		<FlyTo ZoneId="612" XYZ="427.054, 254.995, 189.569" Name="The Peering Stones" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="427.054, 254.995, 189.569" Name="The Peering Stones" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 
 		<!-- Hidden Tear(2162837) /lookout 587.659, 271.56, -562.683  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="587.659, 271.56, -562.683" Name="Hidden Tear" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="587.659, 271.56, -562.683" Name="Hidden Tear" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Coldhearth(2162838) /lookout 279.751, 340.982, 770.994  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="279.751, 340.982, 770.994" Name="Coldhearth" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="279.751, 340.982, 770.994" Name="Coldhearth" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Nyunkrepf's Hope(2162839) /lookout 27.4919, 398.185, 569.952  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="27.4919, 398.185, 569.952" Name="Nyunkrepf's Hope" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="27.4919, 398.185, 569.952" Name="Nyunkrepf's Hope" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
@@ -94,61 +94,61 @@ Notes:    Missing https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Bokairo_In
 		
 		<!-- Ala Gannha(2162840) /lookout 182.305, 165.415, -781.453  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="182.305, 165.415, -781.453" Name="Ala Gannha" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="182.305, 165.415, -781.453" Name="Ala Gannha" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Specula Imperatoris(2162841) /lookout -75.5661, 372.291, 99.033  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="-75.5661, 372.291, 99.033" Name="Specula Imperatoris" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-75.5661, 372.291, 99.033" Name="Specula Imperatoris" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 	
 		<!-- The Arms of Meed(2162842) /lookout -664.932, 307.681, 805.406  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="-664.932, 307.681, 805.406" Name="The Arms of Meed" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-664.932, 307.681, 805.406" Name="The Arms of Meed" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- The Ziggurat(2162843) /lookout -157.618, 135.793, -357.868  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="-157.618, 135.793, -357.868" Name="The Ziggurat" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-157.618, 135.793, -357.868" Name="The Ziggurat" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- Emprise(2162844) /lookout -697.473, 59.9885, -693.026  -->
 		<TeleportTo AetheryteId="100"/>
-		<FlyTo ZoneId="620" XYZ="-661.7784, 93.88718, -725.1033" Name="Emprise" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-661.7784, 93.88718, -725.1033" Name="Emprise" ArrivalTolerance="0.5" Land="false" AllowedVariance="0.0"/>
 		<RunCode Name="MoveTo2162844"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- Ala Mhigo(2162845) /lookout 101.852, 172.954, 612.187  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="101.852, 172.954, 612.187" Name="Ala Mhigo" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="101.852, 172.954, 612.187" Name="Ala Mhigo" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 
 		<!-- The Ala Mhigan Quarter(2162846) /lookout 689.262, 150.724, 586.841  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="689.262, 150.724, 586.841" Name="The Ala Mhigan Quarter" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="689.262, 150.724, 586.841" Name="The Ala Mhigan Quarter" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 	
 		<!-- Sothwatch(2162847) /lookout -382.053, 284, 701.468  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="-382.053, 284, 701.468" Name="Sothwatch" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-382.053, 284, 701.468" Name="Sothwatch" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		
 		<!-- The Divine Audience(2162848) /pray -42.5884, 84.4674, -242.314  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="-44.19726, 83.58404, -245.4173" Name="The Divine Audience" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-44.19726, 83.58404, -245.4173" Name="The Divine Audience" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="pray"/>	
 		
 		<!-- The Hidden Tunnel(2162849) /lookout 621.783, 50, 438.905  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="678.3578, 70, 513.9294" Name="The Hidden Tunnel" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0" IgnoreIndoors="True" Dismount="True"/>
+		<FlyTo XYZ="678.3578, 70, 513.9294" Name="The Hidden Tunnel" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0" IgnoreIndoors="True" Dismount="True"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="MoveTo2162849"/>
 		<RunCode Name="lookout"/>
@@ -156,7 +156,7 @@ Notes:    Missing https://ffxiv.gamerescape.com/wiki/Sightseeing_Log:_Bokairo_In
 		
 		<!-- Porta Praetoria(2162850) /lookout -777.757, 240.431, 28.0452  -->
 		<TeleportTo AetheryteId="102"/>
-		<FlyTo ZoneId="621" XYZ="-777.757, 240.431, 28.0452" Name="Porta Praetoria" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
+		<FlyTo XYZ="-777.757, 240.431, 28.0452" Name="Porta Praetoria" ArrivalTolerance="0.5" Land="true" AllowedVariance="0.0"/>
 		<RunCode Name="dismount"/>
 		<RunCode Name="lookout"/>
 		

@@ -346,9 +346,9 @@
 			<WaitTimer WaitTime="5"/>
 			<MoveTo XYZ="-322.227, 19.01364, 104.5026" />
 			<WaitTimer WaitTime="5"/>
-			<MoveTo ZoneId="958" XYZ="-311.4338, 7.244232, 26.45152" />
+			<MoveTo XYZ="-311.4338, 7.244232, 26.45152" />
 			<WaitTimer WaitTime="5"/>
-      <MoveTo ZoneId="958" XYZ="-318.8938, 8.903393, -7.716072"/>  
+      <MoveTo XYZ="-318.8938, 8.903393, -7.716072"/>
       <LLTalkTo NpcId="1039355" XYZ="-319.4171, 8.981749, -9.475891" QuestId="69769" StepId="2"/>
     </If>
 		
@@ -489,7 +489,7 @@
     </If>
     <If Condition="GetQuestStep(69773) == 1 and GetQuestById(69773).QuestI8A == 2">
       <LisbethTravel ZoneId="958" XYZ="-156.977, 10.8, -238.2149"/> 
-      <LLTalkTo NpcId="2012054" XYZ="-156.0541, 10.78809, -235.4009" QuestId="69773" StepId="1" UseTimes="1"/>
+      <LLTalkTo NpcId="2012054" XYZ="-156.0541, 10.78809, -235.4009" QuestId="69773" StepId="1"/>
     </If>
     <If Condition="GetQuestStep(69773) == 1 and GetQuestById(69773).QuestI8A == 3">
       <LisbethTravel ZoneId="958" XYZ="-134.3533, 10.8, -277.6309"/> 

@@ -173,7 +173,10 @@
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>
 		</If>			
 	</If>
@@ -187,7 +190,7 @@
 			<Hotspot Radius="20" XYZ="142.2518,66.27366,-32.9854" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Mold Colony" Id="2569" Weight="1" />	
+			<TargetMob Id="2569" Weight="1" />
         </TargetMobs>
 	</GrindArea> 
  	<GrindArea name="MoldColony2">
@@ -195,7 +198,7 @@
 			<Hotspot Radius="20" XYZ="1.26945,33.90414,-95.60902" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Mold Colony" Id="2569" Weight="1" />	
+			<TargetMob Id="2569" Weight="1" />
         </TargetMobs>
 	</GrindArea> 	
 	<GrindArea name="DecayingGourmand">
@@ -203,7 +206,7 @@
 			<Hotspot Radius="200" XYZ="98.01762,42.115,-39.38725" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Decaying Gourmand" Id="2556" Weight="1" />	
+			<TargetMob Id="2556" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="Arioch">
@@ -211,8 +214,8 @@
 			<Hotspot Radius="200" XYZ="-6.252018,12,57.80675" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Ranch Wamoura" Id="2561" Weight="2" />	
-			<TargetMob Name="Arioch" Id="2560" Weight="1" />	
+			<TargetMob Id="2561" Weight="2" />
+			<TargetMob Id="2560" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="WhiteMagestone1">
@@ -220,9 +223,9 @@
 			<Hotspot Radius="200" XYZ="16.54658, -252.503, -61.73495" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="White Magestone" Id="2571" Weight="2" />	
-			<TargetMob Name="Dastardly Devilet" Id="2582" Weight="1" />
-			<TargetMob Name="Allotaur" Id="2581" Weight="1" />			
+			<TargetMob Id="2571" Weight="2" />
+			<TargetMob Id="2582" Weight="1" />
+			<TargetMob Id="2581" Weight="1" />
         </TargetMobs>
 	</GrindArea>
 	<GrindArea name="WhiteMagestone2">
@@ -230,9 +233,9 @@
 			<Hotspot Radius="200" XYZ="45.36511,-272.303,44.81567" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="White Magestone" Id="2571" Weight="2" />
-			<TargetMob Name="Baalzephon " Id="2573" Weight="1" />					
-			<TargetMob Name="Dirty Eye" Id="2583" Weight="1" />	
+			<TargetMob Id="2571" Weight="2" />
+			<TargetMob Id="2573" Weight="1" />
+			<TargetMob Id="2583" Weight="1" />
         </TargetMobs>
 	</GrindArea>		
 	<GrindArea name="Diabolos">
@@ -240,7 +243,7 @@
 			<Hotspot Radius="200" XYZ="-3.74008,-279.99,-9.000183" />
         </Hotspots>
         <TargetMobs>
-			<TargetMob Name="Diabolos" Id="2564" Weight="1" />	
+			<TargetMob Id="2564" Weight="1" />
         </TargetMobs>
 	</GrindArea>	
   </GrindAreas>		

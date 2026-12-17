@@ -389,12 +389,12 @@
 		  <UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>
       <If Condition="IsQuestAcceptQualified(69380)">
-	    <MoveTo ZoneId="915" XYZ="9.81843, 2.87424, -50.29003"/>
+	    <MoveTo XYZ="9.81843, 2.87424, -50.29003"/>
         <LLPickupQuest QuestId="69380" NpcId="1032903"/>
       </If>
     </If>
     <If Condition="GetQuestStep(69380) == 1">
-      <GetTo ZonId="628" SubZonId="2908" XYZ="-1.198636, 1.192093E-07, -68.28706"/>
+      <GetTo ZoneId="628" XYZ="-1.198636, 1.192093E-07, -68.28706"/>
       <UseObject NpcId="2011033" XYZ="-1.388611, -0.01531982, -68.83344" QuestId="69380" StepId="1"/>
     </If>	
     <If Condition="GetQuestStep(69380) == 255">
@@ -404,7 +404,7 @@
 		  <GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 		  <UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
 		</If>
-      <MoveTo ZoneId="915" XYZ="9.81843, 2.87424, -50.29003"/>
+      <MoveTo XYZ="9.81843, 2.87424, -50.29003"/>
       <TurnIn ItemId="2002994" QuestId="69380" NpcId="1032903" XYZ="9.048584, 2.969442, -52.99463"/>	
     </If>	
 	

@@ -335,7 +335,7 @@
       <If Condition="not LisbethPresent">
         <GetTo ZoneId="959" XYZ="191.489, -49.58959, -401.1022"/>  
       </If>
-      <LLSendChat Emote="pose" DialogOption="0" NpcId="1041801" XYZ="192.3398, -49.58959, -399.8016" />
+      <LLSendChat Emote="pose" NpcId="1041801" XYZ="192.3398, -49.58959, -399.8016" />
       <LLSmallTalk/>
     </If>
     <If Condition="GetQuestStep(69782) == 3">
@@ -345,7 +345,7 @@
       <If Condition="not LisbethPresent">
         <GetTo ZoneId="959" XYZ="191.489, -49.58959, -401.1022"/>  
       </If>
-      <LLSendChat Emote="battlestance" DialogOption="0" NpcId="1041801" XYZ="192.3398, -49.58959, -399.8016" />
+      <LLSendChat Emote="battlestance" NpcId="1041801" XYZ="192.3398, -49.58959, -399.8016" />
       <WaitWhile condition="GetQuestStep(69782) == 3"/>
     </If>
     <If Condition="GetQuestStep(69788) == 1">

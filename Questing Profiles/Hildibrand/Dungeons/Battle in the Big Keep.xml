@@ -16,11 +16,14 @@ Blank Profile
       <Grind GrindRef="Enkidu" While="NumAttackableEnemies(40, Array[int]([3304])) &gt; 0" /> <!-- Kill Enkidu -->
       <MoveTo XYZ="-23.27031, 0, -0.1388213" InCombat="True" />
       <Grind GrindRef="Gilgamesh" While="NumAttackableEnemies(40, Array[int]([2665])) &gt; 0" /> <!-- Kill Gilgamesh -->
-      <While condition="DutyManager.InInstance and IsDutyEnded()">
+      <While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
         <MoveTo XYZ="-17.70855, 0.09999955, -2.580662" />
         <LLOpenChest />
         <WaitTimer WaitTime="5" />
-        <LLLeaveDuty />
+        <WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+        <If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+          <LLLeaveDuty />
+        </If>
       </While>
     </If>
 

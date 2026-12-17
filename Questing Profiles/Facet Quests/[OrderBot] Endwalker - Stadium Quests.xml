@@ -304,7 +304,7 @@
 			</If>	
 			<If Condition="GetQuestStep(69679) == 255">
 				<GetTo ZoneId="962" XYZ="-299.1556, 21.84602, -160.6533"/>  
-				<TurnIn DialogOption="0" QuestId="69679" NpcId="1038525" XYZ="-296.5591, 21.84602, -162.1577"/>
+				<TurnIn QuestId="69679" NpcId="1038525" XYZ="-296.5591, 21.84602, -162.1577"/>
 				<LLSmallTalk/>
 			</If>			
     </If>
@@ -1221,7 +1221,7 @@
 						<!--<Lisbeth Json="[{'Group':1,'Item':36588,'Amount':99,'Enabled':true,'Type':'Purchase','AmountMode':'Restock'}]"/> Currently Broken -->				
 					</If>	
 					<LisbethTravel ZoneId="956" XYZ="-159.8663, 156.93, -812.0608"/>
-						<ExFish Collect="True" patience="Patience2" Hookset="PrecisionHookset" Condition="LLItemCollectableCount(35604) &lt; 6" Bait="Gold Salmon Roe" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish Collect="True" patience="Patience2" Condition="LLItemCollectableCount(35604) &lt; 6" Bait="Gold Salmon Roe" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Collectables>
 								<Collectable Name="Giant Aetherlouse" Value="166" />
 							</Collectables>
@@ -1246,9 +1246,7 @@
 					<While condition="HasAtLeast(36397,1) or HasAtLeast(36400,1) or HasAtLeast(36402,1) or HasAtLeast(36399,1)">
 						<LLDesynth ItemIds="36397,36400,36402,36399" />
 					</While>
-					<While conidition="HasAtLeast(35604,1)">
-						<LLDiscardItem ItemId="35604"/>
-					</While>
+					<!-- Leave item 35604 in inventory. Its presence alone cannot establish that it is safe to discard. -->
 				</If>				
 			</If>			
     </If>
@@ -1274,7 +1272,7 @@
 						<!--<Lisbeth Json="[{'Group':1,'Item':36592,'Amount':99,'Enabled':true,'Type':'Purchase','AmountMode':'Restock'}]"/> Currently Broken -->				
 					</If>	
 						<LisbethTravel Area="Thavnair (West)" XYZ="-519.85, 2.585427, 35.05098" />
-						<ExFish Collect="True" patience="Patience2" Hookset="PowerfulnHookset" Condition="LLItemCollectableCount(35605) &lt; 6" Bait="Shrimp Ball" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish Collect="True" patience="Patience2" Condition="LLItemCollectableCount(35605) &lt; 6" Bait="Shrimp Ball" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Collectables>
 								<Collectable Name="Garjana Wrasse" Value="166" />
 							</Collectables>
@@ -1326,7 +1324,7 @@
 						<Lisbeth Json="[{'Group':1,'Item':29717,'Amount':1,'Enabled':true,'Type':'Purchase','AmountMode':'Restock'}]"/>				
 					</If>					
 					<LisbethTravel Area="Garlemald" XYZ="331.4777, -6.484802, -737.6904"/>
-						<ExFish Collect="True" patience="Patience2" Hookset="PowerfulnHookset" Condition="LLItemCollectableCount(35606) &lt; 6" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish Collect="True" patience="Patience2" Condition="LLItemCollectableCount(35606) &lt; 6" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Collectables>
 								<Collectable Name="Garlean Clam" Value="166" />
 							</Collectables>
@@ -1406,7 +1404,7 @@
 						<Lisbeth Json="[{'Group':1,'Item':29717,'Amount':1,'Enabled':true,'Type':'Purchase','AmountMode':'Restock'}]"/>				
 					</If>	
 					<LisbethTravel Area="Thavnair (East)" Position="282.197, 4.258592, -175.6604"/>
-						<ExFish patience="Patience2" Hookset="PowerfulnHookset" Condition="not HasAtLeast(35849,1)" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish patience="Patience2" Condition="not HasAtLeast(35849,1)" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Keepers>
 								<Keeper Name="Alnairan Salmon" />
 							</Keepers>
@@ -1454,7 +1452,7 @@
 						<Lisbeth Json="[{'Group':1,'Item':36590,'Amount':1,'Enabled':true,'Type':'Exchange','AmountMode':'Restock'}]"/>				
 					</If>				
 					<LisbethTravel Area="Elpis (Misopses Euros)" Position="642.208, 146.0554, -321.9083"/>
-						<ExFish Collect="True" patience="Patience2" Hookset="PowerfulnHookset" Condition="LLItemCollectableCount(35607) &lt; 6" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish Collect="True" patience="Patience2" Condition="LLItemCollectableCount(35607) &lt; 6" Bait="Versatile Lure" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Collectables>
 								<Collectable Name="Smaragdos" Value="166" />
 							</Collectables>
@@ -1514,7 +1512,7 @@
 						<BuyItem ItemIds="36594" DialogOption="6" ItemCounts="99" NpcId="1037791" XYZ="-19.88251,-132.9464,-461.3871" />
 					</If>
 					<LisbethTravel Area="Mare Lamentorum" XYZ="46.2568, 21.86282, 475.0424"/>
-						<ExFish patience="Patience2" Hookset="PowerfulnHookset" Condition="not HasAtLeast(35850,1)" Bait="Grey Worm" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
+						<ExFish patience="Patience2" Condition="not HasAtLeast(35850,1)" Bait="Grey Worm" MinFish="7" MaxFish="15" ShuffleFishSpots="True" SitRate="0.65" Radius="1.0">
 							<Keepers>
 								<Keeper Name="Lunar Lamenter" />
 							</Keepers>

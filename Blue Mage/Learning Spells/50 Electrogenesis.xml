@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="Conodont">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="225.2717, -147.8377, 562.2714" name="Conodont"/>
 						<Hotspot radius="50" xyz="170.7249, -147.8377, 502.3552" name="Conodont"/>

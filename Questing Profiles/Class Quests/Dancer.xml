@@ -60,35 +60,10 @@
 				<GetTo ZoneId="137" XYZ="595.5464, 23.93624, 456.6103" />
 				<TalkTo NpcId="1028730" XYZ="594.3236, 23.96858, 457.6943" QuestId="68786" StepId="1" />
 			</If>
-			<While Condition="GetQuestStep(68786) == 2">
-				<If Condition="not DutyManager.InInstance and GetQuestStep(68786) == 2">
-					<GetTo ZoneId="137" XYZ="481.6509, 16.41491, 447.959" />
-					<WaitTimer WaitTime="2" />
-					<RunCode Name="DutyCommence" />
-					<WaitWhile Condition="not DutyManager.InInstance" />
-				</If>
-				<If Condition="DutyManager.InInstance and GetQuestStep(68786) == 2">
-					<WaitTimer WaitTime="35" />
-					<RunCode Name="ClosedPosition" />
-					<While Condition="not Core.Me.InCombat and DutyManager.InInstance">
-						<WaitTimer WaitTime="15" InCombat="True" />
-						<RunCode Name="Standard4Step" InCombat="True" />
-						<WaitTimer WaitTime="15" InCombat="True" />
-					</While>
-					<Grind while="Core.Me.IsAlive and DutyManager.InInstance">
-						<GrindArea name="Gamboling_for_Gil">
-							<Hotspots>
-								<Hotspot Radius="90" XYZ="525.7047, 9.243596, 130.2911" />
-							</Hotspots>
-							<TargetMobs>
-								<TargetMob Id="8490" Weight="1" /> <!-- Falsiam Warrior -->
-								<TargetMob Id="8491" Weight="1" /> <!-- Falsiam Mage -->
-								<TargetMob Id="8489" Weight="1" /> <!-- Ranaa Mihgo -->
-							</TargetMobs>
-						</GrindArea>
-					</Grind>
-				</If>
-			</While>
+			<If Condition="GetQuestStep(68786) == 2">
+			  <GetTo ZoneId="137" XYZ="481.6509, 16.41491, 447.959" />
+			  <UserDialog IsBotContinueAllowed="False" DialogText="Complete the solo battle for quest 68786 manually and restart this job profile." />
+			</If>
 			<If Condition="GetQuestStep(68786) == 3">
 				<WaitWhile Condition="not GetQuestStep(68786) == 255" />
 			</If>
@@ -244,22 +219,9 @@
 				<GetTo ZoneId="620" XYZ="51.71931, 118.274, -759.6572" />
 				<TalkTo NpcId="1028782" XYZ="50.49207, 118.3093, -760.1587" QuestId="68790" StepId="1" />
 			</If>
-			<While Condition="GetQuestStep(68790) == 2">
-				<GetTo ZoneId="620" XYZ="51.71931, 118.274, -759.6572" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1028782" XYZ="50.49207, 118.3093, -760.1587" QuestId="68790" StepId="2">
-					<HotSpots>
-						<Hotspot Radius="90" XYZ="76.51625, 118.169, -734.9532" name="Name" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="8493" Weight="1000" /> <!-- Aetheric Shadow -->
-						<TargetMob Id="8494" Weight="1000" /> <!-- Shadowy Spume -->
-						<TTargetMob Id="8495" Weight="1" /> <!-- Shadowy Shade -->
-					</TargetMobs>
-				</LLSimpleDuty>
-			</While>
+			<If Condition="GetQuestStep(68790) == 2">
+			  <UserDialog QuestId="68790" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Save the Last Dance for Me manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(68790) == 3">
 				<WaitWhile Condition="not GetQuestStep(68790) == 4" />
 			</If>
@@ -329,136 +291,8 @@
     }
     ]]>
 </CodeChunk>
-		<CodeChunk Name="DutyCommence">
-<![CDATA[
-	Logging.Write("Commencing duty.");
-	uint[] npcIds = { 1021261, 2006316 };
-	var dutyNpc = GameObjectManager.GameObjects.Where(r => r.IsTargetable && npcIds.Contains(r.NpcId)).OrderBy(r => r.Distance()).FirstOrDefault();
-
-	while (Core.Me.Location.Distance2D(dutyNpc.Location) > 1.5f)
-	{
-		await Coroutine.Yield();
-		Navigator.PlayerMover.MoveTowards(dutyNpc.Location);
-	}
-
-	Navigator.PlayerMover.MoveStop();
-	dutyNpc.Interact();
-	await Coroutine.Wait(5000, () => Talk.DialogOpen || DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-
-	while (!(DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen))
-	{
-		Talk.Next();
-		await Coroutine.Yield();
-	}
-
-	await Coroutine.Wait(5000, () => DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-
-	if (DifficultySelectYesNo.IsOpen)
-	{
-		DifficultySelectYesNo.Proceed(2);
-	}
-	else if (SelectYesno.IsOpen)
-	{
-		SelectYesno.Yes();
-	}
-	else
-	{
-		Logging.Write("Duty window didn't open.");
-		TreeRoot.Stop();
-	}
-
-	await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-	await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-
-	while (ff14bot.Managers.QuestLogManager.InCutscene)
-	{
-		ff14bot.RemoteAgents.AgentCutScene.Instance.PromptSkip();
-		if (ff14bot.RemoteAgents.AgentCutScene.Instance.CanSkip && SelectString.IsOpen) { SelectString.ClickSlot(0); }
-		if (Talk.DialogOpen) { Talk.Next(); }
-		await Coroutine.Yield();
-	}
-
-	await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-	await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-	await Coroutine.Wait(10000, () => !Core.Me.HasAura(1268));
-	Logging.Write("Duty commenced.");
-	await Coroutine.Sleep(1500);
-]]>
-</CodeChunk>
-		<CodeChunk Name="Standard4Step">
-			<![CDATA[
-				var _target = GameObjectManager.GetObjectByNPCId(8488);
-				_target.Target();
-				await Coroutine.Sleep(1000);
-				ActionManager.DoAction(15997, Core.Target);
-				await Coroutine.Sleep(2000);
-				ActionManager.DoAction(16000, Core.Target);
-				await Coroutine.Sleep(2000);
-				ActionManager.DoAction(15999, Core.Target);
-				await Coroutine.Sleep(2000);
-				ActionManager.DoAction(16001, Core.Target);
-				await Coroutine.Sleep(2000);
-				ActionManager.DoAction(16002, Core.Target);
-				await Coroutine.Sleep(2000);
-				ActionManager.DoAction(16192, Core.Target);
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="ClosedPosition">
-			<![CDATA[
-				var _target = GameObjectManager.GetObjectByNPCId(8488);
-				_target.Target();
-				await Coroutine.Sleep(1000);
-				ActionManager.DoAction(16006, Core.Target);
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-
 
 		<!-- Arcanist 1-15 Codechunks -->
-		<CodeChunk Name="DutyCommence">
-			<![CDATA[
-				Logging.Write("Commencing duty.");
-				uint[] npcIds = { 1021917 };
-				var dutyNpc = GameObjectManager.GameObjects.Where(r => r.IsTargetable && npcIds.Contains(r.NpcId)).OrderBy(r => r.Distance()).FirstOrDefault();
-				while (Core.Me.Location.Distance2D(dutyNpc.Location) > 1.5f)
-				{
-					await Coroutine.Yield();
-					Navigator.PlayerMover.MoveTowards(dutyNpc.Location);
-				}
-				Navigator.PlayerMover.MoveStop();
-				dutyNpc.Interact();
-				await Coroutine.Wait(5000, () => Talk.DialogOpen || DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-				while (!(DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen))
-				{
-					Talk.Next();
-					await Coroutine.Yield();
-				}
-				await Coroutine.Wait(5000, () => DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-				if (DifficultySelectYesNo.IsOpen) { DifficultySelectYesNo.Proceed(2); }
-				else if (SelectYesno.IsOpen) { SelectYesno.Yes(); }
-				else
-				{
-					Logging.Write("Duty window didn't open.");
-					TreeRoot.Stop();
-				}
-				await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-				await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-				while (QuestLogManager.InCutscene)
-				{
-					ff14bot.RemoteAgents.AgentCutScene.Instance.PromptSkip();
-					if (ff14bot.RemoteAgents.AgentCutScene.Instance.CanSkip && SelectString.IsOpen) { SelectString.ClickSlot(0); }
-					if (Talk.DialogOpen) { Talk.Next(); }
-					await Coroutine.Yield();
-				}
-				await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-				await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-				await Coroutine.Wait(10000, () => !Core.Me.HasAura(1268));
-				Logging.Write("Duty commenced.");
-				await Coroutine.Sleep(1500);
-			]]>
-		</CodeChunk>
-
 
 	</CodeChunks>
 </Profile>

@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="CloudWyvern">
-				<minLevel>1</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>1</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 						<Hotspot radius="50" xyz="81.64323, 27.38359, 284.709" name="CloudWyvern"/>
 						<Hotspot radius="50" xyz="186.3084, 26.03486, 239.0924" name="CloudWyvern"/>

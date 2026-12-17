@@ -84,27 +84,7 @@
 				<TalkTo NpcId="1014882" XYZ="244.0985, -13.73494, -95.50629" QuestId="67590" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67590) == 4">
-				<GetTo ZoneId="419" XYZ="151.6289, -9.190303, -64.9577" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014883" XYZ="151.6289, -9.190303, -64.9577" GuardianNPCId="4259" QuestId="67590" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="125.0312, -5.296679, -48.62268" Radius="90" />
-						<HotSpot XYZ="113.1184, 14.95313, -144.0348" Radius="90" />
-						<!-- Frightened Maid -->
-						<HotSpot XYZ="137.2391, 14.55313, -150.3288" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject NpcId="2006125" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="2077" Weight="4000" /> <!-- Ishgardian Chirurgeon -->
-						<TargetMob Id="2080" Weight="3000" /> <!-- Ishgardian Banneret -->
-						<TargetMob Id="2076" Weight="2000" /> <!-- Ishgardian Heavy Infantry -->
-						<TargetMob Id="4258" Weight="1000" /> <!-- Pernicious Temple Knight -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67590" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Ishgardian Justice manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67590) == 5">
 				<GetTo ZoneId="419" XYZ="40.39063, 16.0801, -85.9541" />
@@ -193,24 +173,7 @@
 				<TalkTo NpcId="1014895" XYZ="-367.1473, -55.99894, 107.103" QuestId="67592" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(67592) == 5">
-				<GetTo ZoneId="145" XYZ="-200.3052, -28.35069, 324.7576" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014896" XYZ="-200.3052, -28.35069, 324.7576" QuestId="67592" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-111.5558, -29.63096, 284.0328" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject NpcId="2005823" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="4261" Weight="4000" /> <!-- Bloodshower Atabb Chah -->
-						<TargetMob Id="4262" Weight="3000" /> <!-- Gore Horde Battle Drake -->
-						<TargetMob Id="4260" Weight="2000" /> <!-- Gore Horde Thaumaturge -->
-						<TargetMob Id="1724" Weight="1000" /> <!-- Gore Horde Lancer -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67592" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Heroic Reprise manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67592) == 6">
 				<GetTo ZoneId="145" XYZ="-177.0505, -31.36518, 310.6888" />
@@ -248,23 +211,7 @@
 				<TalkTo NpcId="1014897" XYZ="168.7495, 8.973653, 583.856" QuestId="67593" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67593) == 2">
-				<GetTo ZoneId="135" XYZ="-97.76465, 2.982128, 713.0693" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014899" XYZ="-97.76465, 2.982128, 713.0693" GuardianNPCId="4259" QuestId="67593" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-148.8293, 3.515815, 671.529" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject NpcId="2006340" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="4266" Weight="3000" /> <!-- Qiqirn Yolkshaker -->
-						<TargetMob Id="4265" Weight="2000" /> <!-- Qiqirn Eggcandler -->
-						<TargetMob Id="4267" Weight="1000" /> <!-- Yoyoroon Softhands -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67593" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Declaration of Blood manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67593) == 3">
 				<GetTo ZoneId="135" XYZ="-110.8874, 9.73618, 672.7245" />
@@ -324,21 +271,7 @@
 				<TalkTo NpcId="1014906" XYZ="-313.5271, 244.5048, 33.31042" QuestId="67594" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(67594) == 5">
-				<GetTo ZoneId="155" XYZ="-314.6258, 244.6202, 32.27283" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1014907" XYZ="-314.6258, 244.6202, 32.27283" QuestId="67594" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-463.3011, 211, -222.198" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4272" Weight="4000" /> <!-- Dark Plasma -->
-						<TargetMob Id="4271" Weight="3000" /> <!-- Dark Sprite -->
-						<TargetMob Id="4269" Weight="2000" /> <!-- Esteem -->
-						<TargetMob Id="4270" Weight="1000" /> <!-- Anguish -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67594" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Our Answer manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67594) == 255">
 				<GetTo ZoneId="155" XYZ="-431.2657, 211, -251.2093" />
@@ -453,22 +386,7 @@
 				<TalkTo NpcId="1015038" XYZ="210.4982, 302.2458, -166.888" QuestId="67597" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67597) == 2">
-				<GetTo ZoneId="155" XYZ="209.4301, 302.2567, -166.888" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1015039" XYZ="209.4301, 302.2567, -166.888" GuardianNPCId="4321" QuestId="67597" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="224.6639, 221.9059, 297.0613" Radius="90" />
-						<!-- Observatorium -->
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3317" Weight="4000" /> <!-- Ishgardian Archer -->
-						<TargetMob Id="3318" Weight="3000" /> <!-- Ishgardian Light Infantry -->
-						<TargetMob Id="4323" Weight="2000" /> <!-- Well-trained Temple Knight -->
-						<TargetMob Id="4322" Weight="1000" /> <!-- Temple Knight Heavy Infantry -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67597" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Kindred Spirits manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67597) == 3">
 				<GetTo ZoneId="155" XYZ="221.9424, 222.0014, 320.9734" />
@@ -572,25 +490,7 @@
 				<UseObject NpcId="2006350" XYZ="173.8459, -22.14087, 160.7843" Radius="10" QuestId="67599" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(67599) == 5">
-				<GetTo ZoneId="400" XYZ="-158.8007, -23.01701, 282.124" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1015049" XYZ="-158.8007, -23.01701, 282.124" QuestId="67599" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-158.8007, -23.01701, 282.124" Radius="90" />
-						<!-- Observatorium -->
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4326" Weight="7000" /> <!-- Matted Moogle -->
-						<TargetMob Id="4328" Weight="6000" /> <!-- Melodramatic Moogle -->
-						<TargetMob Id="4327" Weight="5000" /> <!-- Mordacious Moogle -->
-						<TargetMob Id="4329" Weight="4000" /> <!-- Merry Moogle Moogle -->
-						<TargetMob Id="4330" Weight="3000" /> <!-- One-minded Moogle -->
-						<TargetMob Id="4325" Weight="2000" /> <!-- Malcontent Moogle -->
-						<TargetMob Id="4324" Weight="1000" /> <!-- Unmoving Moogle -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67599" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Flame in the Abyss manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67599) == 6">
 				<GetTo ZoneId="400" XYZ="-158.1903, -22.96755, 275.8373" />
@@ -620,23 +520,7 @@
 				<TalkTo NpcId="1013970" XYZ="103.4104, 15.00001, 41.30615" QuestId="67600" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67600) == 2">
-				<GetTo ZoneId="397" XYZ="-347.5243, 91.63155, -558.8312" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1015052" XYZ="-347.5243, 91.63155, -558.8312" GuardianNPCId="4321" QuestId="67600" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-350.4921, 91.25378, -571.5107" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3317" Weight="6000" /> <!-- Ishgardian Archer -->
-						<TargetMob Id="3319" Weight="5000" /> <!-- Ishgardian Banneret -->
-						<TargetMob Id="4333" Weight="4000" /> <!-- Temple Knight Light Infantry -->
-						<TargetMob Id="4322" Weight="3000" /> <!-- Temple Knight Heavy Infantry -->
-						<TargetMob Id="4323" Weight="2000" /> <!-- Well-trained Temple Knight -->
-						<TargetMob Id="4332" Weight="1000" /> <!-- Ystride Godhand -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67600" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Absolution manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67600) == 255">
 				<GetTo ZoneId="418" XYZ="104.2344, 14.99999, 40.78735" />
@@ -876,36 +760,7 @@
 				<UseObject NpcId="2008669" XYZ="-387.9607, 51.83484, -626.3676" Radius="10" QuestId="68455" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(68455) == 5">
-				<GetTo ZoneId="620" XYZ="-624.7196, 58.3448, -484.4893" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1023073" XYZ="-624.7196, 58.3448, -484.4893" QuestId="68455" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-617.5602, 58.71369, -474.0806" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6306" Weight="19000" /> <!-- Impenetrable Veil -->
-						<TargetMob Id="4131" Weight="18000" /> <!-- Ser Paulecrain Coldfire -->
-						<TargetMob Id="6318" Weight="17000" /> <!-- Ser Hermenost the Levinlight -->
-						<TargetMob Id="6317" Weight="16000" /> <!-- Ser Ignasse of the Dragon's Tail -->
-						<TargetMob Id="6319" Weight="15000" /> <!-- Ser Guerrique the Cleaver -->
-						<TargetMob Id="3850" Weight="14000" /> <!-- Ser Grinnaux the Bull -->
-						<TargetMob Id="6314" Weight="13000" /> <!-- Ser Noudenet the Wise -->
-						<TargetMob Id="4142" Weight="12000" /> <!-- Ser Charibert the Stern -->
-						<TargetMob Id="6315" Weight="11000" /> <!-- Ser Haumeric the Valiant -->
-						<TargetMob Id="3849" Weight="10000" /> <!-- Ser Adelphel Brightblade -->
-						<TargetMob Id="6313" Weight="9000" /> <!-- Ser Janlenoux of the Steel Oath -->
-						<TargetMob Id="5244" Weight="8000" /> <!-- Magus of Darkness -->
-						<TargetMob Id="5242" Weight="7000" /> <!-- Ranger of Darkness -->
-						<TargetMob Id="5243" Weight="6000" /> <!-- Devout of Darkness -->
-						<TargetMob Id="5241" Weight="5000" /> <!-- Knight of Darkness -->
-						<TargetMob Id="5240" Weight="4000" /> <!-- Warrior of Darkness -->
-						<TargetMob Id="6320" Weight="3000" /> <!-- Very Reverend Archimandrite Ser Zephirin -->
-						<TargetMob Id="6304" Weight="2000" /> <!-- Hollow Temple Knight -->
-						<TargetMob Id="4332" Weight="1000" /> <!-- Ystride Godhand -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68455" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Our Compromise manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68455) == 6">
 				<WaitWhile Condition="GetQuestStep(68455) == 6" />

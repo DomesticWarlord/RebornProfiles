@@ -65,7 +65,7 @@
         <If condition="not IsOnMap(135)">
           <GetTo ZoneId="135" XYZ="-39.53078, 71.52117, 116.0553" />
         </If>
-        <FlyTo ZoneId="135" XYZ="144.4413, 47.81021, 169.5846" />
+        <FlyTo XYZ="144.4413, 47.81021, 169.5846" />
         <TalkTo NpcId="1042657" XYZ="144.6096, 48.02002, 171.1604" QuestId="70125" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70125) == 255">

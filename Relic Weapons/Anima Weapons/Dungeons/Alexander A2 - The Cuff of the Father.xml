@@ -49,7 +49,10 @@
 				</If>
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty/>
+					<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+					  <LLLeaveDuty />
+					</If>
 				</While>			
 			</If>
 		</If>

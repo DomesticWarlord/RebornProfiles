@@ -125,7 +125,10 @@
 				</If>
 				<While condition="DutyManager.InInstance">
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty />
+					<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+					  <LLLeaveDuty />
+					</If>
 				</While>
 			</If>
 
@@ -145,12 +148,12 @@
 				<Hotspot Radius="200" XYZ="200.0941,-7.629395E-06,0.05024901" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="Void Syrup" Id="3268" Weight="1" />
-				<TargetMob Name="Faultfinder" Id="3269" Weight="1" />
-				<TargetMob Name="Skainsmate " Id="3270" Weight="1" />
-				<TargetMob Name="Vodoriga Slicer" Id="3266" Weight="1" />
-				<TargetMob Name="Gneissic Gargoyle" Id="3267" Weight="1" />
-				<TargetMob Name="Bloodlapper" Id="1695" Weight="1" />
+				<TargetMob Id="3268" Weight="1" />
+				<TargetMob Id="3269" Weight="1" />
+				<TargetMob Id="3270" Weight="1" />
+				<TargetMob Id="3266" Weight="1" />
+				<TargetMob Id="3267" Weight="1" />
+				<TargetMob Id="1695" Weight="1" />
 			</TargetMobs>
 		</GrindArea>
 		<GrindArea name="Boogyman">
@@ -158,9 +161,9 @@
 				<Hotspot Radius="200" XYZ="200.1962,44,-153.6554" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="Boogyman" Id="3274" Weight="1" />
-				<TargetMob Name="Boogyman" Id="3275" Weight="1" />
-				<TargetMob Name="Bloodmoon Sacrifice" Id="3277" Weight="2" />
+				<TargetMob Id="3274" Weight="1" />
+				<TargetMob Id="3275" Weight="1" />
+				<TargetMob Id="3277" Weight="2" />
 			</TargetMobs>
 		</GrindArea>
 		<GrindArea name="Luminescence">
@@ -168,8 +171,8 @@
 				<Hotspot Radius="200" XYZ="200.1962,44,-153.6554" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="Luminescence" Id="3276" Weight="1" />
-				<TargetMob Name="Bloodmoon Sacrifice" Id="3277" Weight="2" />
+				<TargetMob Id="3276" Weight="1" />
+				<TargetMob Id="3277" Weight="2" />
 			</TargetMobs>
 		</GrindArea>
 		<GrindArea name="FinalBoss">
@@ -177,10 +180,10 @@
 				<Hotspot Radius="200" XYZ="200.0017,-4.768372E-06,235.6905" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="Ferdiad " Id="3280" Weight="1" />
-				<TargetMob Name="Wicked Jester" Id="3283" Weight="1000" />
-				<TargetMob Name="Suppuration " Id="3284" Weight="1000" />
-				<TargetMob Name="Troubadour " Id="3286" Weight="1000" />
+				<TargetMob Id="3280" Weight="1" />
+				<TargetMob Id="3283" Weight="1000" />
+				<TargetMob Id="3284" Weight="1000" />
+				<TargetMob Id="3286" Weight="1000" />
 			</TargetMobs>
 		</GrindArea>
 	</GrindAreas>

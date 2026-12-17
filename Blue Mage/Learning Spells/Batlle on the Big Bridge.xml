@@ -30,9 +30,7 @@
     </If>
     <If Condition="HasQuest(66740) and not IsQuestCompleted(66740) and GetQuestStep(66740) == 2">
       <LisbethTravel ZoneId="146" XYZ="-256.7704, 8.861147, 217.5086"/>
-      <WaitWhile Condition="not FateManager.WithinFate"/>
-      <RunCode Name="555"/>
-      <Grind GrindRef="555" While="HasQuest(66740) and GetQuestStep(66740) == 2"/>
+      <LLFate FateId="555" MinLevel="1" MaxLevel="100" UseFlight="False" Timeout="600" While="GetQuestStep(66740) == 2" />
     </If>
     <If Condition="HasQuest(66740) and not IsQuestCompleted(66740) and GetQuestStep(66740) == 3">
       <LisbethTravel ZoneId="145" XYZ="-464.1642, -26.94504, 85.40466"/>
@@ -40,7 +38,7 @@
     </If>
     <If Condition="HasQuest(66740) and not IsQuestCompleted(66740) and GetQuestStep(66740) == 255">
       <LisbethTravel ZoneId="146" XYZ="4.483184, 7.274037, 885.5565"/>
-      <TurnIn QuestId="66740" NpcId="1005710" DialogOption="1" XYZ="4.483184, 7.274037, 885.5565"/>
+      <TurnIn QuestId="66740" NpcId="1005710" XYZ="4.483184, 7.274037, 885.5565"/>
     </If>
 		
     <!-- Back in the Saddle (Level 50) -->
@@ -302,7 +300,12 @@
 				<Grind GrindRef="Gilgamesh2" While="GameObjectManager.GetObjectByNPCId(2665)"/>
 				<While condition="DutyManager.InInstance">	
 					<WaitTimer WaitTime="5" />
-					<LLLeaveDuty/>
+					<If Condition="DutyManager.InInstance and PartyManager.IsInParty and DirectorManager.ActiveDirector != null and not IsDutyEnded()">
+					  <UserDialog IsBotContinueAllowed="False" DialogText="This route is for solo farming. Finish the duty with your party and restart outside the instance." />
+					</If>
+					<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and (not PartyManager.IsInParty or IsDutyEnded())">
+					  <LLLeaveDuty />
+					</If>
 				</While>							
 			</If>
 		

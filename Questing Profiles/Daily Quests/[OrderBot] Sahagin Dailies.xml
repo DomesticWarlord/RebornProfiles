@@ -27,8 +27,12 @@ Authors:  Sodimm.
       <TalkTo NpcId="1008826" XYZ="508.2322, 9.926134, 251.4534" QuestId="66910" StepId="1"/>
 	</If>  
 	<If Condition="GetQuestStep(66910) == 2">
-		<TalkTo NpcId="1008832" XYZ="510.9789,8.979649,259.3881" Radius="25" condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item2 == 0"/>
-		<TalkTo NpcId="1008831" XYZ="514.4274,8.931801,254.322" Radius="25" condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item2 == 1"/>
+		<If Condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item2 == 0">
+          <TalkTo NpcId="1008832" XYZ="510.9789,8.979649,259.3881"/>
+		</If>
+		<If Condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item2 == 1">
+          <TalkTo NpcId="1008831" XYZ="514.4274,8.931801,254.322"/>
+		</If>
 		<UseItem ItemId="2001288" NpcIds="1008830" XYZ="519.2491,8.867149,245.8075" Radius="25" condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item1 == 0"/>
 		<UseItem ItemId="2001288" NpcIds="1008829" XYZ="497.1542,12.65078,245.0751" Radius="25" condition="GetQuestStep(66910) == 2 and GetQuestById(66910).GetTodoArgs(2, 0).Item1 == 1"/>	
 	</If>
@@ -316,7 +320,7 @@ Authors:  Sodimm.
         <NoCombatMoveTo XYZ="-239.2767, -42.13019, 15.2132"/>
         <UseTransport NpcId="1005946" XYZ="-239.2767, -42.13019, 15.2132" QuestId="66943"/>
       </If>
-      <UseObject NpcIds="1008912,1008913,1008914,1008915" QuestId="66943" StepId="1" Distance="5">
+      <UseObject NpcIds="1008912,1008913,1008914,1008915" QuestId="66943" StepId="1" UseDistance="5">
         <HotSpots>
           <HotSpot XYZ="-846.8605, -25.65275, 962.0354" Radius="20"/>
           <HotSpot XYZ="-862.8214, -20.65275, 966.308" Radius="20"/>

@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Thaumaturge -->
 		<If Condition="not IsQuestCompleted(65880) and Core.Me.Levels[ClassJobType.Thaumaturge] == 0">
 			<LLToast Message="Beginning Thaumaturge class quest 'Way of the Thaumaturge'"/>
@@ -282,28 +281,7 @@
 				<TalkTo NpcId="1001711" XYZ="-241.6266, 18.8, 83.32947" QuestId="65886" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65886) == 4">
-				<!-- Designated Location -->
-				<GetTo ZoneId="145" XYZ="-24.88751, -25.34528, 321.95" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2001470" XYZ="-24.88751, -25.34528, 321.95" QuestId="65886" StepId="4">
-					<HotSpots>
-						<!-- Mormo's Urn -->
-						<HotSpot XYZ="100.9384, -24.09399, 256.9772" Radius="10" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Mormo's Urn" NpcId="2001471" XYZ="100.9384, -24.09399, 256.9772" />
-					</InteractObjects>
-					<TargetMobs>
-						<!-- Diligence of the Alacran -->
-						<TargetMob Id="1306" Weight="3000" />
-						<!-- Kindness Of The Alacran -->
-						<TargetMob Id="757" Weight="2000" />
-						<!-- Temperance Of The Alacran -->
-						<TargetMob Id="756" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65886" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Threat of Superiority manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65886) == 255">
 				<!-- Cocobezi -->
@@ -352,29 +330,9 @@
 				<GetTo ZoneId="140" XYZ="14.41974, 22.15717, 72.3125" />
 				<HandOver ItemId="2000420,2000421,2000433" QuestId="65887" StepId="4" NpcId="1002305" XYZ="14.41974, 22.15717, 72.3125" />
 			</If>
-			<While Condition="GetQuestStep(65887) == 5">
-				<!-- Coastline -->
-				<GetTo ZoneId="140" XYZ="97.17191, 20.82853, 51.70921" />
-				<Dismount/>
-				<RunCode Name="The_Threat_of_Perplexity" />
-				<NoCombatMoveTo Name="Destination" XYZ="150.7134, 18.78381, -5.752686" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2001472" XYZ="150.7134, 18.78381, -5.752686" QuestId="65887" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="150.9649, 18.73823, -5.603077" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Seemingly Ordinary Imp -->
-						<TargetMob Id="766" Weight="2000" />
-						<!-- Soulsucker Imp -->
-						<TargetMob Id="765" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-				<NoCombatMoveTo Name="Jump Spot" XYZ="104.5747, 17.53689, 45.18474" />
-				<RunCode Name="The_Threat_of_Perplexity2" />
-			</While>
+			<If Condition="GetQuestStep(65887) == 5">
+			  <UserDialog QuestId="65887" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Threat of Perplexity manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(65887) == 6">
 				<!-- Cocobusi -->
 				<GetTo ZoneId="140" XYZ="14.41974, 22.15717, 72.3125" />
@@ -435,24 +393,7 @@
 				<HandOver ItemId="2000425" QuestId="65888" StepId="4" NpcId="1001709" XYZ="-240.4975, 18.7, 85.58777" />
 			</If>
 			<If Condition="GetQuestStep(65888) == 5">
-				<!-- Cocobuki -->
-				<GetTo ZoneId="145" XYZ="184.8934, 3.180922, -338.6436" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1002310" XYZ="184.8934, 3.180922, -338.6436" QuestId="65888" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="189.0239, 3.180922, -334.4384" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Void Dross -->
-						<TargetMob Id="783" Weight="3000" />
-						<!-- Void Herald -->
-						<TargetMob Id="782" Weight="2000" />
-						<!-- Void Jumper -->
-						<TargetMob Id="781" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65888" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Hidden Chapter manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65888) == 255">
 				<!-- Cocobuki -->
@@ -509,23 +450,7 @@
 				<TalkTo NpcId="1002315" XYZ="-392.3248, 23.55769, -546.9902" QuestId="65889" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65889) == 5">
-				<!-- Maimed Marauder -->
-				<GetTo ZoneId="140" XYZ="-269.8558, 15.34657, -718.1354" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<TalkTo NpcId="1002317" XYZ="-269.8558, 15.34657, -718.1354" SelectStringOverride="0" BlacklistAfter="True" />
-				<LLSimpleDuty InteractNpcId="1002317" XYZ="-269.8558, 15.34657, -718.1354" QuestId="65889" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-203.04, 14.63993, -736.2756" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Void Warrior -->
-						<TargetMob Id="841" Weight="1000" />
-						<!-- Mormo -->
-						<TargetMob Id="1221" Weight="2000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65889" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Facing Your Demons manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65889) == 255">
 				<!-- Cocobuki -->
@@ -684,21 +609,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66612) == 1">
-				<GetTo ZoneId="153" XYZ="374.2885, 3.40271, 161.7303" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2002433" XYZ="374.2885, 3.40271, 161.7303" QuestId="66612" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="375.312, 2.313976, 158.28" Radius="30" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2096" Weight="4000" /> <!-- Planar Fissure -->
-						<TargetMob Id="1933" Weight="3000" /> <!-- Void Echo -->
-						<TargetMob Id="1932" Weight="2000" /> <!-- Void Tyrant -->
-						<TargetMob Id="1931" Weight="1000" /> <!-- Planebreaker -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66612" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Voidgate Breathes Gloomy manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66612) == 2">
 				<GetTo ZoneId="153" XYZ="376.1501, 3.009833, 161.7609" />
@@ -777,23 +688,7 @@
 				<TalkTo NpcId="1006752" XYZ="87.5105, 18, 113.7255" QuestId="66614" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(66614) == 2">
-				<GetTo ZoneId="146" XYZ="-424.2095, 5.300763, -25.12411" />
-				<Dismount />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty XYZ="-432.3785, 6.373979, -15.91354" QuestId="66614" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-462.0845, -3.164931, 53.24925" Radius="30" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2102" Weight="5000" /> <!-- Dark Plasma -->
-						<TargetMob Id="2103" Weight="4000" /> <!-- Void Trumpeter -->
-						<TargetMob Id="2097" Weight="3000" /> <!-- Voidgate -->
-						<TargetMob Id="2101" Weight="2000" /> <!-- Void Lantern -->
-						<TargetMob Id="2100" Weight="1000" /> <!-- Barbatos -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66614" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Always Bet on Black manually, then restart this profile." />
 			</If>
 			<While Condition="GetQuestStep(66614) == 3">
 				<GetTo ZoneId="146" XYZ="-458.7015, -3.164927, 63.37073" />
@@ -884,7 +779,7 @@
 					<GetTo ZoneId="139" XYZ="409.4757, -3.4, 198.9929" />
 				</If>
 				<If Condition="IsOnMap(139) and not (IsOnSubMap(177) or IsOnSubMap(178) or IsOnSubMap(239) or IsOnSubMap(240) or IsOnSubMap(241))">
-					<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
+					<UseTransport InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
 				</If>
 				<GetTo ZoneId="139" XYZ="409.4757, -3.4, 198.9929" />
 				<TalkTo NpcId="1013047" XYZ="409.4757, -3.4, 198.9929" QuestId="67216" StepId="1" />
@@ -894,7 +789,7 @@
 					<GetTo ZoneId="139" XYZ="377.6454, 0.7781982, -3.616455" />
 				</If>
 				<If Condition="IsOnMap(139) and not (IsOnSubMap(177) or IsOnSubMap(178) or IsOnSubMap(239) or IsOnSubMap(240) or IsOnSubMap(241))">
-					<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
+					<UseTransport InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
 				</If>
 				<GetTo ZoneId="139" XYZ="377.6454, 0.7781982, -3.616455" />
 				<UseObject NpcId="2005469" XYZ="377.6454, 0.7781982, -3.616455" Radius="10" QuestId="67216" StepId="2" />
@@ -904,7 +799,7 @@
 					<GetTo ZoneId="139" XYZ="399.0996, -3.4, 11.21539" />
 				</If>
 				<If Condition="IsOnMap(139) and not (IsOnSubMap(177) or IsOnSubMap(178) or IsOnSubMap(239) or IsOnSubMap(240) or IsOnSubMap(241))">
-					<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
+					<UseTransport InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
 				</If>
 				<GetTo ZoneId="139" XYZ="399.0996, -3.4, 11.21539" />
 				<Grind while="HasQuest(67216) and GetQuestStep(67216) == 3">
@@ -923,7 +818,7 @@
 					<GetTo ZoneId="139" XYZ="399.0996, -3.4, 11.21539" />
 				</If>
 				<If Condition="IsOnMap(139) and not (IsOnSubMap(177) or IsOnSubMap(178) or IsOnSubMap(239) or IsOnSubMap(240) or IsOnSubMap(241))">
-					<UseTransport Name="Ferry Skipper" InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
+					<UseTransport InteractDistance="3.0" NpcId="1003586" XYZ="-342.1226, -1.024988, 111.467" />
 				</If>
 				<GetTo ZoneId="139" XYZ="399.0996, -3.4, 11.21539" />
 				<TalkTo NpcId="1013048" XYZ="399.0996, -3.4, 11.21539" QuestId="67216" StepId="4" />
@@ -957,7 +852,6 @@
 						<TargetMobs>
 							<TargetMob Id="4079" /> <!-- Defiant Mage -->
 						</TargetMobs>
-
 
 					</GrindArea>
 				</Grind>
@@ -1005,22 +899,7 @@
 				<UseObject NpcId="1013064" XYZ="-308.3391, 126.0998, -14.84705" QuestId="67218" StepId="4" Condition="GetQuestById(67218).QuestI8A == 2" />
 			</While>
 			<If Condition="GetQuestStep(67218) == 5">
-				<GetTo ZoneId="397" XYZ="-67.00244, 98.04463, 189.9901" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013065" XYZ="-67.00244, 98.04463, 189.9901" QuestId="67218" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-80.37748, 98.04464, 256.4148" Radius="180" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2096" Weight="20000" /> <!-- Planar Fissure -->
-						<TargetMob Id="4175" Weight="4000" /> <!-- Deepvoid Sludge -->
-						<TargetMob Id="4176" Weight="3000" /> <!-- Deepvoid Planebreaker -->
-						<TargetMob Id="4174" Weight="2000" /> <!-- Defiant Strike Mage -->
-						<TargetMob Id="4173" Weight="1000" /> <!-- Defiant Burn Mage -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67218" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Destruction in the Name of Justice manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67218) == 255">
 				<GetTo ZoneId="131" XYZ="87.5105, 18, 113.7255" />
@@ -1042,27 +921,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(67219) == 1">
-				<GetTo ZoneId="145" XYZ="385.275, -18.74231, 273.0907" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013066" XYZ="385.275, -18.74231, 273.0907" QuestId="67219" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="436.8613, -32.93616, 293.6362" Radius="90" /> <!-- Burning Wall Path -->
-						<HotSpot XYZ="474.1054, -44.50378, 282.5573" Radius="90" /> <!-- Burning Wall Path -->
-						<HotSpot XYZ="494.9261, -62.72339, 242.981" Radius="90" /> <!-- Burning Wall Path -->
-						<HotSpot XYZ="432.5475, -64.41454, 202.3499" Radius="90" /> <!-- Barghest -->
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="2347" Weight="7000" /> <!-- Planar Fissure -->
-						<TargetMob Id="3224" Weight="6000" /> <!-- Head Of Thunder -->
-						<TargetMob Id="3223" Weight="5000" /> <!-- Head Of Ice -->
-						<TargetMob Id="4180" Weight="4000" /> <!-- Deepvoid Devilet -->
-						<TargetMob Id="4174" Weight="3000" /> <!-- Defiant Strike Mage -->
-						<TargetMob Id="4173" Weight="2000" /> <!-- Defiant Burn Mage -->
-						<TargetMob Id="4179" Weight="1000" /> <!-- Barghest -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67219" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Defiant Ones manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67219) == 2">
 				<WaitWhile Condition="GetQuestStep(67219) == 2" />
@@ -1105,23 +964,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(68124) == 1">
-				<GetTo ZoneId="146" XYZ="-428.0709, 5.935945, -21.03935" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1020959" XYZ="-463.1571, -3.164927, 61.26489" QuestId="68124" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-463.0016, -3.164927, 58.91371" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6662" Weight="5000" /> <!-- Origins of Thunder -->
-						<TargetMob Id="6658" Weight="4000" /> <!-- Summoning Circle -->
-						<TargetMob Id="6659" Weight="3000" /> <!-- Blizzard Sprite -->
-						<TargetMob Id="6660" Weight="2000" /> <!-- Summoned Golem -->
-						<TargetMob Id="5648" Weight="1000" /> <!-- Shatotto -->
-					</TargetMobs>
-				</LLSimpleDuty>
-				<WaitWhile Condition="not GetQuestStep(68124) == 255" />
+			  <UserDialog QuestId="68124" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Shades of Shatotto manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68124) == 255">
 				<GetTo ZoneId="131" XYZ="87.5105, 18, 113.7255" />
@@ -1276,21 +1119,7 @@
 				<TalkTo NpcId="1011935" XYZ="-285.6337, 39.04305, 53.72693" QuestId="68128" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(68128) == 3">
-				<GetTo ZoneId="398" XYZ="-287.1901, 39.04307, 44.47998" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1021102" XYZ="-287.1901, 39.04307, 44.47998" QuestId="68128" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-105.4156, 348.1758, -391.5558" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6656" Weight="8000" /> <!-- Crimson Shard -->
-						<TargetMob Id="6657" Weight="7000" /> <!-- Sable Shard -->
-						<TargetMob Id="6661" Weight="2000" /> <!-- Gemstone Golem -->
-						<TargetMob Id="5649" Weight="1000" /> <!-- Gemstone Golem -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68128" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for One Golem to Rule Them All manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68128) == 4">
 				<WaitWhile Condition="GetQuestStep(68128) == 4" />
@@ -1381,17 +1210,6 @@
 				ff14bot.Managers.MovementManager.MoveStop();
 			]]>
 		</CodeChunk>
-		<CodeChunk Name="Fire_III_Golem">
-			<![CDATA[
-			        uint[] questNpcIds = { 2007872, 2007873, 2007874 };
-			var npcId = GameObjectManager.GameObjects.Where(r => r.IsTargetable && questNpcIds.Contains(r.NpcId)).OrderBy(r => r.Distance()).FirstOrDefault();
 
-            npcId.Target();
-
-			ActionManager.DoAction("Fire III", Core.Target);
-                    await Coroutine.Sleep(10000);
-
-			]]>
-		</CodeChunk>
 	</CodeChunks>
 </Profile>

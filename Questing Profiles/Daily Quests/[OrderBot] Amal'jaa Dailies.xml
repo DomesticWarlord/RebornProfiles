@@ -731,7 +731,7 @@ Modified: DomesticWarlord86
       <TalkTo NpcId="1005860" XYZ="-123.7355, -1.773061, 2.334595" QuestId="66782" StepId="1"/>
     </If>
     <If Condition="HasQuest(66782) and GetQuestStep(66782) == 2">
-      <SoUseSpell SpellId="1764" NpcIds="2003197, 2003199" Distance="5" QuestId="66782" StepId="2">
+      <SoUseSpell SpellId="1764" NpcIds="2003197, 2003199" UseDistance="5" QuestId="66782" StepId="2">
         <HotSpots>
           <HotSpot XYZ="45.5481, 22.04926, 34.40906" Radius="5"/>
           <HotSpot XYZ="361.0742, 13.38208, -35.69086" Radius="5"/>

@@ -31,11 +31,11 @@ Aura Name: Precision, Aura Id: 3710
         <If condition="not IsOnMap(145)">
           <TeleportTo Name="Camp Drybone" AetheryteId="18" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="145" XYZ="341.2873, -7.693983, 151.89561" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="341.2873, -7.693983, 151.89561" Land="True" />
         <TalkTo NpcId="1046044" XYZ="346.33398, -6.979388, 151.90344" QuestId="70332" StepId="1" />
       </If>
       <If Condition="GetQuestStep(70332) == 2">
-        <FlyTo AllowedVariance="1" ZoneId="145" XYZ="343.99274, -7.039487, 154.02226" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="343.99274, -7.039487, 154.02226" Land="True" />
         <Snipe NpcId="2013582" XYZ="347.219, -6.668213, 155.04688" QuestId="70332" StepId="2" />
       </If>
       <If Condition="GetQuestStep(70332) == 3">
@@ -99,23 +99,7 @@ Aura Name: Precision, Aura Id: 3710
         </If>
       </If>
       <If Condition="GetQuestStep(70334) == 1">
-        <If condition="not IsOnMap(1166)">
-          <GetTo ZoneId="133" XYZ="-32.539883, 10.431727, -257.36435" />
-        </If>
-        <LLSimpleDuty InteractInCombat="True" InteractNpcId="1046055" XYZ="-32.539883, 10.431727, -257.36435" QuestId="70334" StepId="1">
-          <InteractObjects>
-            <InteractObject Name="Defend Clive" NpcId="2013511" />
-          </InteractObjects>
-          <Hotspots>
-            <Hotspot Radius="90" XYZ="-15, 7.1054274E-15, 0" name="Name" />
-          </Hotspots>
-          <TargetMobs>
-            <TargetMob Id="12564" Weight="1" /> <!-- Infernal Shadow -->
-          </TargetMobs>
-        </LLSimpleDuty>
-        <!--
-        <UserDialog IsBotContinueAllowed="False" DialogText="This fight contains an ATM that RB cannot perform, pleease complete it manually. Use the dodge ability when the NPC tells you to." />
-      -->
+        <UserDialog QuestId="70334" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for quest 70334 manually, then restart this profile." />
       </If>
       <If Condition="GetQuestStep(70334) == 2">
         <WaitWhile condition="GetQuestStep(70334) == 2" />
@@ -124,14 +108,14 @@ Aura Name: Precision, Aura Id: 3710
         <If condition="not IsOnMap(145)">
           <TeleportTo Name="Camp Drybone" AetheryteId="18" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="145" XYZ="433.05728, 7.094205, 154.12558" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="433.05728, 7.094205, 154.12558" Land="True" />
         <TalkTo NpcId="1046054" XYZ="434.1648, 7.745693, 152.14758" QuestId="70334" StepId="3" />
       </If>
       <If Condition="GetQuestStep(70334) == 4">
         <If condition="not IsOnMap(145)">
           <TeleportTo Name="Camp Drybone" AetheryteId="18" />
         </If>
-        <FlyTo AllowedVariance="1" ZoneId="145" XYZ="433.05728, 7.094205, 154.12558" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="433.05728, 7.094205, 154.12558" Land="True" />
         <TalkTo NpcId="1046052" XYZ="433.40198, 7.738654, 151.38477" QuestId="70334" StepId="4" />
       </If>
       <If Condition="GetQuestStep(70334) == 5">
@@ -145,7 +129,7 @@ Aura Name: Precision, Aura Id: 3710
         <TalkTo NpcId="1046052" XYZ="456.5805, -3.714738, 282.97458" QuestId="70334" StepId="5" />
       </If>
       <If Condition="GetQuestStep(70334) == 255">
-        <FlyTo AllowedVariance="1" ZoneId="145" XYZ="457.7753, -3.6990569, 284.17978" Land="True" />
+        <FlyTo AllowedVariance="1" XYZ="457.7753, -3.6990569, 284.17978" Land="True" />
         <TurnIn QuestId="70334" NpcId="1046056" XYZ="461.14282, -4.926489, 275.80676" />
       </If>
     </If>
@@ -216,7 +200,7 @@ Aura Name: Precision, Aura Id: 3710
 	</CodeChunk>
     <CodeChunk Type="Definition" Name="PlayerAura">
 		<![CDATA[
-		
+
       public const int Precision = 3710;
 
 		]]>

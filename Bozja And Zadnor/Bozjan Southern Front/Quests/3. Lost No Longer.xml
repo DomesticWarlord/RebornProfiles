@@ -5,7 +5,7 @@
 -->
 <Profile>
   <Name>Lost No Longer</Name>
-  <BehaviorDirectory>Lost No Longer</BehaviorDirectory>
+  <BehaviorDirectory />
   <Order>
   
     <!-- Lost No Longer -->
@@ -16,10 +16,10 @@
 			</If>
 			<GetTo ZoneId="759" XYZ="126.2195, -4.178713, 97.66013"/>
 			<UseTransport NpcId="1032884" InteractDistance="3.0" XYZ="127.2754, -4.178713, 98.68005"/>
-			<NoCombatMoveTo ZoneId="915" XYZ="-27.72526, -0.5876654, -33.76041"/>
+			<NoCombatMoveTo XYZ="-27.72526, -0.5876654, -33.76041"/>
 			<RunCode name="EnterBozjan"/>
 		</If>	
-      <NoCombatMoveTo ZoneId="920" XYZ="-184.2033, 5, 813.766"/>
+      <NoCombatMoveTo XYZ="-184.2033, 5, 813.766"/>
       <If Condition="IsQuestAcceptQualified(69480)">
         <LLPickupQuest QuestId="69480" NpcId="1034006"/>
       </If>
@@ -30,7 +30,7 @@
 		<Grind GrindRef="Bozjan Nepenthes" while="not HasAtLeast(30886,1)"/>
 	  </If>	
       <If Condition="HasAtLeast(30886,1)">
-		  <NoCombatMoveTo ZoneId="920" XYZ="-185.3395, 5, 812.8176"/>
+		  <NoCombatMoveTo XYZ="-185.3395, 5, 812.8176"/>
 		  <TurnIn QuestId="69480" NpcId="1034006" XYZ="-182.7268, 5, 813.2295"/>
 	  </If>	  	
     </If>

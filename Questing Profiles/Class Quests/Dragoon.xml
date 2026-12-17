@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- Way of the Lancer -->
 		<If Condition="not IsQuestCompleted(65668) and Core.Me.Levels[ClassJobType.Lancer] == 0">
 			<LLToast Message="Beginning Lancer class quest 'Way of the Lancer'"/>
@@ -59,7 +58,6 @@
 								<TargetMob Id="37" /> <!-- Ground Squirrel -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -74,7 +72,6 @@
 								<TargetMob Id="49" /> <!-- Little Ladybug -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -88,7 +85,6 @@
 							<TargetMobs>
 								<TargetMob Id="47" /> <!-- Forest Funguar -->
 							</TargetMobs>
-
 
 						</GrindArea>
 					</Grind>
@@ -245,22 +241,7 @@
 				<TalkTo NpcId="1001194" XYZ="-416.3729, 0.1067505, 60.99023" QuestId="65591" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65591) == 4">
-				<!-- Lifemend Stump -->
-				<GetTo ZoneId="148" XYZ="267.5669, -0.5951538, -253.8339" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000920" XYZ="267.5669, -0.5951538, -253.8339" QuestId="65591" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="297.8851, -1.165445, -282.7312" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Pack Wolf -->
-						<TargetMob Id="212" Weight="2000" />
-						<!-- Alpha Wolf -->
-						<TargetMob Id="608" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65591" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Dangerous Proposition manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65591) == 255">
 				<!-- Ywain -->
@@ -283,23 +264,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(65592) == 1">
-				<GetTo ZoneId="133" XYZ="157.5188, 16.18976, -273.6401" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000977" XYZ="157.5188, 16.18976, -273.6401" QuestId="65592" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="157.5188, 16.18976, -273.6401" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Soft-spoken Lancer -->
-						<TargetMob Id="609" Weight="3000" />
-						<!-- Grizzled Lancer -->
-						<TargetMob Id="610" Weight="2000" />
-						<!-- Sharp-eyed Lancer -->
-						<TargetMob Id="611" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65592" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Lance of Destiny manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65592) == 2">
 				<GetTo ZoneId="133" XYZ="157.7019, 15.90038, -270.3442" />
@@ -324,25 +289,7 @@
 				<HandOver ItemId="2000236" QuestId="65592" StepId="4" NpcId="2000089" XYZ="-238.6664, 11.8562, 29.00732" />
 			</If>
 			<If Condition="GetQuestStep(65592) == 5">
-				<GetTo ZoneId="152" XYZ="-238.941, 11.55096, 29.06836" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000978" XYZ="-238.941, 11.55096, 29.06836" QuestId="65592" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-220.5199, 11.15725, 42.55413" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Water Sprite -->
-						<TargetMob Id="56" Weight="4000" />
-						<!-- Fire Sprite -->
-						<TargetMob Id="116" Weight="3000" />
-						<!-- Wild Hog -->
-						<TargetMob Id="15" Weight="2000" />
-						<!-- Kamapuaa -->
-						<TargetMob Id="1942" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65592" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Lance of Destiny manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65592) == 255">
 				<GetTo ZoneId="133" XYZ="157.7019, 15.90038, -270.3442" />
@@ -442,35 +389,11 @@
 					<PickupQuest NpcId="1000254" QuestId="65975" XYZ="157.7019, 15.90038, -270.3442" />
 				</If>
 			</If>
-			<While Condition="GetQuestStep(65975) == 1">
-				<GetTo ZoneId="148" XYZ="-389.2424, 65.53748, -186.5721" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2000924" XYZ="-389.24243, 65.537476, -186.57214" QuestId="65975" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-394.4528, 60.26678, -164.9411" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="130" /> <!-- Lindwurm -->
-					</TargetMobs>
-				</LLSimpleDuty>
-			</While>
+			<If Condition="GetQuestStep(65975) == 1">
+			  <UserDialog QuestId="65975" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Proof of Might manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(65975) == 2">
-				<GetTo ZoneId="154" XYZ="-287.007, -54.43104, 289.9977" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1000448" XYZ="-287.007, -54.43104, 289.9977" QuestId="65975" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-285.6054, -54.55751, 290.0838" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1890" Weight="3000" /> <!-- Spurned Soul (THM) -->
-						<TargetMob Id="1891" Weight="2000" /> <!-- Spurned Soul (LNC) -->
-						<TargetMob Id="614" Weight="1000" /> <!-- Foulques of the Mist -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65975" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Proof of Might manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65975) == 255">
 				<GetTo ZoneId="133" XYZ="157.7019, 15.90038, -270.3442" />
@@ -733,19 +656,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(66608) == 1">
-				<GetTo ZoneId="155" XYZ="267.7763, 362.4986, -579.3155" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty XYZ="267.77, 362.4986, -583.3155" QuestId="66608" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="264.0945, 359.1, -679.7341" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="1639" Weight="2000" /> <!-- The Dragon's Eye -->
-						<TargetMob Id="1394" Weight="1000" /> <!-- Estinien Wyrmblood -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="66608" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Into the Dragon's Maw manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(66608) == 255">
 				<GetTo ZoneId="155" XYZ="217.8835, 222, 345.3269" />
@@ -869,20 +780,7 @@
 				<TalkTo NpcId="1013450" XYZ="84.30603, 23.97913, -12.80237" QuestId="67228" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(67228) == 2">
-				<GetTo ZoneId="397" XYZ="489.8298, 164.7244, 266.2546" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013456" XYZ="489.8298, 164.7244, 266.2546" QuestId="67228" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="492.5759, 164.502, 261.6535" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3338" Weight="3000" /> <!-- Horde Runner -->
-						<TargetMob Id="3326" Weight="2000" /> <!-- Horde Aevis -->
-						<TargetMob Id="3339" Weight="1000" /> <!-- Assault Wyvern -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67228" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Sworn Upon a Lance manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67228) == 3">
 				<GetTo ZoneId="397" XYZ="492.8815, 164.6694, 265.0645" />
@@ -1000,18 +898,7 @@
 				<TalkTo NpcId="1013489" XYZ="-429.099, 121.5991, -309.4988" QuestId="67231" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(67231) == 4">
-				<GetTo ZoneId="397" XYZ="-505.3026, 120.6116, -311.3909" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013494" XYZ="-505.3026, 120.6116, -311.3909" GuardianNPCId="4191" QuestId="67231" StepId="4">
-					<HotSpots>
-						<HotSpot XYZ="-505.3026, 120.6116, -311.3909" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="4190" Weight="3000" /> <!-- Graoully -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67231" StepId="4" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Dragoon's Fate manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67231) == 255">
 				<GetTo ZoneId="397" XYZ="-505.3026, 120.6116, -311.3909" />
@@ -1153,20 +1040,7 @@
 				<TalkTo NpcId="1022560" XYZ="528.4656, -19.45055, 273.3348" QuestId="68449" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(68449) == 5">
-				<GetTo ZoneId="622" XYZ="-288.4718, 60.05396, -328.1148" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1022561" XYZ="-288.4718, 60.05396, -328.1148" QuestId="68449" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-339.3227, 69.81925, -389.2232" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6350" Weight="3000" /> <!-- The Right Wing of Injury -->
-						<TargetMob Id="6349" Weight="2000" /> <!-- The Left Wing of Tragedy -->
-						<TargetMob Id="6347" Weight="1000" /> <!-- Faunehm -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68449" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Dark as the Night Sky manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68449) == 6">
 				<WaitWhile Condition="not GetQuestStep(68449) == 7" />
@@ -1194,28 +1068,10 @@
 					<PickupQuest NpcId="1022560" QuestId="68450" XYZ="528.4656, -19.45055, 273.3348" />
 				</If>
 			</If>
-			<While Condition="GetQuestStep(68450) == 1">
-				<If Condition="not DutyManager.InInstance">
-					<GetTo ZoneId="622" XYZ="-494.3466, 71.27808, -509.514" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<RunCode Name="DutyCommenceLancer" />
-				</If>
-				<If Condition="DutyManager.InInstance">
-					<MoveTo XYZ="-6.086387, -0.5000004, 246.786" UseMesh="False" InCombat="True" />
-					<Grind while="DutyManager.InInstance">
-						<GrindArea name="Dragon_Sound">
-							<HotSpots>
-								<HotSpot XYZ="-6.086387, -0.5000004, 246.786" Radius="90" />
-							</HotSpots>
-							<TargetMobs>
-								<TargetMob Id="6347" /> <!-- Faunehm -->
-							</TargetMobs>
-						</GrindArea>
-					</Grind>
-				</If>
-			</While>
+			<If Condition="GetQuestStep(68450) == 1">
+			  <GetTo ZoneId="622" XYZ="-494.3466, 71.27808, -509.514" />
+			  <UserDialog IsBotContinueAllowed="False" DialogText="Complete the solo battle for quest 68450 manually and restart this job profile." />
+			</If>
 			<If Condition="GetQuestStep(68450) == 2">
 				<WaitWhile Condition="not GetQuestStep(68450) == 255" />
 			</If>

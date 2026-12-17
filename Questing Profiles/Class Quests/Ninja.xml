@@ -13,7 +13,6 @@
 		<Hook Name="KillMobs" Operation="A" Location="TreeStart" />
 		<Hook Name="CloseHowTo" Operation="A" Location="TreeStart" />
 
-
 		<!-- So You Want to Be a Rogue -->
 		<If Condition="not IsQuestCompleted(65637)">
 			<LLToast Message="Beginning Rogue class quest 'So You Want to Be a Rogue'"/>
@@ -57,7 +56,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -77,7 +76,6 @@
 								<TargetMob Id="640" /> <!-- Pugil -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -91,7 +89,6 @@
 							<TargetMobs>
 								<TargetMob Id="417" /> <!-- Wharf Rat -->
 							</TargetMobs>
-
 
 						</GrindArea>
 					</Grind>
@@ -107,7 +104,6 @@
 								<TargetMob Id="392" /> <!-- Lost Lamb -->
 							</TargetMobs>
 
-
 						</GrindArea>
 					</Grind>
 				</If>
@@ -118,7 +114,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TurnIn QuestId="65640" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -138,7 +134,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -152,7 +148,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<GetTo ZoneId="129" XYZ="-150.988, -129.4397, 266.3157" />
 				<TalkTo NpcId="1010197" XYZ="-150.988, -129.4397, 266.3157" QuestId="65646" StepId="1" />
@@ -168,7 +164,6 @@
 							<TargetMob Id="563" />
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -178,14 +173,14 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<GetTo ZoneId="129" XYZ="-150.988, -129.4397, 266.3157" />
 				<TalkTo NpcId="1010197" XYZ="-150.988, -129.4397, 266.3157" QuestId="65646" StepId="3" />
 			</If>
 			<If Condition="GetQuestStep(65646) == 4">
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &lt; 10">
-					<UseTransport Name="Guild Exit" InteractDistance="3.0" NpcId="2004936" XYZ="-151.9036, -128.1606, 256.8551" />
+					<UseTransport InteractDistance="3.0" NpcId="2004936" XYZ="-151.9036, -128.1606, 256.8551" />
 				</If>
 				<GetTo ZoneId="128" XYZ="13.41266, 40.2, -13.26007" />
 				<TalkTo NpcId="1005411" SelectStringOverride="2" XYZ="13.41266, 40.2, -13.26007" QuestId="65646" StepId="4" />
@@ -205,7 +200,6 @@
 							<TargetMob Id="3099" />
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -219,7 +213,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
 				<HandOver ItemId="2001507" QuestId="65646" StepId="8" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -230,7 +224,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -251,7 +245,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -265,7 +259,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- V'kebbe -->
 				<GetTo ZoneId="129" XYZ="-152.1172, -129.4397, 267.1091" />
@@ -273,7 +267,7 @@
 			</If>
 			<If Condition="GetQuestStep(65662) == 2">
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &lt; 10">
-					<UseTransport Name="Guild Exit" InteractDistance="3.0" NpcId="2004936" XYZ="-151.9036, -128.1606, 256.8551" />
+					<UseTransport InteractDistance="3.0" NpcId="2004936" XYZ="-151.9036, -128.1606, 256.8551" />
 				</If>
 				<!-- Fishmonger -->
 				<GetTo ZoneId="128" XYZ="-50.8584, 40, 111.4061" />
@@ -310,35 +304,7 @@
 				<TalkTo NpcId="1010213" XYZ="-161.12, 1.95, 239.3071" QuestId="65662" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(65662) == 6">
-				<!-- V'kebbe -->
-				<GetTo ZoneId="129" XYZ="-161.12, 1.95, 239.3071" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010213" XYZ="-161.12, 1.95, 239.3071" QuestId="65662" StepId="6">
-					<HotSpots>
-						<!-- Start Hide for Stolen Firearms -->
-						<HotSpot XYZ="-162.5223, 1.996135, 223.7008" Radius="90" />
-						<!-- Stolen Firearms -->
-						<HotSpot XYZ="-219.3833, 4.9081, 272.2307" Radius="90" />
-						<!-- Start Hide for Hand Off -->
-						<HotSpot XYZ="-184.1264, 1.999995, 207.9486" Radius="90" />
-						<!-- Hand Off -->
-						<HotSpot XYZ="-193.6879, 9.428031, 71.95404" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Stolen Firearms" NpcId="2004733" XYZ="-219.3833, 4.9081, 272.2307" />
-						<InteractObject Name="Hand Off" NpcId="2004926" XYZ="-193.6879, 9.428031, 71.95404" />
-					</InteractObjects>
-					<TargetMobs>
-						<!-- Hired Bow -->
-						<TargetMob Id="3131" Weight="3000" />
-						<!-- Hired Muscle -->
-						<TargetMob Id="3132" Weight="2000" />
-						<!-- Hired Axe -->
-						<TargetMob Id="3130" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65662" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Stray into the Shadows manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65662) == 7">
 				<!-- V'kebbe -->
@@ -351,7 +317,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -372,7 +338,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -386,7 +352,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -407,33 +373,7 @@
 				<TalkTo NpcId="1010218" XYZ="319.4476, -36.35382, 346.7612" QuestId="65680" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65680) == 5">
-				<!-- Jacke -->
-				<GetTo ZoneId="138" XYZ="319.4476, -36.35382, 346.7612" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010218" XYZ="319.4476, -36.35382, 346.7612" QuestId="65680" StepId="5">
-					<HotSpots>
-						<!-- Bindings -->
-						<HotSpot XYZ="324.1761, -35.55294, 317.1326" Radius="15" />
-						<!-- Bindings -->
-						<HotSpot XYZ="323.9337, -31.34907, 265.4001" Radius="15" />
-						<!-- Bindings -->
-						<HotSpot XYZ="328.1146, -24.39923, 253.6506" Radius="15" />
-						<!-- Bindings -->
-						<HotSpot XYZ="328.9824, -24.24879, 254.0822" Radius="15" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Bindings" NpcId="2004819" XYZ="324.1761, -35.55294, 317.1326" />
-						<InteractObject Name="Bindings" NpcId="2004821" XYZ="323.9337, -31.34907, 265.4001" />
-						<InteractObject Name="Bindings" NpcId="2004824" XYZ="328.1146, -24.39923, 253.6506" />
-						<InteractObject Name="Bindings" NpcId="2004823" XYZ="328.9824, -24.24879, 254.0822" />
-					</InteractObjects>
-					<TargetMobs>
-						<!-- Axe-wielding Adventurer -->
-						<TargetMob Id="3134" Weight="1100" />
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65680" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Stifled Screams manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65680) == 255">
 				<!-- Jacke -->
@@ -457,26 +397,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(65681) == 1">
-				<!-- Beggarly Boy -->
-				<GetTo ZoneId="138" XYZ="594.1709, 43.89398, 303.7614" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<SimpleDuty InteractNpcId="1010228" XYZ="594.1709, 43.89398, 303.7614" QuestId="65681" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="591.4781, 41.49831, 310.9883" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Game Fowl -->
-						<TargetMob Id="3142" Weight="4000" />
-						<!-- Jolly Merchant Barber -->
-						<TargetMob Id="3140" Weight="3000" />
-						<!-- Jolly Merchant Waister -->
-						<TargetMob Id="3141" Weight="2000" />
-						<!-- Jolly Merchant Lodesman -->
-						<TargetMob Id="3139" Weight="1000" />
-					</TargetMobs>
-				</SimpleDuty>
+			  <UserDialog QuestId="65681" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Slave to the Code manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65681) == 2">
 				<WaitWhile Condition="GetQuestStep(65681) == 2" />
@@ -487,7 +408,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<!-- Jacke -->
 				<GetTo ZoneId="129" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -508,7 +429,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<If Condition="IsQuestAcceptQualified(65682)">
@@ -554,38 +475,13 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TalkTo NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" QuestId="65682" StepId="6" />
 			</If>
 			<If Condition="GetQuestStep(65682) == 7">
-				<GetTo ZoneId="135" XYZ="242.298, 8.000164, 668.2383" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010237" XYZ="242.298, 8.000164, 668.2383" QuestId="65682" StepId="7">
-					<HotSpots>
-						<HotSpot XYZ="0.2462107, 14.84725, -6.881947" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- The Growler -->
-						<TargetMob Id="3149" Weight="7000" />
-						<!-- Grinning Cur Stitcher -->
-						<TargetMob Id="3147" Weight="6000" />
-						<!-- Grinning Cur Cannonier -->
-						<TargetMob Id="3146" Weight="5000" />
-						<!-- Grinning Cur Carpenter -->
-						<TargetMob Id="3145" Weight="4000" />
-						<!-- Grinning Cur Cutter -->
-						<TargetMob Id="3144" Weight="3000" />
-						<!-- Grinning Cur Swab -->
-						<TargetMob Id="3143" Weight="2000" />
-						<!-- Grinning Cur Cap'n -->
-						<TargetMob Id="3148" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-				<WaitWhile Condition="not IsOnMap(135)" />
+			  <UserDialog QuestId="65682" StepId="7" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Grinners in the Mist manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65682) == 8">
 				<GetTo ZoneId="135" XYZ="242.298, 8.000164, 668.2383" />
@@ -597,7 +493,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TurnIn QuestId="65682" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -617,7 +513,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<If Condition="IsQuestAcceptQualified(65684)">
@@ -647,7 +543,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TalkTo NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" QuestId="65684" StepId="3" />
@@ -657,29 +553,7 @@
 				<TalkTo NpcId="1010251" XYZ="450.8278, 16.18121, 406.6987" QuestId="65684" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65684) == 5">
-				<GetTo ZoneId="137" XYZ="450.8278, 16.18121, 406.6987" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010251" XYZ="450.8278, 16.18121, 406.6987" QuestId="65684" StepId="5">
-					<HotSpots>
-						<!-- Bodyguards -->
-						<HotSpot XYZ="559.9659, 14.58707, 393.2331" Radius="30" />
-						<!-- Captain Jacke -->
-						<HotSpot XYZ="543.1564, 18.32838, 454.4327" Radius="30" />
-						<!-- Bodyguards -->
-						<HotSpot XYZ="611.3012, 23.93624, 468.3748" Radius="5" />
-					</HotSpots>
-					<TargetMobs>
-						<!-- Security Mammet -->
-						<TargetMob Id="3152" Weight="3000" />
-						<!-- Sellsword -->
-						<TargetMob Id="3150" Weight="2000" />
-						<!-- Sellsword Captain -->
-						<TargetMob Id="3151" Weight="1000" />
-					</TargetMobs>
-				</LLSimpleDuty>
-				<WaitWhile Condition="IsOnMap(137) and not IsOnSubMap(206)" />
+			  <UserDialog QuestId="65684" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Sweet Sorrows manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65684) == 6">
 				<GetTo ZoneId="137" XYZ="448.4778, 16.15483, 408.773" />
@@ -691,7 +565,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TurnIn QuestId="65684" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -711,7 +585,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<If Condition="IsQuestAcceptQualified(65690)">
@@ -750,7 +624,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TurnIn QuestId="65690" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -770,145 +644,23 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<If Condition="IsQuestAcceptQualified(65691)">
 					<PickupQuest NpcId="1009943" QuestId="65691" XYZ="-153.3685, -129.4397, 265.8884" />
 				</If>
 			</If>
-			<While Condition="GetQuestStep(65691) == 1">
-				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &lt; 10">
-					<UseTransport Name="Guild Exit" InteractDistance="3.0" NpcId="2004936" XYZ="-151.9036, -128.1606, 256.8551" />
-				</If>
-				<If Condition="not DutyManager.InInstance">
-					<GetTo ZoneId="128" XYZ="4.440308, 44.47998, 121.2938" />
-					<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-						<LeaveParty />
-					</If>
-					<RunCode Name="ROGDutyCommence" />
-				</If>
-				<If Condition="DutyManager.InInstance">
-					<If Condition="DutyManager.InInstance">
-						<MoveTo XYZ="-48.26155, 40, 114.3296" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(40, Array[int]([3160,3154,3158,3156,3155,3153,3189,3157,3159])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_1">
-								<HotSpots>
-									<HotSpot XYZ="-48.26155, 40, 114.3296" Radius="20" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3154" Weight="8000" /> <!-- Bloody Executioner Leech -->
-									<TargetMob Id="3158" Weight="7000" /> <!-- Bloody Executioner Seamster -->
-									<TargetMob Id="3156" Weight="6000" /> <!-- Bloody Executioner Gunner -->
-									<TargetMob Id="3155" Weight="5000" /> <!-- Bloody Executioner Boatswain -->
-									<TargetMob Id="3153" Weight="4000" /> <!-- Bloody Executioner Deckhand -->
-									<TargetMob Id="3189" Weight="3000" /> <!-- Bloody Executioner Lodesman -->
-									<TargetMob Id="3157" Weight="2000" /> <!-- Bloody Executioner Steersman -->
-									<TargetMob Id="3159" Weight="1000" /> <!-- Aisibhir Badwind -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<MoveTo XYZ="-47.88676, 40, 63.73321" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(40, Array[int]([3160,3154,3158,3156,3155,3153,3189,3157,3159])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_2">
-								<HotSpots>
-									<HotSpot XYZ="-47.88676, 40, 63.73321" Radius="20" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3154" Weight="8000" /> <!-- Bloody Executioner Leech -->
-									<TargetMob Id="3158" Weight="7000" /> <!-- Bloody Executioner Seamster -->
-									<TargetMob Id="3156" Weight="6000" /> <!-- Bloody Executioner Gunner -->
-									<TargetMob Id="3155" Weight="5000" /> <!-- Bloody Executioner Boatswain -->
-									<TargetMob Id="3153" Weight="4000" /> <!-- Bloody Executioner Deckhand -->
-									<TargetMob Id="3189" Weight="3000" /> <!-- Bloody Executioner Lodesman -->
-									<TargetMob Id="3157" Weight="2000" /> <!-- Bloody Executioner Steersman -->
-									<TargetMob Id="3159" Weight="1000" /> <!-- Aisibhir Badwind -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<RunCode Name="Cloying_Move_1" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(10, Array[int]([3160])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_3">
-								<HotSpots>
-									<HotSpot XYZ="-15.06801, 44, -36.41334" Radius="10" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3160" Weight="9000" /> <!-- Detonator -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<RunCode Name="Cloying_Move_2" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(10, Array[int]([3160])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_4">
-								<HotSpots>
-									<HotSpot XYZ="-35.84512, 31.99994, 3.838394" Radius="10" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3160" Weight="9000" /> <!-- Detonator -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<MoveTo XYZ="19.79649, 39.99997, 33.54923" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(10, Array[int]([3160])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_5">
-								<HotSpots>
-									<HotSpot XYZ="19.79649, 39.99997, 33.54923" Radius="10" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3160" Weight="9000" /> <!-- Detonator -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<MoveTo XYZ="-33.21069, 40.00498, 29.27364" InCombat="True" />
-					</If>
-					<If Condition="DutyManager.InInstance">
-						<Grind while="NumAttackableEnemies(40, Array[int]([3160,3154,3158,3156,3155,3153,3189,3157,3159])) &gt; 0 and (Core.Player.CurrentHealth > (Core.Player.CurrentHealth * 0.15))">
-							<GrindArea name="Cloying_Victory_6">
-								<HotSpots>
-									<HotSpot XYZ="-33.21069, 40.00498, 29.27364" Radius="20" />
-								</HotSpots>
-								<TargetMobs>
-									<TargetMob Id="3154" Weight="8000" /> <!-- Bloody Executioner Leech -->
-									<TargetMob Id="3158" Weight="7000" /> <!-- Bloody Executioner Seamster -->
-									<TargetMob Id="3156" Weight="6000" /> <!-- Bloody Executioner Gunner -->
-									<TargetMob Id="3155" Weight="5000" /> <!-- Bloody Executioner Boatswain -->
-									<TargetMob Id="3153" Weight="4000" /> <!-- Bloody Executioner Deckhand -->
-									<TargetMob Id="3189" Weight="3000" /> <!-- Bloody Executioner Lodesman -->
-									<TargetMob Id="3157" Weight="2000" /> <!-- Bloody Executioner Steersman -->
-									<TargetMob Id="3159" Weight="1000" /> <!-- Aisibhir Badwind -->
-								</TargetMobs>
-							</GrindArea>
-						</Grind>
-					</If>
-				</If>
-			</While>
+			<If Condition="GetQuestStep(65691) == 1">
+			  <UserDialog QuestId="65691" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Cloying Victory manually, then restart this profile." />
+			</If>
 			<If Condition="GetQuestStep(65691) == 255">
 				<If Condition="not IsOnMap(129)">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TurnIn QuestId="65691" NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" />
@@ -928,7 +680,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<If Condition="IsQuestAcceptQualified(65748)">
@@ -966,7 +718,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65748" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -990,7 +742,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65749)">
@@ -1002,7 +754,7 @@
 					<GetTo ZoneId="137" XYZ="-10.6051, 41.39771, 267.8721" />
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &lt; 20">
-					<UseTransport Name="Storehouse Exit" InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
+					<UseTransport InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-9.592283, 39.76007, 266.9477" />
 				<RunCode Name="My_First_Mudra" />
@@ -1012,20 +764,7 @@
 				<TalkTo NpcId="1010616" XYZ="-4.348877, 39.53194, 247.6387" QuestId="65749" StepId="2" />
 			</If>
 			<If Condition="GetQuestStep(65749) == 3">
-				<GetTo ZoneId="137" XYZ="-4.348877, 39.53194, 247.6387" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010616" XYZ="-4.348877, 39.53194, 247.6387" QuestId="65749" StepId="3">
-					<HotSpots>
-						<HotSpot XYZ="-4.348877, 39.53194, 247.6387" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3162" Weight="3000" /> <!-- Onibi -->
-						<TargetMob Id="3163" Weight="2000" /> <!-- Ogama -->
-						<TargetMob Id="3164" Weight="1000" /> <!-- Oboro Moonrise -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65749" StepId="3" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for My First Mudra manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65749) == 255">
 				<GetTo ZoneId="137" XYZ="-4.348877, 39.53194, 247.6387" />
@@ -1052,7 +791,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65750" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1069,7 +808,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65751)">
@@ -1081,7 +820,7 @@
 					<GetTo ZoneId="137" XYZ="-10.6051, 41.39771, 267.8721" />
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &lt; 20">
-					<UseTransport Name="Storehouse Exit" InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
+					<UseTransport InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-9.592283, 39.76007, 266.9477" />
 				<RunCode Name="Once_Upon_a_Time_in_Doma" />
@@ -1095,7 +834,7 @@
 					<GetTo ZoneId="137" XYZ="-10.6051, 41.39771, 267.8721" />
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &lt; 20">
-					<UseTransport Name="Storehouse Exit" InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
+					<UseTransport InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-9.592283, 39.76007, 266.9477" />
 				<RunCode Name="Once_Upon_a_Time_in_Doma2" />
@@ -1105,20 +844,7 @@
 				<TalkTo NpcId="1010615" XYZ="-8.529846, 39.5699, 260.8529" QuestId="65751" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65751) == 5">
-				<GetTo ZoneId="139" XYZ="-570.8248, -1.493519, -12.61926" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010618" XYZ="-570.8248, -1.493519, -12.61926" QuestId="65751" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-570.8248, -1.493519, -12.61926" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3166" Weight="3000" /> <!-- Imperial Shadow -->
-						<TargetMob Id="3167" Weight="2000" /> <!-- Imperial Nightshadow -->
-						<TargetMob Id="3165" Weight="1000" /> <!-- Karasu Redbeak -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65751" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Once Upon a Time in Doma manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65751) == 6">
 				<GetTo ZoneId="139" XYZ="-570.8248, -1.493519, -12.61926" />
@@ -1130,7 +856,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65751" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1150,7 +876,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65752)">
@@ -1217,23 +943,7 @@
 				<MoveTo Name="Jump" Distance="1" UseMesh="False" XYZ="439.5464, 4.110248, 82.75983" />
 			</If>
 			<If Condition="GetQuestStep(65753) == 5">
-				<GetTo ZoneId="138" XYZ="305.5924, -25.0401, 229.6329" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2004931" XYZ="305.5924, -25.0401, 229.6329" QuestId="65753" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="261.0496, -25.00004, 265.117" Radius="1" /> <!-- Hide Spot -->
-						<HotSpot XYZ="206.3857, -24.98584, 246.2086" Radius="1" /> <!-- Hide Spot -->
-						<HotSpot XYZ="213.2676, -36.40339, 309.0858" Radius="1" /> <!-- End Spot -->
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3170" Weight="4000" /> <!-- Shadow Bat -->
-						<TargetMob Id="3166" Weight="3000" /> <!-- Imperial Shadow -->
-						<TargetMob Id="3167" Weight="2000" /> <!-- Imperial Nightshadow -->
-						<TargetMob Id="3165" Weight="1000" /> <!-- Karasu Redbeak -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65753" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Ninja Bathin' manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65753) == 255">
 				<If Condition="not IsOnMap(137)">
@@ -1241,7 +951,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65753" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1261,7 +971,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65768)">
@@ -1279,7 +989,6 @@
 						<TargetMobs>
 							<TargetMob Id="3166" /> <!-- Imperial Shadow -->
 						</TargetMobs>
-
 
 					</GrindArea>
 				</Grind>
@@ -1300,7 +1009,6 @@
 							<TargetMob Id="3166" /> <!-- Imperial Shadow -->
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -1319,7 +1027,6 @@
 						<TargetMobs>
 							<TargetMob Id="3166" /> <!-- Imperial Shadow -->
 						</TargetMobs>
-
 
 					</GrindArea>
 				</Grind>
@@ -1340,7 +1047,6 @@
 							<TargetMob Id="3166" /> <!-- Imperial Shadow -->
 						</TargetMobs>
 
-
 					</GrindArea>
 				</Grind>
 			</If>
@@ -1359,7 +1065,6 @@
 						<TargetMobs>
 							<TargetMob Id="3166" /> <!-- Imperial Shadow -->
 						</TargetMobs>
-
 
 					</GrindArea>
 				</Grind>
@@ -1392,21 +1097,7 @@
 				<TalkTo NpcId="1010629" XYZ="-8.712891, 39.58077, 258.2589" QuestId="65769" StepId="1" />
 			</If>
 			<If Condition="GetQuestStep(65769) == 2">
-				<GetTo ZoneId="137" XYZ="-70.93927, 36.04747, 475.6696" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1010630" XYZ="-70.93927, 36.04747, 475.6696" QuestId="65769" StepId="2">
-					<HotSpots>
-						<HotSpot XYZ="-70.93927, 36.04747, 475.6696" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3171" Weight="4000" /> <!-- Medium Circle -->
-						<TargetMob Id="3170" Weight="3000" /> <!-- Shadow Bat -->
-						<TargetMob Id="3167" Weight="2000" /> <!-- Imperial Nightshadow -->
-						<TargetMob Id="3165" Weight="1000" /> <!-- Karasu Redbeak -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65769" StepId="2" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for The Crow Knows manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65769) == 3">
 				<GetTo ZoneId="137" XYZ="-68.95557, 36.05802, 471.4275" />
@@ -1418,7 +1109,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65769" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1438,7 +1129,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65770)">
@@ -1451,7 +1142,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Tsubame" XYZ="-33.76825, -24.67444, 250.3242" />
 				<TalkTo NpcId="1010632" SelectStringOverride="1" XYZ="-33.76825, -24.67444, 250.3242" QuestId="65770" StepId="1" />
@@ -1472,22 +1163,7 @@
 				<TalkTo NpcId="1002515" XYZ="-10.422, 8.921356, 831.6013" QuestId="65770" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(65770) == 5">
-				<GetTo ZoneId="135" XYZ="19.94348, 42.92358, 855.4666" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2004935" XYZ="19.94348, 42.92358, 855.4666" QuestId="65770" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-0.671795, 8.921356, 853.2977" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3173" Weight="5000" /> <!-- Ten -->
-						<TargetMob Id="3174" Weight="4000" /> <!-- Chi -->
-						<TargetMob Id="3175" Weight="3000" /> <!-- Jin -->
-						<TargetMob Id="3168" Weight="2000" /> <!-- Imperial Darkshadow -->
-						<TargetMob Id="3172" Weight="1000" /> <!-- Gekkai the Blind -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="65770" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Master and Student manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(65770) == 255">
 				<If Condition="not IsOnMap(137)">
@@ -1495,7 +1171,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65770" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1516,7 +1192,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(65771)">
@@ -1528,7 +1204,7 @@
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TalkTo NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" QuestId="65771" StepId="1" />
@@ -1559,7 +1235,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="65771" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1579,7 +1255,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(67220)">
@@ -1610,7 +1286,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="67220" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1630,7 +1306,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(67221)">
@@ -1660,21 +1336,7 @@
 				<WaitWhile Condition="GetQuestStep(67221) == 4" />
 			</If>
 			<If Condition="GetQuestStep(67221) == 5">
-				<GetTo ZoneId="135" XYZ="-185.4124, 0.01519775, 678.8281" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2005931" XYZ="-185.4124, 0.01519775, 678.8281" QuestId="67221" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="-185.4124, 0.01519775, 678.8281" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3171" Weight="4000" /> <!-- Medium Circle -->
-						<TargetMob Id="3170" Weight="3000" /> <!-- Shadow Bat -->
-						<TargetMob Id="4241" Weight="2000" /> <!-- Imperial Deserter -->
-						<TargetMob Id="4243" Weight="1000" /> <!-- Redway the Relinquished -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="67221" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for Ninja Assassin manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67221) == 6">
 				<GetTo ZoneId="135" XYZ="-136.8887, 2.258633, 697.8407" />
@@ -1690,7 +1352,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="67221" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1710,7 +1372,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(67222)">
@@ -1723,7 +1385,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TalkTo NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" QuestId="67222" StepId="1" />
@@ -1755,7 +1417,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="67222" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1775,7 +1437,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<MoveTo Name="Oboro" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(67223)">
@@ -1812,7 +1474,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="67223" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1832,7 +1494,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(67224)">
@@ -1844,7 +1506,7 @@
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &lt; 20">
-					<UseTransport Name="Storehouse Exit" InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
+					<UseTransport InteractDistance="3.0" NpcId="2004966" XYZ="-16.12885, -23.3006, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-4.867676, 39.41406, 263.7826" />
 				<EmoteNPC NpcId="2005940" Emote="doze" XYZ="-4.867676, 39.41406, 263.7826" Radius="10" UseTimes="1" QuestId="67224" StepId="1" />
@@ -1856,7 +1518,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TalkTo NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" QuestId="67224" StepId="2" />
@@ -1874,27 +1536,7 @@
 				<TalkTo NpcId="1013920" XYZ="259.6017, 4.403121, 715.3887" QuestId="67224" StepId="5" />
 			</If>
 			<If Condition="GetQuestStep(67224) == 6">
-				<GetTo ZoneId="135" XYZ="259.6017, 4.403121, 715.3887" />
-				<BotSettings BlockSkippingCutscenes="1" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1013920" XYZ="259.6017, 4.403121, 715.3887" QuestId="67224" StepId="6">
-					<HotSpots>
-						<HotSpot XYZ="220.0603, 64.6908, -11.24079" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="3171" Weight="8000" /> <!-- Medium Circle -->
-						<TargetMob Id="3170" Weight="7000" /> <!-- Shadow Bat -->
-						<TargetMob Id="4246" Weight="5000" /> <!-- Truehound Cutter -->
-						<TargetMob Id="4245" Weight="6000" /> <!-- Truehound Gunner -->
-						<TargetMob Id="4091" Weight="4000" /> <!-- Truehound Swab -->
-						<TargetMob Id="4092" Weight="3000" /> <!-- Truehound Lodesman -->
-						<TargetMob Id="4243" Weight="2000" /> <!-- Redway the Relinquished -->
-						<TargetMob Id="4244" Weight="1000" /> <!-- Rosalinde Bloodfang -->
-					</TargetMobs>
-				</LLSimpleDuty>
-				<BotSettings BlockSkippingCutscenes="0" />
+			  <UserDialog QuestId="67224" StepId="6" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for In Her Defense manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(67224) == 255">
 				<If Condition="not IsOnMap(137)">
@@ -1902,7 +1544,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="67224" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1922,7 +1564,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<If Condition="IsQuestAcceptQualified(68484)">
@@ -1935,7 +1577,7 @@
 				</If>
 				<If Condition="IsOnMap(129) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-153.3685, -129.4397, 265.8884)) &gt; 10">
 					<GetTo ZoneId="129" XYZ="-152.6666, 2.856241, 243.183" />
-					<TalkTo Name="Lonwoerd" InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
+					<TalkTo InteractDistance="3.0" NpcId="1009944" XYZ="-152.6666, 2.856241, 243.183" />
 				</If>
 				<MoveTo Name="Jacke" XYZ="-153.3685, -129.4397, 265.8884" />
 				<TalkTo NpcId="1009943" XYZ="-153.3685, -129.4397, 265.8884" QuestId="68484" StepId="1" />
@@ -1966,7 +1608,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="68484" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -1986,7 +1628,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-28.85486, -24.77324, 265.3086" />
 				<If Condition="IsQuestAcceptQualified(68485)">
@@ -2013,7 +1655,7 @@
 				<GetTo ZoneId="628" XYZ="-71.05771, 18, -162.8531" />
 				<RunCode Name="Ninja_Bathin_Redux" />
 				<MoveTo Name="Walk on Roof" Distance="0.1" UseMesh="False" XYZ="-40.42299, 20.37195, -163.9135" />
-				<ClimbHill Name="Jump over Roof Peak" Distance="0.1" Start="-40.42299, 20.37195, -163.9135" End="-40.44627, 21.62523, -157.689" />
+				<ClimbHill Distance="0.1" Start="-40.42299, 20.37195, -163.9135" End="-40.44627, 21.62523, -157.689" />
 				<MoveTo Name="Roof Ledge" Distance="0.1" UseMesh="False" XYZ="-39.43414, 20.15029, -155.0972" />
 				<MoveTo Name="Destination" Distance="0.1" UseMesh="False" XYZ="-40.05493, 18.78381, -143.3891" />
 				<UseObject NpcId="2008933" XYZ="-40.05493, 18.78381, -143.3891" Radius="10" QuestId="68485" StepId="4" />
@@ -2067,28 +1709,7 @@
 				<TalkTo NpcId="1023555" XYZ="116.35, 11.99354, -40.45172" QuestId="68486" StepId="4" />
 			</If>
 			<If Condition="GetQuestStep(68486) == 5">
-				<GetTo ZoneId="613" XYZ="696.681, -0.05143756, 22.65961" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="1023567" XYZ="696.681, -0.05143756, 22.65961" QuestId="68486" StepId="5">
-					<HotSpots>
-						<HotSpot XYZ="652.4329, 22.22583, 57.33592" Radius="10" />
-						<HotSpot XYZ="579.2309, 39.88651, 19.87102" Radius="90" />
-						<HotSpot XYZ="519.9241, 52.63891, -24.31592" Radius="10" />
-						<HotSpot XYZ="523.2573, 52.87864, -26.75093" Radius="90" />
-					</HotSpots>
-					<InteractObjects>
-						<InteractObject Name="Shackles" NpcId="2008896" />
-					</InteractObjects>
-					<TargetMobs>
-						<TargetMob Id="6681" Weight="5000" /> <!-- Garnet Lookout -->
-						<TargetMob Id="6680" Weight="4000" /> <!-- Garnet Bounder -->
-						<TargetMob Id="6682" Weight="3000" /> <!-- Garnet Brute -->
-						<TargetMob Id="3165" Weight="2000" /> <!-- Karasu Redbeak -->
-						<TargetMob Id="6679" Weight="1000" /> <!-- Zakuro Brightblood -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68486" StepId="5" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for A Game of Life and Death manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68486) == 6">
 				<WaitWhile Condition="not GetQuestStep(68486) == 255" />
@@ -2109,7 +1730,7 @@
 			<If Condition="not HasQuest(68487)">
 				<GetTo ZoneId="614" XYZ="413.0769, 68.02851, -99.32104" />
 				<If Condition="IsQuestAcceptQualified(68487)">
-					<PickupQuest NpcId="1023571" SelectStringOverride="2" QuestId="68487" XYZ="413.0769, 68.02851, -99.32104" />
+					<PickupQuest NpcId="1023571" QuestId="68487" XYZ="413.0769, 68.02851, -99.32104" />
 				</If>
 			</If>
 			<If Condition="GetQuestStep(68487) == 1">
@@ -2169,19 +1790,7 @@
 				</If>
 			</If>
 			<If Condition="GetQuestStep(68488) == 1">
-				<GetTo ZoneId="622" XYZ="-174.609, 1.113892, 767.5134" />
-				<If condition="PartyManager.IsInParty or PartyManager.IsPartyLeader">
-					<LeaveParty />
-				</If>
-				<LLSimpleDuty InteractNpcId="2008939" XYZ="-174.609, 1.113892, 767.5134" QuestId="68488" StepId="1">
-					<HotSpots>
-						<HotSpot XYZ="-174.4213, 1.181022, 761.1149" Radius="90" />
-					</HotSpots>
-					<TargetMobs>
-						<TargetMob Id="6340" Weight="2000" /> <!-- Mirrored Hanzo -->
-						<TargetMob Id="6338" Weight="1000" /> <!-- Hanzo the Hidden -->
-					</TargetMobs>
-				</LLSimpleDuty>
+			  <UserDialog QuestId="68488" StepId="1" IsBotContinueAllowed="False" DialogText="Complete the solo or role-play battle for When Clans Collide manually, then restart this profile." />
 			</If>
 			<If Condition="GetQuestStep(68488) == 2">
 				<WaitWhile Condition="not GetQuestStep(68488) == 255" />
@@ -2192,7 +1801,7 @@
 				</If>
 				<If Condition="IsOnMap(137) and Clio.Utilities.Vector3.Distance(Core.Player.Location, Vector3(-33.21893, -24.67445, 257.9841)) &gt; 20">
 					<GetTo ZoneId="137" XYZ="-14.75549, 41.39178, 258.1368" />
-					<TalkTo Name="Byakubu" InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
+					<TalkTo InteractDistance="3.0" NpcId="1010601" XYZ="-14.75549, 41.39178, 258.1368" />
 				</If>
 				<GetTo ZoneId="137" XYZ="-33.21893, -24.67444, 257.9841" />
 				<TurnIn QuestId="68488" NpcId="1010139" XYZ="-33.21893, -24.67444, 257.9841" />
@@ -2449,339 +2058,8 @@
 				MovementManager.MoveStop();
 			]]>
 		</CodeChunk>
-		<CodeChunk Name="Cloying_Move_1">
-			<![CDATA[
-				var vector3Array = new Vector3[]
-				{
-					new Vector3(-45.94231f, 40.03208f, 15.35122f),
-					new Vector3(-39.09391f, 39.99997f, -23.83099f),
-					new Vector3(-15.8341f, 44f, -37.34334f)
-				};
-
-				foreach (var pos in vector3Array)
-				{
-					Navigator.PlayerMover.MoveTowards(pos);
-					while (Core.Me.Location.Distance2D(pos) > 0.5f)
-					{
-						await Coroutine.Yield();
-						Navigator.PlayerMover.MoveTowards(pos);
-					}
-				}
-
-				Navigator.PlayerMover.MoveStop();
-				await Coroutine.Sleep(1000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Cloying_Move_2">
-			<![CDATA[
-				var vector3Array = new Vector3[]
-				{
-					new Vector3(-27.69446f, 43.37358f, -36.28551f),
-					new Vector3(-42.31695f, 40f, -13.29175f),
-					new Vector3(-35.88639f, 38.83962f, -11.47515f),
-					new Vector3(-21.58907f, 32f, -33.61335f),
-					new Vector3(-35.80517f, 31.99998f, -16.44617f),
-					new Vector3(-35.94568f, 31.99994f, 3.631114f)
-				};
-
-				foreach (var pos in vector3Array)
-				{
-					Navigator.PlayerMover.MoveTowards(pos);
-					while (Core.Me.Location.Distance2D(pos) > 0.5f)
-					{
-						await Coroutine.Yield();
-						Navigator.PlayerMover.MoveTowards(pos);
-					}
-				}
-
-				Navigator.PlayerMover.MoveStop();
-				await Coroutine.Sleep(1000);
-			]]>
-		</CodeChunk>
-
 
 		<!-- Arcanist 1-15 Codechunks -->
-
-
-		<CodeChunk Name="Rogue_Hide">
-			<![CDATA[ SpellData data;
-				if (!Core.Me.HasAura(614) && ActionManager.CurrentActions.TryGetValue(2245, out data) && ActionManager.CanCast(data, Core.Me)) ActionManager.DoAction(2245, Core.Me);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="My_First_Mudra">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2004927);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2265,target);
-					await Coroutine.Sleep(500);
-				}
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Once_Upon_a_Time_in_Doma">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2004928);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2261,target);
-					await Coroutine.Sleep(500);
-				}
-				ActionManager.DoAction(2260,target);
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Once_Upon_a_Time_in_Doma2">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2004929);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2261,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-				ActionManager.DoAction(2260,target);
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Ninja_Bathin_Jump">
-			<![CDATA[
-				if(Core.Player.IsMounted)
-				{
-					ff14bot.Managers.ActionManager.Dismount();
-					await Coroutine.Sleep(3000);
-				}
-				ff14bot.Managers.MovementManager.SetFacing(4.564095f);
-				ff14bot.Managers.MovementManager.MoveForwardStart();
-				await Coroutine.Sleep(500);
-				ff14bot.Managers.MovementManager.Jump();
-				await Coroutine.Sleep(1500);
-				ff14bot.Managers.MovementManager.MoveStop();
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Ninja_Assassin">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2005928);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2261,target);
-					await Coroutine.Sleep(500);
-				}
-				ActionManager.DoAction(2260,target);
-				await Coroutine.Sleep(5000);
-				ff14bot.RemoteWindows.Talk.Next();
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Ninja_Assassin2">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2005929);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2261,target);
-					await Coroutine.Sleep(500);
-				}
-				ActionManager.DoAction(2260,target);
-				await Coroutine.Sleep(5000);
-				ff14bot.RemoteWindows.Talk.Next();
-				await Coroutine.Sleep(2000);
-				ff14bot.RemoteWindows.Talk.Next();
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Ninja_Assassin3">
-			<![CDATA[
-				GameObject target;
-
-				await Coroutine.Sleep(1000);
-				target = GameObjectManager.GetObjectByNPCId(2005930);
-
-				target.Target();
-
-				await Coroutine.Sleep(1000);
-				if(!Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2259,target);
-					await Coroutine.Sleep(500);
-				}
-
-				if(Core.Me.HasAura(496))
-				{
-					ActionManager.DoAction(2261,target);
-					await Coroutine.Sleep(500);
-				}
-				ActionManager.DoAction(2260,target);
-				await Coroutine.Sleep(5000);
-				ff14bot.RemoteWindows.Talk.Next();
-				await Coroutine.Sleep(2000);
-				ff14bot.RemoteWindows.Talk.Next();
-				await Coroutine.Sleep(2000);
-			]]>
-		</CodeChunk>
-		<CodeChunk Name="Ninja_Bathin_Redux">
-			<![CDATA[
-				MovementManager.SetFacing(1.585401f);
-				MovementManager.MoveForwardStart();
-				await Coroutine.Sleep(1000);
-				MovementManager.Jump();
-				await Coroutine.Sleep(1000);
-				MovementManager.Jump();
-				await Coroutine.Sleep(1000);
-				MovementManager.MoveStop();
-        	]]>
-		</CodeChunk>
-		<CodeChunk Name="ROGDutyCommence">
-      <![CDATA[
-        Logging.Write("Commencing duty.");
-        uint[] npcIds = { 2004863 };
-        var dutyNpc = GameObjectManager.GameObjects.Where(r => r.IsTargetable && npcIds.Contains(r.NpcId)).OrderBy(r => r.Distance()).FirstOrDefault();
-        while (Core.Me.Location.Distance2D(dutyNpc.Location) > 1.5f)
-        {
-          await Coroutine.Yield();
-          Navigator.PlayerMover.MoveTowards(dutyNpc.Location);
-        }
-        Navigator.PlayerMover.MoveStop();
-        dutyNpc.Interact();
-        await Coroutine.Wait(5000, () => Talk.DialogOpen || DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-        while (!(DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen))
-        {
-          Talk.Next();
-          await Coroutine.Yield();
-        }
-        await Coroutine.Wait(5000, () => DifficultySelectYesNo.IsOpen || SelectYesno.IsOpen);
-        if (DifficultySelectYesNo.IsOpen) { DifficultySelectYesNo.Proceed(2); }
-        else if (SelectYesno.IsOpen) { SelectYesno.Yes(); }
-        else
-        {
-         Logging.Write("Duty window didn't open.");
-         TreeRoot.Stop();
-        }
-        await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-        await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-        while (QuestLogManager.InCutscene)
-        {
-          ff14bot.RemoteAgents.AgentCutScene.Instance.PromptSkip();
-          if (ff14bot.RemoteAgents.AgentCutScene.Instance.CanSkip && SelectString.IsOpen) { SelectString.ClickSlot(0); }
-          if (Talk.DialogOpen) { Talk.Next(); }
-          await Coroutine.Yield();
-        }
-        await Coroutine.Wait(2000, () => CommonBehaviors.IsLoading);
-        await Coroutine.Wait(-1, () => !CommonBehaviors.IsLoading);
-        await Coroutine.Wait(10000, () => !Core.Me.HasAura(1268));
-        Logging.Write("Duty commenced.");
-        await Coroutine.Sleep(1500);
-      ]]>
-    </CodeChunk>
-		<CodeChunk Name="Cloying_Move_1">
-      <![CDATA[
-        var vector3Array = new Vector3[]
-        {
-          new Vector3(-45.94231f, 40.03208f, 15.35122f),
-          new Vector3(-39.09391f, 39.99997f, -23.83099f),
-          new Vector3(-15.8341f, 44f, -37.34334f)
-        };
-        foreach (var pos in vector3Array)
-        {
-          Navigator.PlayerMover.MoveTowards(pos);
-          while (Core.Me.Location.Distance2D(pos) > 0.5f)
-          {
-            await Coroutine.Yield();
-            Navigator.PlayerMover.MoveTowards(pos);
-          }
-        }
-        Navigator.PlayerMover.MoveStop();
-        await Coroutine.Sleep(1000);
-      ]]>
-    </CodeChunk>
-		<CodeChunk Name="Cloying_Move_2">
-      <![CDATA[
-        var vector3Array = new Vector3[]
-        {
-          new Vector3(-27.69446f, 43.37358f, -36.28551f),
-          new Vector3(-42.31695f, 40f, -13.29175f),
-          new Vector3(-35.88639f, 38.83962f, -11.47515f),
-          new Vector3(-21.58907f, 32f, -33.61335f),
-          new Vector3(-35.80517f, 31.99998f, -16.44617f),
-          new Vector3(-35.94568f, 31.99994f, 3.631114f)
-        };
-        foreach (var pos in vector3Array)
-        {
-          Navigator.PlayerMover.MoveTowards(pos);
-          while (Core.Me.Location.Distance2D(pos) > 0.5f)
-          {
-            await Coroutine.Yield();
-            Navigator.PlayerMover.MoveTowards(pos);
-          }
-        }
-        Navigator.PlayerMover.MoveStop();
-        await Coroutine.Sleep(1000);
-			]]>
-		</CodeChunk>
-
 
 	</CodeChunks>
 </Profile>

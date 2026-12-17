@@ -43,7 +43,7 @@
       </If>
       <If Condition="GetQuestStep(66740) == 255">
         <LisbethTravel ZoneId="146" XYZ="5.400472, 7.431678, 884.5921" />
-        <TurnIn QuestId="66740" DialogOption="1" NpcId="1005710" XYZ="4.440308, 7.276754, 885.5573" />
+        <TurnIn QuestId="66740" NpcId="1005710" XYZ="4.440308, 7.276754, 885.5573" />
       </If>
 
       <!-- Back in the Saddle -->
@@ -307,7 +307,7 @@
         <LLTalkTo NpcId="1008752" XYZ="487.8156, 206.9591, 479.6978" QuestId="66854" StepId="5" />
       </If>
       <If Condition="GetQuestStep(66854) == 6">
-        <LLoadProfile Path="Dungeons/Battle on the Big Bridge.xml" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Battle on the Big Bridge manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(66854) == 7">
         <LisbethTravel ZoneId="155" XYZ="482.7086, 207.1996, 480.428" />
@@ -578,7 +578,7 @@
         <LLTalkTo NpcId="1010161" XYZ="-338.3994, -22.36032, 434.3175" QuestId="65740" StepId="3" />
       </If>
       <If Condition="GetQuestStep(65740) == 4">
-        <LLoadProfile Path="Dungeons/The Dragon's Neck.xml" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete The Dragon's Neck manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(65740) == 5">
         <LisbethTravel ZoneId="145" XYZ="-335.8967, -22.36032, 434.0163" />
@@ -752,7 +752,7 @@
         <LLTalkTo NpcId="1011722" XYZ="159.6855, 37.4328, 177.6913" QuestId="66038" StepId="3" />
       </If>
       <If Condition="GetQuestStep(66038) == 4">
-        <LLoadProfile Path="Dungeons/Battle in the Big Keep.xml" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete Battle in the Big Keep manually, leave the instance and restart this profile." />
       </If>
       <If Condition="GetQuestStep(66038) == 5">
         <WaitWhile Condition="not GetQuestStep(66038) == 255" />
@@ -1749,15 +1749,15 @@
       </If>
       <If Condition="GetQuestStep(70254) == 5">
         <LisbethTravel ZoneId="957" XYZ="208.0353, 7.808815, -180.7573" />
-        <RunCode name="VantagePoint" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the current vantage point objective manually, then restart Hildibrand." />
       </If>
       <If Condition="GetQuestStep(70254) == 6">
         <LisbethTravel ZoneId="957" XYZ="37.30395, 17.1792, -230.4029" />
-        <RunCode name="VantagePoint" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the current vantage point objective manually, then restart Hildibrand." />
       </If>
       <If Condition="GetQuestStep(70254) == 7">
         <LisbethTravel ZoneId="957" XYZ="-9.875636, 22.89027, -345.8637" />
-        <RunCode name="VantagePoint" />
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the current vantage point objective manually, then restart Hildibrand." />
       </If>
       <If Condition="GetQuestStep(70254) == 255">
         <LisbethTravel ZoneId="957" XYZ="561.9805, 12.69793, 240.0247" />
@@ -1816,7 +1816,17 @@
       </If>
       <If Condition="GetQuestStep(70290) == 2">
         <LisbethTravel ZoneId="957" XYZ="-22.17045, 1.619888, 632.6556" />
-        <Grind GrindRef="70290" while="GetQuestStep(70290) == 2" />
+        <Grind while="GetQuestStep(70290) == 2">
+            <GrindArea name="70290">
+              <Hotspots>
+                <Hotspot Radius="200" XYZ="-7.210649, 1.555743, 635.5352" name="Name"/>
+              </Hotspots>
+              <TargetMobs>
+                <TargetMob Id="10699" Weight="1"/>
+                <!-- Kacchapa -->
+              </TargetMobs>
+            </GrindArea>
+          </Grind>
       </If>
       <If Condition="GetQuestStep(70290) == 3">
         <GetTo ZoneId="957" XYZ="-486.7838, 1.143405, -22.38467" />

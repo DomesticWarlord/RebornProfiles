@@ -17,7 +17,7 @@
     <If Condition="not HasQuest(66946) and not IsQuestCompleted(66946)">
       <GetTo ZoneId="156" XYZ="26.55988, 21.25273, -637.308"/>
       <If Condition="not IsQuestAcceptQualified(66946)">
-        <RunCode Name="Unlock_Normal_Mode"/>
+        <UserDialog IsBotContinueAllowed="False" DialogText="Complete the normal version of Halatali and check the hard mode unlock prerequisites. Restart this profile when eligible." />
       </If>
       <If Condition="IsQuestAcceptQualified(66946)">
         <PickupQuest QuestId="66946" NpcId="1005524" XYZ="27.29834, 21.2714, -635.9808"/>
@@ -40,7 +40,9 @@
 			<MoveTo XYZ="90.59773, -6.973848, -78.58737" />
 			<Grind GrindRef="DefeatMammets" While="GetInstanceTodo(0) &lt; 4"/> <!-- Defeat the mammets -->			
 			<MoveTo XYZ="-37.46416, -10.96157, -120.5764" />
-			<TalkTo NpcId="1008027" XYZ="-37.61353,-10.93285,-119.1272" condition="GameObjectManager.GetObjectByNPCId(426).IsVisible"/>
+			<If Condition="GameObjectManager.GetObjectByNPCId(426) != null and GameObjectManager.GetObjectByNPCId(426).IsVisible">
+              <TalkTo NpcId="1008027" XYZ="-37.61353,-10.93285,-119.1272"/>
+			</If>
 		</If>				
 			
 		<!-- Defeat Pyracmon 0/1 -->
@@ -49,7 +51,7 @@
 			<MoveTo XYZ="-54.20773, -10.178, -112.3206" />
 			<Grind GrindRef="FirstBoss" While="not GameObjectManager.GetObjectByNPCId(2597).CurrentHealth == 0"/> <!-- Fight First Boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<MoveTo XYZ="-83.43464, -2.530931, -75.7256" />
 			<RunCode name="EliteGladiatorTrainer1"/>
@@ -73,11 +75,13 @@
 		<If Condition="GetInstanceTodo(3) == 0">
 			<Log Message="Defeat the catoblepas 0/1" />
 			<MoveTo XYZ="102.5888, 0.2727767, 197.6385" />
-			<TalkTo NpcId="1008028" XYZ="101.8539,0.05910794,196.6429" condition="GameObjectManager.GetObjectByNPCId(2003513).IsVisible"/>
+			<If Condition="GameObjectManager.GetObjectByNPCId(2003513) != null and GameObjectManager.GetObjectByNPCId(2003513).IsVisible">
+              <TalkTo NpcId="1008028" XYZ="101.8539,0.05910794,196.6429"/>
+			</If>
 			<MoveTo XYZ="132.3476, 4.50954, 217.3444" />
 			<Grind GrindRef="SecondBoss" While="not GameObjectManager.GetObjectByNPCId(2598).CurrentHealth == 0"/> <!-- Fight second Boss -->
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<MoveTo XYZ="181.035, 8.432343, 241.9594" />
 			<RunCode name="EliteGladiatorTrainer2"/>
@@ -187,16 +191,21 @@
 					</While>
 				</If>
 			</If>	
-			<TalkTo NpcId="1008029" XYZ="-197.7418,11.2229,20.03503" condition="GameObjectManager.GetObjectByNPCId(2003519).IsVisible"/>
+			<If Condition="GameObjectManager.GetObjectByNPCId(2003519) != null and GameObjectManager.GetObjectByNPCId(2003519).IsVisible">
+              <TalkTo NpcId="1008029" XYZ="-197.7418,11.2229,20.03503"/>
+			</If>
 			<MoveTo XYZ="-239.8287, 17.62304, 17.03342" usemesh="false"/>
 			<MoveTo XYZ="-264.8509,17.6227,18.99738" usemesh="false"/>
 			<Grind GrindRef="FinalBoss" While="GetInstanceTodo(5) == 0"/> <!-- Fight the final boss -->	
 			<If Condition="&openchest; == 1">
-				<RunCode name="OpenChest" />
+				<LLOpenChest />
 			</If>
 			<While condition="DutyManager.InInstance">	
 				<WaitTimer WaitTime="10" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>
 		</If>						
 	</If>

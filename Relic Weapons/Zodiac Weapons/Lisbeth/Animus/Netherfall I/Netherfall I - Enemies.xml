@@ -147,7 +147,7 @@
 				<Hotspot Radius="200" XYZ="116.4779, 22.83719, -779.9639" />
 			</Hotspots>
 			<TargetMobs>
-				<TargetMob Name="U'Ghamaro Priest" Id="1835" Weight="1" />	 
+				<TargetMob Id="1835" Weight="1" />
 			</TargetMobs>
 		</GrindArea>
 		<GrindArea name="4th_cohort_secutor"> <!-- Kill Task 8 -->

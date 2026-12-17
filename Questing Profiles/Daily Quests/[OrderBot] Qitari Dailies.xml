@@ -11,6 +11,7 @@ Requires: ExBuddy.
 	<Name>[OrderBot] Qitari Dailies</Name>
 	<BehaviorDirectory></BehaviorDirectory>
 	<Order>
+    <!-- Stock Gather accepts the existing node slots. Spearfishing needs a manual handoff on hosts without ExBuddy. -->
 		<!-- Progress 33/40 (82.5%) -->
 		<RegisterDailies QuestIds="&dailyIds;"/>
 		<!-- The Stewards of Note -->
@@ -30,7 +31,7 @@ Requires: ExBuddy.
 				<UseObject NpcId="2010996" XYZ="607.8431, -41.03156, -281.8189" QuestId="69330" StepId="2"/>
 			</If>
 			<If Condition="GetQuestStep(69330) == 3">
-				<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+				<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 				<TalkTo NpcId="1032724" XYZ="796.7803, -45.83978, -194.0186" QuestId="69330" StepId="3"/>
 			</If>
 			<If Condition="GetQuestStep(69330) == 4">
@@ -42,7 +43,7 @@ Requires: ExBuddy.
 
 
 					<If Condition="not HasItem(29564)">
-						<LisbethTravel ZoneId="817" XYZ="164.0152, -14.45116, 434.9335" Land="True"/>
+						<LisbethTravel ZoneId="817" XYZ="164.0152, -14.45116, 434.9335" SkipLanding="False"/>
 						<Fish BaitId="27582" Condition="not HasItem(29564)">
 							<FishSpots>
 								<FishSpot XYZ="164.0152,-14.45116,434.9335" Heading="1.3426" />
@@ -51,12 +52,12 @@ Requires: ExBuddy.
 						</Fish>
 					</If>
 
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 					<TurnIn ItemId="29564" QuestId="69330" NpcId="1032724" XYZ="796.7803, -45.83978, -194.0186"/>
 				</If>
 
 				<If Condition="ClassName != ClassJobType.Fisher">
-					<LisbethTravel ZoneId="817" XYZ="117.0449, 24.89008, 36.72689" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="117.0449, 24.89008, 36.72689" SkipLanding="False"/>
 					<Gather While="not HasItem(29512)">
 						<GatherObject>Mineral Deposit</GatherObject>
 						<HotSpots>
@@ -65,7 +66,7 @@ Requires: ExBuddy.
 						<Slot>0</Slot>
 						<GatheringSkillOrder/>
 					</Gather>
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 					<TurnIn ItemId="29512" QuestId="69330" NpcId="1032724" XYZ="796.7803, -45.83978, -194.0186"/>
 				</If>
 
@@ -75,7 +76,7 @@ Requires: ExBuddy.
 		<If Condition="IsQuestCompleted(69330)">
 			<If Condition="not HasQuest(69331) and not HasQuest(69332) and not HasQuest(69333) and not HasQuest(69334) and not HasQuest(69335) and not HasQuest(69336) and not HasQuest(69337) and not HasQuest(69338) and not HasQuest(69339) and not HasQuest(69340) and not HasQuest(69341) and not HasAtLeastOneQuest(Array[int]([&dailyIds;]))">
 				<TeleportTo Name="Fanow" AetheryteId="143"/>
-				<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+				<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 				<!-- A Tool's Errand -->
 				<If Condition="IsQuestAcceptQualified(69342)">
 					<PickupQuest QuestId="69342" NpcId="1032643"/>
@@ -196,7 +197,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69343) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29518, 3)">
-							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29518, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -209,7 +210,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29544, 3)">
-							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29544, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -225,7 +226,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69351) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29524, 3)">
-							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29524, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -238,7 +239,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29550, 3)">
-							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29550, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -254,7 +255,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69357) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29529, 3)">
-							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29529, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -269,7 +270,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29555, 3)">
-							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29555, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -287,7 +288,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69363) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasHqItem(29533)">
-							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="454.8189, -4.059467, -459.7967" SkipLanding="False"/>
 							<Gather While="not HasHqItem(29533)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -302,7 +303,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasHqItem(29559)">
-							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="460.4822, -0.543457, -478.5377" SkipLanding="False"/>
 							<Gather While="not HasHqItem(29559)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -319,7 +320,7 @@ Requires: ExBuddy.
 				<!-- The Morning Stars -->
 				<!-- La-hee -->
 				<If Condition="GetQuestStep(69355) == 1">
-					<LisbethTravel ZoneId="817" XYZ="148.3982, -19.99687, -461.9892" ArrivalTolerance="0.5" AllowedVariance="1.0" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="148.3982, -19.99687, -461.9892" SkipLanding="False"/>
 					<RunCode Name="69355"/>
 					<TalkTo NpcId="1032413" XYZ="144.3655, -19.98285, -459.8001" QuestId="69355" StepId="1"/>
 				</If>
@@ -330,7 +331,7 @@ Requires: ExBuddy.
 
 						<If Condition="not HasAtLeast(29517, 3)">
 							<LisbethTravel ZoneId="817" XYZ="464.2629, 68.56606, -87.98548"/>
-							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29517, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -344,7 +345,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29543, 3)">
 							<LisbethTravel ZoneId="817" XYZ="464.2629, 68.56606, -87.98548"/>
-							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29543, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -358,7 +359,7 @@ Requires: ExBuddy.
 
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29569)">
-							<LisbethTravel ZoneId="817" XYZ="158.2823, -26.86575, 661.7331" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="158.2823, -26.86575, 661.7331" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29569)">
 								<FishSpots>
 									<FishSpot XYZ="158.2823, -26.86575, 661.7331" Heading="5.261475"/>
@@ -373,7 +374,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69352) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29525, 3)">
-							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29525, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -386,7 +387,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29551, 3)">
-							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29551, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -402,7 +403,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69356) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29528, 3)">
-							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="134.526, 24.72299, 33.11506" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29528, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -415,7 +416,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29554, 3)">
-							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="285.2726, 10.15231, -1.368362" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29554, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -443,17 +444,17 @@ Requires: ExBuddy.
 				</If>
 				<!-- Great Vessel of Ronka -->
 				<If Condition="GetQuestStep(69359) == 1 or GetQuestStep(69368) == 1">
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 					<TalkTo NpcId="1032663" XYZ="793.9727, -45.81176, -188.037"/>
 				</If>
 				<!-- By the Power Invested in Scree -->
 				<If Condition="GetQuestStep(69359) == 2">
 					<If Condition="GetQuestById(69359).GetTodoArgs(2, 0).Item1 == 0">
-						<LisbethTravel ZoneId="817" XYZ="486.7819, 35.54879, 228.7456" ArrivalTolerance="0.5" AllowedVariance="2.0"/>
+						<LisbethTravel ZoneId="817" XYZ="486.7819, 35.54879, 228.7456"/>
 						<SoUseSpell SpellId="20030" NpcId="1032829" XYZ="488.3954, 34.7981, 232.3796" Condition="GetQuestById(69359).GetTodoArgs(2, 0).Item1 == 0"/>
 					</If>
 					<If Condition="GetQuestById(69359).GetTodoArgs(2, 0).Item1 == 1">
-						<LisbethTravel ZoneId="817" XYZ="350.4169, 29.34842, 298.7878" ArrivalTolerance="0.5" AllowedVariance="2.0"/>
+						<LisbethTravel ZoneId="817" XYZ="350.4169, 29.34842, 298.7878"/>
 						<SoUseSpell SpellId="20030" NpcId="1032828" XYZ="352.163, 28.24274, 303.2119" Condition="GetQuestById(69359).GetTodoArgs(2, 0).Item1 == 1"/>
 						<Dismount/>
 					</If>
@@ -462,7 +463,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69368) == 2">
 					<LisbethTravel ZoneId="817" XYZ="174.9933, 28.68275, 326.2531"/>
 					<LisbethTravel ZoneId="817" XYZ="-362.5426, 35.22702, 322.0232"/>
-					<LisbethTravel ZoneId="817" XYZ="-676.2017, 0.2512251, 208.8768" ArrivalTolerance="0.5" AllowedVariance="2.0"/>
+					<LisbethTravel ZoneId="817" XYZ="-676.2017, 0.2512251, 208.8768"/>
 					<SoUseSpell SpellId="20030" NpcId="2010998" XYZ="-676.2017, 0.2512251, 208.8768" QuestId="69368" StepId="2"/>
 					<Dismount/>
 				</If>
@@ -506,7 +507,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69345) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29572)">
-							<LisbethTravel ZoneId="817" XYZ="-193.8822, -2.613322, 32.18875" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-193.8822, -2.613322, 32.18875" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29572)">
 								<FishSpots>
 									<FishSpot XYZ="-193.8822, -2.613322, 32.18875" Heading="1.144536"/>
@@ -519,7 +520,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69351) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29576)">
-							<LisbethTravel ZoneId="817" XYZ="-184.9528, -2.721805, 37.42862" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-184.9528, -2.721805, 37.42862" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29576)">
 								<FishSpots>
 									<FishSpot XYZ="-184.9528, -2.721805, 37.42862" Heading="4.071095"/>
@@ -532,7 +533,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69361) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29584)">
-							<LisbethTravel ZoneId="817" XYZ="-183.9685, -2.729923, 38.14112" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-183.9685, -2.729923, 38.14112" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29584)">
 								<FishSpots>
 									<FishSpot XYZ="-183.9685, -2.729923, 38.14112" Heading="4.032687"/>
@@ -546,7 +547,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69343) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29570)">
-							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29570)">
 								<FishSpots>
 									<FishSpot XYZ="-586.3536, -0.6, -21.45126" Heading="4.815977"/>
@@ -559,7 +560,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69356) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29580)">
-							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29580)">
 								<FishSpots>
 									<FishSpot XYZ="-586.3536, -0.6, -21.45126" Heading="4.815977"/>
@@ -572,7 +573,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69364) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29586)">
-							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29586)">
 								<FishSpots>
 									<FishSpot XYZ="-586.3536, -0.6, -21.45126" Heading="4.815977"/>
@@ -584,7 +585,7 @@ Requires: ExBuddy.
 				<!-- The Deliberating Doll -->
 				<!-- Legends of the Ronkan Temple -->
 				<If Condition="GetQuestStep(69362) == 1">
-					<LisbethTravel ZoneId="817" XYZ="-387.0118, 9.38836, 241.6727" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="-387.0118, 9.38836, 241.6727" SkipLanding="False"/>
 					<UseObject NpcId="2010997" XYZ="-399.527, 10.6355, 241.5045" QuestId="69362" StepId="1"/>
 				</If>
 				<!-- Lake Tusi Mek'ta -->
@@ -593,30 +594,30 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29519, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-855.321, -43.15541, 120.1549"/>
-							<ExGather While="not HasAtLeast(29519, 3)">
+							<Gather While="not HasAtLeast(29519, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-855.321, -43.15541, 120.1549" Radius="45"/>
 								</HotSpots>
 								<Slot>2</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29545, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-847.7817, -41.58629, 213.0577"/>
-							<ExGather While="not HasAtLeast(29545, 3)">
+							<Gather While="not HasAtLeast(29545, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-847.7817, -41.58629, 213.0577" Radius="35"/>
 								</HotSpots>
 								<Slot>6</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29571)">
-							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" AllowedVariance="2.0" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29571)">
 								<FishSpots>
 									<FishSpot XYZ="-603.197, -0.3, 204.7538" Heading="4.032687"/>
@@ -630,14 +631,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29573)">
 							<LisbethTravel ZoneId="817" XYZ="-757.5133, -62.05092, 322.5606"/>
-							<ExSpearFish GigId="0" While="not HasItem(29573)">
-								<Items>
-									<SpearFish Name="Splendid Piranha"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-757.5133, -62.05092, 322.5606" Radius="35"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Piranha here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -646,14 +640,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29574)">
 							<LisbethTravel ZoneId="817" XYZ="-870.2718, -44.63792, 435.6679"/>
-							<ExSpearFish GigId="0" While="not HasItem(29574)">
-								<Items>
-									<SpearFish Name="Splendid Piraruchu"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-870.2718, -44.63792, 435.6679" Radius="40"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Piraruchu here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -662,38 +649,31 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29526, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-855.321, -43.15541, 120.1549"/>
-							<ExGather While="not HasAtLeast(29526, 3)">
+							<Gather While="not HasAtLeast(29526, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-855.321, -43.15541, 120.1549" Radius="45"/>
 								</HotSpots>
 								<Slot>1</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29552, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-847.7817, -41.58629, 213.0577"/>
-							<ExGather While="not HasAtLeast(29552, 3)">
+							<Gather While="not HasAtLeast(29552, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-847.7817, -41.58629, 213.0577" Radius="35"/>
 								</HotSpots>
 								<Slot>1</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29578)">
 							<LisbethTravel ZoneId="817" XYZ="-751.3738, -64.75095, 327.5651"/>
-							<ExSpearFish GigId="0" While="not HasItem(29578)">
-								<Items>
-									<SpearFish Name="Splendid Sponge"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-751.3738, -64.75095, 327.5651" Radius="35"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Sponge here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -702,14 +682,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29579)">
 							<LisbethTravel ZoneId="817" XYZ="-871.3484, -43.55986, 427.0609"/>
-							<ExSpearFish GigId="0" While="not HasItem(29579)">
-								<Items>
-									<SpearFish Name="Splendid Cockle"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-871.3484, -43.55986, 427.0609" Radius="30"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Cockle here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -718,14 +691,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29581)">
 							<LisbethTravel ZoneId="817" XYZ="-871.3484, -43.55986, 427.0609"/>
-							<ExSpearFish GigId="0" While="not HasItem(29581)">
-								<Items>
-									<SpearFish Name="Splendid Night's Bass"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-871.3484, -43.55986, 427.0609" Radius="30"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Night's Bass here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -734,30 +700,30 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29531, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-855.321, -43.15541, 120.1549"/>
-							<ExGather While="not HasAtLeast(29531, 3)">
+							<Gather While="not HasAtLeast(29531, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-855.321, -43.15541, 120.1549" Radius="45"/>
 								</HotSpots>
 								<Slot>3</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29557, 3)">
 							<LisbethTravel ZoneId="817" XYZ="-853.4785, -42.31014, 214.4354"/>
-							<ExGather While="not HasAtLeast(29557, 3)">
+							<Gather While="not HasAtLeast(29557, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
 									<HotSpot XYZ="-853.4785, -42.31014, 214.4354" Radius="35"/>
 								</HotSpots>
 								<Slot>3</Slot>
-							</ExGather>
+							</Gather>
 						</If>
 					</If>
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29583)">
-							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" AllowedVariance="2.0" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29583)">
 								<FishSpots>
 									<FishSpot XYZ="-603.197, -0.3, 204.7538" Heading="4.032687"/>
@@ -772,7 +738,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69366) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29587)">
-							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" AllowedVariance="2.0" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-603.197, -0.3, 204.7538" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29587)">
 								<FishSpots>
 									<FishSpot XYZ="-603.197, -0.3, 204.7538" Heading="4.032687"/>
@@ -788,14 +754,7 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29589)">
 							<LisbethTravel ZoneId="817" XYZ="-757.5133, -62.05092, 322.5606"/>
-							<ExSpearFish GigId="0" While="not HasItem(29589)">
-								<Items>
-									<SpearFish Name="Splendid Mammoth Shellfish"/>
-								</Items>
-								<HotSpots>
-									<HotSpot XYZ="-757.5133, -62.05092, 322.5606" Radius="35"/>
-								</HotSpots>
-							</ExSpearFish>
+							<UserDialog IsBotContinueAllowed="False" DialogText="Spearfish for Splendid Mammoth Shellfish here manually. Restart Qitari Dailies once the fish is in your inventory." />
 						</If>
 					</If>
 				</If>
@@ -804,7 +763,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69347) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29521, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-716.3811, 1.824811, 570.2968" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-716.3811, 1.824811, 570.2968" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29521, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -817,7 +776,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29547, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-660.3229, 1.543434, 597.3525" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-660.3229, 1.543434, 597.3525" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29547, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -833,7 +792,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69350) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29523, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-716.0963, 1.710768, 569.2929" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-716.0963, 1.710768, 569.2929" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29523, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -846,7 +805,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29549, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-667.9101, 1.95889, 596.185" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-667.9101, 1.95889, 596.185" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29549, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -862,7 +821,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69358) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29530, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-716.0963, 1.710768, 569.2929" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-716.0963, 1.710768, 569.2929" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29530, 3)">
 								<GatherObject>Rocky Outcrop</GatherObject>
 								<HotSpots>
@@ -875,7 +834,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29556, 3)">
-							<LisbethTravel ZoneId="817" XYZ="-667.9101, 1.95889, 596.185" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-667.9101, 1.95889, 596.185" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29556, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -898,7 +857,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69342) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29569)">
-							<LisbethTravel ZoneId="817" XYZ="158.2823, -26.86575, 661.7331" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="158.2823, -26.86575, 661.7331" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29569)">
 								<FishSpots>
 									<FishSpot XYZ="158.2823, -26.86575, 661.7331" Heading="5.261475"/>
@@ -911,7 +870,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69345) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29520, 3)">
-							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29520, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -924,7 +883,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29546, 3)">
-							<LisbethTravel ZoneId="817" XYZ="229.4657, -24.41244, 675.7404" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="229.4657, -24.41244, 675.7404" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29546, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -940,7 +899,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69348) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29522, 3)">
-							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29522, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -953,7 +912,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29548, 3)">
-							<LisbethTravel ZoneId="817" XYZ="231.2212, -23.79026, 669.8741" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="231.2212, -23.79026, 669.8741" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29548, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -969,7 +928,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69350) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29575)">
-							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29575)">
 								<FishSpots>
 									<FishSpot XYZ="231.1881, -27.42256, 715.1515" Heading="1.04429"/>
@@ -982,7 +941,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69352) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29577)">
-							<LisbethTravel ZoneId="817" XYZ="159.2756, -27.42793, 664.6134" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="159.2756, -27.42793, 664.6134" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29577)">
 								<FishSpots>
 									<FishSpot XYZ="159.2756, -27.42793, 664.6134" Heading="4.825073"/>
@@ -996,7 +955,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69367) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29588)">
-							<LisbethTravel ZoneId="817" XYZ="159.2756, -27.42793, 664.6134" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="159.2756, -27.42793, 664.6134" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29588)">
 								<FishSpots>
 									<FishSpot XYZ="159.2756, -27.42793, 664.6134" Heading="4.825073"/>
@@ -1010,7 +969,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69354) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29527, 3)">
-							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29527, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -1023,7 +982,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29553, 3)">
-							<LisbethTravel ZoneId="817" XYZ="231.2212, -23.79026, 669.8741" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="231.2212, -23.79026, 669.8741" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29553, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -1039,7 +998,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69358) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29582)">
-							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29582)">
 								<FishSpots>
 									<FishSpot XYZ="231.1881, -27.42256, 715.1515" Heading="1.04429"/>
@@ -1052,7 +1011,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69361) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasAtLeast(29532, 3)">
-							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29532, 3)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -1065,7 +1024,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasAtLeast(29558, 3)">
-							<LisbethTravel ZoneId="817" XYZ="212.0879, -25.44393, 674.6738" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="212.0879, -25.44393, 674.6738" SkipLanding="False"/>
 							<Gather While="not HasAtLeast(29558, 3)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -1081,7 +1040,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69363) == 255">
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29585)">
-							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="220.6852, -24.86437, 709.2048" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29585)">
 								<FishSpots>
 									<FishSpot XYZ="231.1881, -27.42256, 715.1515" Heading="1.04429"/>
@@ -1094,7 +1053,7 @@ Requires: ExBuddy.
 				<If Condition="GetQuestStep(69369) == 255">
 					<If Condition="ClassName == ClassJobType.Miner">
 						<If Condition="not HasHqItem(29537)">
-							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="207.5723, -22.39649, 639.9174" SkipLanding="False"/>
 							<Gather While="not HasHqItem(29537)">
 								<GatherObject>Mineral Deposit</GatherObject>
 								<HotSpots>
@@ -1109,7 +1068,7 @@ Requires: ExBuddy.
 					</If>
 					<If Condition="ClassName == ClassJobType.Botanist">
 						<If Condition="not HasHqItem(29563)">
-							<LisbethTravel ZoneId="817" XYZ="212.0879, -25.44393, 674.6738" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="212.0879, -25.44393, 674.6738" SkipLanding="False"/>
 							<Gather While="not HasHqItem(29563)">
 								<GatherObject>Lush Vegetation Patch</GatherObject>
 								<HotSpots>
@@ -1128,7 +1087,7 @@ Requires: ExBuddy.
 
 				<If Condition="not IsOnSubMap(3472)">	
 					<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 				</If>
 
 
@@ -1187,7 +1146,7 @@ Requires: ExBuddy.
 						<TurnIn ItemId="29522" QuestId="69348" NpcId="1032643" XYZ="787.0145, -45.82774, -218.555"/>
 					</If>
 					<!-- Prayers and Poison -->
-					<If Condition="GetQuestStep(69349) == 255">
+					<If Condition="GetQuestStep(69350) == 255">
 						<TurnIn ItemId="29523" QuestId="69350" NpcId="1032643" XYZ="787.0145, -45.82774, -218.555"/>
 					</If>
 					<!-- Salve our Souls -->
@@ -1412,7 +1371,7 @@ Requires: ExBuddy.
 					<If Condition="GetQuestStep(69331) == 2">
 						<If Condition="ClassName == ClassJobType.Miner">
 							<If Condition="not HasItem(29513)">
-								<LisbethTravel ZoneId="817" XYZ="228.7342, -21.52261, 655.2228" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="228.7342, -21.52261, 655.2228" SkipLanding="False"/>
 								<Gather While="not HasItem(29513)">
 									<GatherObject>Mineral Deposit</GatherObject>
 									<HotSpots>
@@ -1424,13 +1383,13 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29513)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29513" NpcId="1032734" XYZ="802.6703, -45.91563, -214.7097" QuestId="69331" StepId="2"/>
 							</If>
 						</If>
 						<If Condition="ClassName == ClassJobType.Botanist">
 							<If Condition="not HasItem(29539)">
-								<LisbethTravel ZoneId="817" XYZ="233.1905, -23.51657, 669.7449" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="233.1905, -23.51657, 669.7449" SkipLanding="False"/>
 								<Gather While="not HasItem(29539)">
 									<GatherObject>Lush Vegetation Patch</GatherObject>
 									<HotSpots>
@@ -1442,13 +1401,13 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29539)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29539" NpcId="1032734" XYZ="802.6703, -45.91563, -214.7097" QuestId="69331" StepId="2"/>
 							</If>
 						</If>
 						<If Condition="ClassName == ClassJobType.Fisher">
 							<If Condition="not HasItem(29565)">
-								<LisbethTravel ZoneId="817" XYZ="230.1585, -26.46047, 719.4721" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="230.1585, -26.46047, 719.4721" SkipLanding="False"/>
 								<Fish BaitId="27582" Condition="not HasItem(29565)">
 									<FishSpots>
 										<FishSpot XYZ="230.1585, -26.46047, 719.4721" Heading="1.032835"/>
@@ -1457,7 +1416,7 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29565)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29565" NpcId="1032734" XYZ="802.6703, -45.91563, -214.7097" QuestId="69331" StepId="2"/>
 							</If>
 						</If>
@@ -1475,13 +1434,13 @@ Requires: ExBuddy.
 						<TalkTo NpcId="1032659" XYZ="802.7924, -45.91779, -218.5856" QuestId="69332" StepId="1"/>
 					</If>
 					<If Condition="GetQuestStep(69332) == 2">
-						<LisbethTravel ZoneId="817" XYZ="498.6599, -6.594435, -229.1463" Land="True"/>
+						<LisbethTravel ZoneId="817" XYZ="498.6599, -6.594435, -229.1463" SkipLanding="False"/>
 						<TalkTo NpcId="1027716" XYZ="494.9873, -6.555339, -224.9333" QuestId="69332" StepId="2"/>
 					</If>
 					<If Condition="GetQuestStep(69332) == 3">
 						<If Condition="ClassName == ClassJobType.Miner">
 							<If Condition="not HasItem(29514)">
-								<LisbethTravel ZoneId="817" XYZ="458.7707, -3.808674, -461.3699" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="458.7707, -3.808674, -461.3699" SkipLanding="False"/>
 								<Gather While="not HasItem(29514)">
 									<GatherObject>Rocky Outcrop</GatherObject>
 									<HotSpots>
@@ -1493,13 +1452,13 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29514)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29514" NpcId="1032660" XYZ="804.4098, -45.9255, -216.4188" QuestId="69332" StepId="3"/>
 							</If>
 						</If>
 						<If Condition="ClassName == ClassJobType.Botanist">
 							<If Condition="not HasItem(29540)">
-								<LisbethTravel ZoneId="817" XYZ="449.8753, 5.725929, -502.2668" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="449.8753, 5.725929, -502.2668" SkipLanding="False"/>
 								<Gather While="not HasItem(29540)">
 									<GatherObject>Lush Vegetation Patch</GatherObject>
 									<HotSpots>
@@ -1511,13 +1470,13 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29540)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29540" NpcId="1032660" XYZ="804.4098, -45.9255, -216.4188" QuestId="69332" StepId="3"/>
 							</If>
 						</If>
 						<If Condition="ClassName == ClassJobType.Fisher">
 							<If Condition="not HasItem(29566)">
-								<LisbethTravel ZoneId="817" XYZ="-187.1788, -2.708599, 35.51082" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="-187.1788, -2.708599, 35.51082" SkipLanding="False"/>
 								<Fish BaitId="27582" Condition="not HasItem(29566)">
 									<FishSpots>
 										<FishSpot XYZ="-187.1788, -2.708599, 35.51082" Heading="4.094026"/>
@@ -1526,7 +1485,7 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29566)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="799.8547, -45.89113, -212.0135" SkipLanding="False"/>
 								<HandOver ItemId="29566" NpcId="1032660" XYZ="804.4098, -45.9255, -216.4188" QuestId="69332" StepId="3"/>
 							</If>
 						</If>
@@ -1549,7 +1508,7 @@ Requires: ExBuddy.
 							<If Condition="not HasHqItem(29515)">
 								<LisbethTravel ZoneId="817" XYZ="-380.8318, 71.89082, 9.983326"/>
 								<LisbethTravel ZoneId="817" XYZ="-854.9583, -43.60268, 119.6421"/>
-								<ExGather While="not HasHqItem(29515)">
+								<Gather While="not HasHqItem(29515)">
 									<GatherObject>Rocky Outcrop</GatherObject>
 									<HotSpots>
 										<HotSpot XYZ="-854.9583, -43.60268, 119.6421" Radius="45"/>
@@ -1558,11 +1517,11 @@ Requires: ExBuddy.
 									<GatheringSkillOrder>
 										<GatheringSkill SpellId="270"/>
 									</GatheringSkillOrder>
-								</ExGather>
+								</Gather>
 							</If>
 							<If Condition="HasHqItem(29515)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 								<HandOver ItemId="29515" RequiresHq="True" NpcId="1032862" XYZ="777.0656, -45.76794, -209.2165" QuestId="69333" StepId="2"/>
 							</If>
 						</If>
@@ -1570,7 +1529,7 @@ Requires: ExBuddy.
 							<If Condition="not HasHqItem(29541)">
 								<LisbethTravel ZoneId="817" XYZ="-380.8318, 71.89082, 9.983326"/>
 								<LisbethTravel ZoneId="817" XYZ="-849.3059, -41.67261, 209.3473"/>
-								<ExGather While="not HasItem(29541)">
+								<Gather While="not HasItem(29541)">
 									<GatherObject>Lush Vegetation Patch</GatherObject>
 									<HotSpots>
 										<HotSpot XYZ="-849.3059, -41.67261, 209.3473" Radius="40"/>
@@ -1579,18 +1538,18 @@ Requires: ExBuddy.
 									<GatheringSkillOrder>
 										<GatheringSkill SpellId="271"/>
 									</GatheringSkillOrder>
-								</ExGather>
+								</Gather>
 							</If>
 							<If Condition="HasItem(29541)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 								<HandOver ItemId="29541" RequiresHq="True" NpcId="1032862" XYZ="777.0656, -45.76794, -209.2165" QuestId="69333" StepId="2"/>
 							</If>
 						</If>
 						<If Condition="ClassName == ClassJobType.Fisher">
 							<If Condition="not HasItem(29567)">
 								<LisbethTravel ZoneId="817" XYZ="-380.8318, 71.89082, 9.983326"/>
-								<LisbethTravel ZoneId="817" XYZ="-604.8076, -0.3, 204.9173" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="-604.8076, -0.3, 204.9173" SkipLanding="False"/>
 								<Fish BaitId="27582" Condition="not HasItem(29567)">
 									<FishSpots>
 										<FishSpot XYZ="-604.8076, -0.3, 204.9173" Heading="4.653333"/>
@@ -1599,7 +1558,7 @@ Requires: ExBuddy.
 							</If>
 							<If Condition="HasItem(29567)">
 								<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+								<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 								<HandOver ItemId="29567" NpcId="1032862" XYZ="777.0656, -45.76794, -209.2165" QuestId="69333" StepId="2"/>
 							</If>
 						</If>
@@ -1677,7 +1636,7 @@ Requires: ExBuddy.
 				</If>
 
 				<If Condition="GetQuestStep(69334) == 3">	
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 					<HandOver ItemId="2002990" QuestId="69334" StepId="3" NpcId="1032967" XYZ="774.8989, -45.74954, -205.5237" />
 				</If>
 
@@ -1690,14 +1649,14 @@ Requires: ExBuddy.
 					<If Condition="ClassName == ClassJobType.Fisher">
 						<If Condition="not HasItem(29568)">
 							<TeleportTo Name="Slitherbough" AetheryteId="142" Force="True"/>
-							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="-586.3536, -0.6, -21.45126" SkipLanding="False"/>
 							<Fish BaitId="27582" Condition="not HasItem(29568)">
 								<FishSpots>
 									<FishSpot XYZ="-586.3536, -0.6, -21.45126" Heading="4.815977"/>
 								</FishSpots>
 							</Fish>
 							<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-							<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+							<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 						</If>
 
 						<HandOver ItemId="29568" QuestId="69334" StepId="5" NpcId="1032967" XYZ="774.8989, -45.74954, -205.5237" />
@@ -1747,7 +1706,7 @@ Requires: ExBuddy.
 			<If Condition="GetQuestStep(69335) == 255">
 				<If Condition="not IsOnSubMap(3472)">	
 					<TeleportTo Name="Fanow" AetheryteId="143" Force="True"/>
-					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" Land="True"/>
+					<LisbethTravel ZoneId="817" XYZ="791.0349, -45.83972, -202.5477" SkipLanding="False"/>
 				</If>
 				<TurnIn QuestId="69335" NpcId="1032660" ItemId="2001976" XYZ="804.4098, -45.9255, -216.4188" />
 			</If>

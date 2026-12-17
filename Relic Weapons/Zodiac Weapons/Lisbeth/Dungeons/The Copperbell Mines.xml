@@ -29,10 +29,14 @@
 					<UseObject InCombat="True" NpcIds="2000159" XYZ="-220.1309, 23.80412, -208.2452" Radius="50" condition="not HasAtLeast(2000441,1)"/>
 				</While>
 				<While condition="GameObjectManager.GetObjectByNPCId(2000160).IsTargetable">
-					<UseTransport NpcId="2000160" InteractDistance="3.0" XYZ="-205.4989,23.81927,-208.5367" Condition="GameObjectManager.GetObjectByNPCId(2000160).IsTargetable"/>	<!-- Sealed Barrier -->
+					<If Condition="GameObjectManager.GetObjectByNPCId(2000160) != null and GameObjectManager.GetObjectByNPCId(2000160).IsTargetable">
+                      <UseTransport NpcId="2000160" InteractDistance="3.0" XYZ="-205.4989,23.81927,-208.5367"/>	<!-- Sealed Barrier -->
+					</If>
 				</While>
 				<While condition="IsOnSubMap(673)">
-					<UseTransport  InteractDistance="1.0" NpcId="2000163" XYZ="-181.9118, 23.99999, -208.0539" condition="IsOnSubMap(673)"/> <!-- Lift Lever -->
+					<If Condition="IsOnSubMap(673)">
+                      <UseTransport  InteractDistance="1.0" NpcId="2000163" XYZ="-181.9118, 23.99999, -208.0539"/> <!-- Lift Lever -->
+					</If>
 					<WaitWhile condition="IsOnSubMap(673)" />
 				</While>
 			</While>
@@ -48,10 +52,14 @@
 					<UseObject NpcIds="2000172" XYZ="53.10145,-3.845266,-153.8264" Radius="50" condition="GetInstanceTodo(0) == 1"/>
 				</While>
 				<While condition="GetInstanceTodo(0) == 2 and GameObjectManager.GetObjectByNPCId(2001536).IsTargetable">
-					<UseTransport NpcId="2001536" InteractDistance="3.0" XYZ="43.8211,-8.8478,-128.3291"  Condition="GameObjectManager.GetObjectByNPCId(2001536).IsTargetable"/>	<!-- Powerder Chamber -->
+					<If Condition="GameObjectManager.GetObjectByNPCId(2001536) != null and GameObjectManager.GetObjectByNPCId(2001536).IsTargetable">
+                      <UseTransport NpcId="2001536" InteractDistance="3.0" XYZ="43.8211,-8.8478,-128.3291"/>	<!-- Powerder Chamber -->
+					</If>
 				</While>
 				<If condition="not GameObjectManager.GetObjectByNPCId(2001536).IsTargetable and GetInstanceTodo(1) == 0">
-					<UseTransport NpcId="2000170" InteractDistance="3.0" XYZ="41.37429,-9.249741,-135.2388" Condition="GetInstanceTodo(1) == 0"/>	<!-- Blasting Device -->
+					<If Condition="GetInstanceTodo(1) == 0">
+                      <UseTransport NpcId="2000170" InteractDistance="3.0" XYZ="41.37429,-9.249741,-135.2388"/>	<!-- Blasting Device -->
+					</If>
 				</If>
 				<MoveTo XYZ="43.02126, -9.934, -99.82539" usemesh="false" />
 			</While>
@@ -213,9 +221,12 @@
 				<MoveTo XYZ="-100.5417,-57.90808,-4.409851" />
 				<LLOpenChest />
 			</If>
-			<While condition="DutyManager.InInstance and IsDutyEnded()">
+			<While condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
 				<WaitTimer WaitTime="5" />
-				<LLLeaveDuty/>
+				<WaitWhile Condition="DutyManager.InInstance and not (DirectorManager.ActiveDirector != null and IsDutyEnded())" />
+				<If Condition="DutyManager.InInstance and DirectorManager.ActiveDirector != null and IsDutyEnded()">
+				  <LLLeaveDuty />
+				</If>
 			</While>
 		</If>
 	</If>

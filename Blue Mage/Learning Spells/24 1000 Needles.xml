@@ -4,8 +4,8 @@
     <KillRadius>50</KillRadius>
 	<GrindAreas> 
 	 <GrindArea name="SabotenderBailaor">
-				<minLevel>10</minLevel>
-				<maxLevel>80</maxLevel>
+				<MinLevel>10</MinLevel>
+				<MaxLevel>80</MaxLevel>
 				<Hotspots>
 					<Hotspot radius="50" xyz="-256.085754,17.70092,-284.663879" />
 					<Hotspot radius="50" xyz="-319.0323, 14.89054, -318.3571" />
