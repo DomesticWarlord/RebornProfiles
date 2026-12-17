@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Profile: Starlight Celebration 2026
+  Authors: Domestic
+
+  Both quests share one order so the manual download can resume at the Starlight Stalls.
+  The bell action requires the LLUseSpell tag from LlamaUtilities with TargetSelf support.
+-->
+
+<Profile>
+    <Name>Starlight Celebration 2026</Name>
+    <BehaviorDirectory />
+    <Order>
+
+        <!-- Dashing through the Starlight -->
+        <If Condition="not IsQuestCompleted(71000) and Core.Player.ClassLevel &gt;= 15">
+            <If Condition="not HasQuest(71000)">
+                <GetTo ZoneId="133" XYZ="-50.246517, 6.5, -92.160164" Fly="False" />
+                <If Condition="IsQuestAcceptQualified(71000)">
+                    <PickupQuest QuestId="71000" NpcId="1058430" />
+                </If>
+            </If>
+            <!-- Separate journal objectives allow either guildmaster to be visited first. -->
+            <If Condition="GetQuestStep(71000) == 1">
+                <If Condition="not IsTodoChecked(71000, 1, 0)">
+                    <GetTo ZoneId="132" XYZ="-44.8463, -1.26655, 56.8398" Fly="False" />
+                    <TalkTo NpcId="1000153" XYZ="-44.8463, -1.26655, 56.8398" QuestId="71000" StepId="1" />
+                </If>
+                <If Condition="GetQuestStep(71000) == 1 and not IsTodoChecked(71000, 1, 1)">
+                    <GetTo ZoneId="133" XYZ="71.9768, 8, -166.522" Fly="False" />
+                    <TalkTo NpcId="1000691" XYZ="71.9768, 8, -166.522" QuestId="71000" StepId="1" />
+                </If>
+            </If>
+            <While Condition="GetQuestStep(71000) == 2 and not IsOnMap(1384)">
+                <GetTo ZoneId="133" XYZ="-52.091152, 5.65637, -99.88116" Fly="False" />
+                <TalkTo NpcId="1058431" XYZ="-53.9407, 5.7987, -100.938" QuestId="71000" StepId="2" />
+                <WaitTimer WaitTime="2" />
+            </While>
+            <If Condition="GetQuestStep(71000) == 2 and IsOnMap(1384)">
+                <WaitWhile Condition="GetQuestStep(71000) == 2" />
+            </If>
+            <If Condition="GetQuestStep(71000) == 255">
+                <!-- The quest guide despawns after entry. Level 12447079 places the return guide at the same spot. -->
+                <If Condition="not IsOnMap(1384)">
+                    <GetTo ZoneId="133" XYZ="-52.091152, 5.65637, -99.88116" Fly="False" />
+                    <UseTransport NpcId="1058468" InteractDistance="3.0" XYZ="-53.9407, 5.7987, -100.938" />
+                </If>
+                <If Condition="IsOnMap(1384)">
+                    <!-- The Stalls are a guide-only seasonal interior. Keep local movement inside its map guard. -->
+                    <MoveTo XYZ="20.501, 0.00273442, 15.1078" />
+                    <TurnIn QuestId="71000" NpcId="1058433" XYZ="20.501, 0.00273442, 15.1078" />
+                </If>
+            </If>
+        </If>
+
+        <!-- Sleigh Bells Ring -->
+        <If Condition="IsQuestCompleted(71000) and not IsQuestCompleted(71001) and Core.Player.ClassLevel &gt;= 15">
+            <!-- Pickup and steps 1 to 3 share the guide-only Stalls. Never route a Bentbranch restart back inside. -->
+            <If Condition="not HasQuest(71001) or GetQuestStep(71001) in (1, 2, 3)">
+                <If Condition="not IsOnMap(1384)">
+                    <GetTo ZoneId="133" XYZ="-52.091152, 5.65637, -99.88116" Fly="False" />
+                    <UseTransport NpcId="1058468" InteractDistance="3.0" XYZ="-53.9407, 5.7987, -100.938" />
+                </If>
+            </If>
+            <If Condition="not HasQuest(71001) and IsOnMap(1384)">
+                <MoveTo XYZ="20.501, 0.00273442, 15.1078" />
+                <If Condition="IsQuestAcceptQualified(71001)">
+                    <PickupQuest QuestId="71001" NpcId="1058433" />
+                </If>
+            </If>
+            <If Condition="GetQuestStep(71001) == 1 and IsOnMap(1384)">
+                <MoveTo XYZ="11.49, -0.0153, -12.6498" />
+                <TalkTo NpcId="1058440" XYZ="11.49, -0.0153, -12.6498" QuestId="71001" StepId="1" />
+            </If>
+            <!-- FesXmx202 TODO 1 counts mugs in the low nibble. Resume in journal location order, assuming earlier deliveries followed this route. -->
+            <While Condition="GetQuestStep(71001) == 2 and IsOnMap(1384)">
+                <If Condition="GetQuestStep(71001) == 2 and GetQuestById(71001).QuestI8AL == 0 and IsOnMap(1384)">
+                    <MoveTo XYZ="-37.1557, -0.0153198, -1.81586" />
+                    <HandOver ItemId="2003815" NpcId="1058438" XYZ="-37.1557, -0.0153198, -1.81586" QuestId="71001" StepId="2" />
+                </If>
+                <If Condition="GetQuestStep(71001) == 2 and GetQuestById(71001).QuestI8AL == 1 and IsOnMap(1384)">
+                    <MoveTo XYZ="-45.5482, 8.78065, -47.8748" />
+                    <HandOver ItemId="2003815" NpcId="1058439" XYZ="-45.5482, 8.78065, -47.8748" QuestId="71001" StepId="2" />
+                </If>
+                <If Condition="GetQuestStep(71001) == 2 and GetQuestById(71001).QuestI8AL == 2 and IsOnMap(1384)">
+                    <MoveTo XYZ="-72.0379, 13.7351, -20.3403" />
+                    <HandOver ItemId="2003815" NpcId="1058437" XYZ="-72.0379, 13.7351, -20.3403" QuestId="71001" StepId="2" />
+                </If>
+            </While>
+            <If Condition="GetQuestStep(71001) == 3 and IsOnMap(1384)">
+                <MoveTo XYZ="11.49, -0.0153, -12.6498" />
+                <TalkTo NpcId="1058440" XYZ="11.49, -0.0153, -12.6498" QuestId="71001" StepId="3" />
+            </If>
+            <If Condition="GetQuestStep(71001) == 4">
+                <!-- Layout instance 11112514 is the exit from the 2026 Stalls, not a Gridania aethernet node. -->
+                <If Condition="IsOnMap(1384)">
+                    <MoveTo XYZ="67.89793, -0.7712934, 51.24901" />
+                    <UseTransport NpcId="2014535" InteractDistance="3.0" XYZ="67.89793, -0.7712934, 51.24901" />
+                </If>
+                <GetTo ZoneId="148" XYZ="2.60663, -8.01569, 6.8627" Fly="False" />
+                <TalkTo NpcId="1058442" XYZ="2.60663, -8.01569, 6.8627" QuestId="71001" StepId="4" />
+            </If>
+            <!-- Mount 447 grants MountAction 89. The collectible sleigh (419) cannot substitute for Laurenssen's loaner. -->
+            <While Condition="GetQuestStep(71001) == 5">
+                <If Condition="not CurrentMount() == 447">
+                    <GetTo ZoneId="148" XYZ="2.60663, -8.01569, 6.8627" Fly="False" />
+                    <Dismount />
+                    <TalkTo NpcId="1058442" XYZ="2.60663, -8.01569, 6.8627" QuestId="71001" />
+                </If>
+                <!-- TODO 4 counts bell groups in the high nibble. The low nibble also tracks an individual child, so comparing the entire byte can skip a stop. -->
+                <If Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 0 and CurrentMount() == 447">
+                    <GetTo ZoneId="148" XYZ="-48.4169, 0, -15.1849" Land="True" />
+                    <WaitWhile Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 0 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &gt; 0" />
+                    <LLUseSpell SpellId="48515" TargetSelf="True" Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 0 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &lt;= 0" QuestId="71001" StepId="5" />
+                </If>
+                <If Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 1 and CurrentMount() == 447">
+                    <GetTo ZoneId="148" XYZ="70.9142, -6, 57.1907" Land="True" />
+                    <WaitWhile Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 1 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &gt; 0" />
+                    <LLUseSpell SpellId="48515" TargetSelf="True" Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 1 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &lt;= 0" QuestId="71001" StepId="5" />
+                </If>
+                <If Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 2 and CurrentMount() == 447">
+                    <GetTo ZoneId="148" XYZ="19.6759, -8, 90.4422" Land="True" />
+                    <WaitWhile Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 2 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &gt; 0" />
+                    <LLUseSpell SpellId="48515" TargetSelf="True" Condition="GetQuestStep(71001) == 5 and GetQuestById(71001).QuestI8AH == 2 and CurrentMount() == 447 and ff14bot.Managers.DataManager.GetSpellData(48515).Cooldown.TotalSeconds &lt;= 0" QuestId="71001" StepId="5" />
+                </If>
+            </While>
+            <If Condition="GetQuestStep(71001) == 6">
+                <Dismount />
+                <GetTo ZoneId="148" XYZ="2.60663, -8.01569, 6.8627" />
+                <TalkTo NpcId="1058442" XYZ="2.60663, -8.01569, 6.8627" QuestId="71001" StepId="6" />
+            </If>
+            <If Condition="GetQuestStep(71001) == 255">
+                <GetTo ZoneId="133" XYZ="-50.246517, 6.5, -92.160164" />
+                <TurnIn QuestId="71001" NpcId="1058430" XYZ="-50.0383, 6.5, -89.5848" />
+            </If>
+        </If>
+
+    </Order>
+    <CodeChunks />
+    <GrindAreas />
+</Profile>
