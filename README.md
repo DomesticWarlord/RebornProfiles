@@ -66,22 +66,6 @@ To load an OrderBot script:
 4. Back in RebornBuddy, click `Start`.
 5. Watch for notifications in the client and logs -- some profiles require intervention!
 
-## Maintaining these files
-
-Run the [profile checks](tools/Test-Profiles.ps1) in PowerShell 7 from a checkout before publishing.
-
-```powershell
-pwsh -File ./tools/Test-Profiles.ps1
-```
-
-The checks read the working tree and write CSV reports under the temporary RebornProfiles-validation folder. The standalone quest and current lists catch omissions during regeneration. Refresh FarmerTags.txt from the MSQ exporter when Farmer registrations change. The updater tracks DomesticWarlord/RebornProfiles on main so a fresh install uses the same branch as the download.
-
-Preserve journal guards when converting plugin actions. A manual objective must not queue a duty, leave a party, run a battle hook or claim completion. The observed duty director can disappear during loading. Check it before the duty-end condition because the library can report a missing director as finished. Field-zone exits are travel, and solo partial farms may leave before a full clear. Keep shared variants in sync while preserving their return paths.
-
-OrderBot can load a file while ignoring attributes. Review the host log for each profile after regeneration. Quest and object checks belong on an enclosing If when an action does not support Condition. MoveTo and FlyTo operate in the current territory, so keep the preceding zone travel. LisbethTravel uses SkipLanding instead of Land. LLUseSpell uses UseDistance and continues until its quest step or condition changes. WaitTimer expects seconds. Do not turn obsolete dialog hints into numeric menu clicks.
-
-Validation checks XML, local references, named code, grind areas, tag exclusions and C# syntax. Exit and API findings require review. A clean static check does not prove the route works in game.
-
 ## Troubleshooting
 
 For live volunteer support, join the [Project BR Discord][4] channel `#support`.
