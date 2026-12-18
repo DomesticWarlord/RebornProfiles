@@ -20,7 +20,7 @@
     </If>
     <If Condition="not IsQuestCompleted(68721)">
       <If Condition="not IsQuestCompleted(67982) and Core.Me.ClassLevel &lt; 60">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 60 before continuing with Beyond the Great Wall. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Beyond the Great Wall you must be level 60. Please obtain level 60 and then restart the profile." />
       </If>
       <!-- 67982 - Beyond the Great Wall -->
       <If Condition="not IsQuestCompleted(67982) and IsQuestCompleted(67895)">
@@ -815,7 +815,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67998) and Core.Me.ClassLevel &lt; 61">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 61 before continuing with Crossing the Velodyna. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Crossing the Velodyna you must be level 61. Please obtain level 61 and then restart the profile." />
       </If>
       <!-- 67998 - Crossing the Velodyna -->
       <If Condition="not IsQuestCompleted(67998) and IsQuestCompleted(68174)">
@@ -1444,7 +1444,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68012) and Core.Me.ClassLevel &lt; 62">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 62 before continuing with Once More, to the Ruby Sea. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Once More, to the Ruby Sea you must be level 62. Please obtain level 62 and then restart the profile." />
       </If>
       <!-- 68012 - Once More, to the Ruby Sea -->
       <If Condition="not IsQuestCompleted(68012) and IsQuestCompleted(68011)">
@@ -1906,7 +1906,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68020) and Core.Me.ClassLevel &lt; 63">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 63 before continuing with In Soroban We Trust. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest In Soroban We Trust you must be level 63. Please obtain level 63 and then restart the profile." />
       </If>
       <!-- 68020 - In Soroban We Trust -->
       <If Condition="not IsQuestCompleted(68020) and IsQuestCompleted(68019)">
@@ -2339,7 +2339,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68028) and Core.Me.ClassLevel &lt; 64">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 64 before continuing with Life after Doma. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Life after Doma you must be level 64. Please obtain level 64 and then restart the profile." />
       </If>
       <!-- 68028 - Life after Doma -->
       <If Condition="not IsQuestCompleted(68028) and IsQuestCompleted(68027) and Core.Player.ClassLevel &gt; 63">
@@ -2927,7 +2927,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68166) and Core.Me.ClassLevel &lt; 65">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 65 before continuing with Here There Be Xaela. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Here There Be Xaela you must be level 65. Please obtain level 65 and then restart the profile." />
       </If>
       <!-- 68166 - Here There Be Xaela -->
       <If Condition="not IsQuestCompleted(68166) and IsQuestCompleted(68035) and Core.Player.ClassLevel &gt; 64">
@@ -3446,7 +3446,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68045) and Core.Me.ClassLevel &lt; 66">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 66 before continuing with The Labors of Magnai. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Labors of Magnai you must be level 66. Please obtain level 66 and then restart the profile." />
       </If>
       <!-- 68045 - The Labors of Magnai -->
       <If Condition="IsQuestCompleted(68044) and not IsQuestCompleted(68045) and Core.Player.ClassLevel &gt; 65">
@@ -3992,7 +3992,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68055) and Core.Me.ClassLevel &lt; 67">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 67 before continuing with The Room Where It Happened. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Room Where It Happened you must be level 67. Please obtain level 67 and then restart the profile." />
       </If>
       <!-- 68055 - The Room Where It Happened -->
       <If Condition="not IsQuestCompleted(68055) and IsQuestCompleted(68054) and Core.Player.ClassLevel &gt; 66">
@@ -4825,7 +4825,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68070) and Core.Me.ClassLevel &lt; 68">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 68 before continuing with The First of Many. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The First of Many you must be level 68. Please obtain level 68 and then restart the profile." />
       </If>
       <!-- 68070 - The First of Many -->
       <If Condition="not IsQuestCompleted(68070) and IsQuestCompleted(68069) and Core.Player.ClassLevel &gt; 67">
@@ -5263,7 +5263,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68080) and Core.Me.ClassLevel &lt; 69">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 69 before continuing with The Price of Freedom. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Price of Freedom you must be level 69. Please obtain level 69 and then restart the profile." />
       </If>
       <!-- 68080 - The Price of Freedom -->
       <If Condition="IsQuestCompleted(68079) and not IsQuestCompleted(68080) and Core.Player.ClassLevel &gt; 68">
@@ -5692,7 +5692,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68088) and Core.Me.ClassLevel &lt; 70">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 70 before continuing with The Measure of His Reach. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Measure of His Reach you must be level 70. Please obtain level 70 and then restart the profile." />
       </If>
       <!-- 68088 - The Measure of His Reach -->
       <If Condition="IsQuestCompleted(68087) and not IsQuestCompleted(68088) and Core.Player.ClassLevel &gt; 69">

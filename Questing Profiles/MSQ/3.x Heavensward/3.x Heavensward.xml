@@ -20,7 +20,7 @@
     </If>
     <If Condition="not IsQuestCompleted(67895)">
       <If Condition="not IsQuestCompleted(67116) and Core.Me.ClassLevel &lt; 50">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 50 before continuing with Coming to Ishgard. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Coming to Ishgard you must be level 50. Please obtain level 50 and then restart the profile." />
       </If>
       <!-- 67116 - Coming to Ishgard -->
       <If Condition="not IsQuestCompleted(67116) and IsQuestCompleted(65964)">
@@ -1825,7 +1825,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67135) and Core.Me.ClassLevel &lt; 51">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 51 before continuing with Flame General Affairs. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Flame General Affairs you must be level 51. Please obtain level 51 and then restart the profile." />
       </If>
       <!-- 67135 - Flame General Affairs -->
       <If Condition="not IsQuestCompleted(67135) and IsQuestCompleted(67134)">
@@ -2279,7 +2279,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67145) and Core.Me.ClassLevel &lt; 52">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 52 before continuing with Where the Chocobos Roam. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Where the Chocobos Roam you must be level 52. Please obtain level 52 and then restart the profile." />
       </If>
       <!-- 67145 - Where the Chocobos Roam -->
       <If Condition="IsQuestCompleted(67144) and not IsQuestCompleted(67145) and Core.Player.ClassLevel &gt; 51">
@@ -3036,7 +3036,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67150) and Core.Me.ClassLevel &lt; 53">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 53 before continuing with A Gnathic Deity. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Gnathic Deity you must be level 53. Please obtain level 53 and then restart the profile." />
       </If>
       <!-- 67150 - A Gnathic Deity -->
       <If Condition="not IsQuestCompleted(67150) and IsQuestCompleted(67149)">
@@ -3206,7 +3206,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67155) and Core.Me.ClassLevel &lt; 54">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 54 before continuing with Mountaintop Diplomacy. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Mountaintop Diplomacy you must be level 54. Please obtain level 54 and then restart the profile." />
       </If>
       <!-- 67155 - Mountaintop Diplomacy -->
       <If Condition="IsQuestCompleted(67154) and not IsQuestCompleted(67155) and Core.Player.ClassLevel &gt; 53">
@@ -4578,7 +4578,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67169) and Core.Me.ClassLevel &lt; 55">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 55 before continuing with Ready to Fly. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Ready to Fly you must be level 55. Please obtain level 55 and then restart the profile." />
       </If>
       <!-- 67169 - Ready to Fly -->
       <If Condition="not IsQuestCompleted(67169) and IsQuestCompleted(67168)">
@@ -4679,7 +4679,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67172) and Core.Me.ClassLevel &lt; 56">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 56 before continuing with Unrest in Ishgard. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Unrest in Ishgard you must be level 56. Please obtain level 56 and then restart the profile." />
       </If>
       <!-- 67172 - Unrest in Ishgard -->
       <If Condition="IsQuestCompleted(67171) and not IsQuestCompleted(67172) and Core.Player.ClassLevel &gt; 55">
@@ -5291,7 +5291,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67175) and Core.Me.ClassLevel &lt; 57">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 57 before continuing with Fire and Blood. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Fire and Blood you must be level 57. Please obtain level 57 and then restart the profile." />
       </If>
       <!-- 67175 - Fire and Blood -->
       <If Condition="not IsQuestCompleted(67175) and IsQuestCompleted(67532)">
@@ -5739,7 +5739,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67191) and Core.Me.ClassLevel &lt; 58">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 58 before continuing with A Great New Nation. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Great New Nation you must be level 58. Please obtain level 58 and then restart the profile." />
       </If>
       <!-- 67191 - A Great New Nation -->
       <If Condition="IsQuestCompleted(67190) and not IsQuestCompleted(67191) and Core.Player.ClassLevel &gt; 57">
@@ -6371,7 +6371,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67195) and Core.Me.ClassLevel &lt; 59">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 59 before continuing with Matoya's Cave. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Matoya's Cave you must be level 59. Please obtain level 59 and then restart the profile." />
       </If>
       <!-- 67195 - Matoya's Cave -->
       <If Condition="not IsQuestCompleted(67195) and IsQuestCompleted(67194)">
@@ -6918,7 +6918,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(67205) and Core.Me.ClassLevel &lt; 60">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 60 before continuing with Heavensward. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Heavensward you must be level 60. Please obtain level 60 and then restart the profile." />
       </If>
       <!-- 67205 - Heavensward -->
       <If Condition="IsQuestCompleted(67204) and not IsQuestCompleted(67205) and Core.Player.ClassLevel &gt; 59">

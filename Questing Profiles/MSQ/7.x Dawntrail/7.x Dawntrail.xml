@@ -20,7 +20,7 @@
     </If>
     <If Condition="not IsQuestCompleted(71014)">
       <If Condition="not IsQuestCompleted(70396) and Core.Me.ClassLevel &lt; 90">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 90 before continuing with A New World to Explore. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A New World to Explore you must be level 90. Please obtain level 90 and then restart the profile." />
       </If>
       <!-- 70396 - A New World to Explore -->
       <If Condition="IsQuestCompleted(70289) and not IsQuestCompleted(70396) and Core.Player.ClassLevel &gt; 89">
@@ -849,7 +849,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70414) and Core.Me.ClassLevel &lt; 91">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 91 before continuing with The Success of Others. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Success of Others you must be level 91. Please obtain level 91 and then restart the profile." />
       </If>
       <!-- 70414 - The Success of Others -->
       <If Condition="IsQuestCompleted(70413) and not IsQuestCompleted(70414) and Core.Player.ClassLevel &gt; 90">
@@ -942,7 +942,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70416) and Core.Me.ClassLevel &lt; 92">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 92 before continuing with A Leaking Workpot. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Leaking Workpot you must be level 92. Please obtain level 92 and then restart the profile." />
       </If>
       <!-- 70416 - A Leaking Workpot -->
       <If Condition="IsQuestCompleted(70415) and not IsQuestCompleted(70416) and Core.Player.ClassLevel &gt; 91">
@@ -1362,7 +1362,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70425) and Core.Me.ClassLevel &lt; 93">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 93 before continuing with History's Keepers. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest History's Keepers you must be level 93. Please obtain level 93 and then restart the profile." />
       </If>
       <!-- 70425 - History's Keepers -->
       <If Condition="IsQuestCompleted(70424) and not IsQuestCompleted(70425) and Core.Player.ClassLevel &gt; 92">
@@ -1696,7 +1696,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70433) and Core.Me.ClassLevel &lt; 94">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 94 before continuing with The Leap to Yak T'el. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Leap to Yak T'el you must be level 94. Please obtain level 94 and then restart the profile." />
       </If>
       <!-- 70433 - The Leap to Yak T'el -->
       <If Condition="IsQuestCompleted(70432) and not IsQuestCompleted(70433) and Core.Player.ClassLevel &gt; 93">
@@ -2166,7 +2166,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70443) and Core.Me.ClassLevel &lt; 95">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 95 before continuing with Mamook Speaks. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Mamook Speaks you must be level 95. Please obtain level 95 and then restart the profile." />
       </If>
       <!-- 70443 - Mamook Speaks -->
       <If Condition="IsQuestCompleted(70442) and not IsQuestCompleted(70443) and Core.Player.ClassLevel &gt; 94">
@@ -2643,7 +2643,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70454) and Core.Me.ClassLevel &lt; 96">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 96 before continuing with One with Nature. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest One with Nature you must be level 96. Please obtain level 96 and then restart the profile." />
       </If>
       <!-- 70454 - One with Nature -->
       <If Condition="IsQuestCompleted(70453) and not IsQuestCompleted(70454) and Core.Player.ClassLevel &gt; 95">
@@ -3077,7 +3077,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70462) and Core.Me.ClassLevel &lt; 97">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 97 before continuing with All Aboard. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest All Aboard you must be level 97. Please obtain level 97 and then restart the profile." />
       </If>
       <!-- 70462 - All Aboard -->
       <If Condition="IsQuestCompleted(70461) and not IsQuestCompleted(70462) and Core.Player.ClassLevel &gt; 96">
@@ -3475,7 +3475,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70471) and Core.Me.ClassLevel &lt; 98">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 98 before continuing with Her People, Her Family. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Her People, Her Family you must be level 98. Please obtain level 98 and then restart the profile." />
       </If>
       <!-- 70471 - Her People, Her Family -->
       <If Condition="IsQuestCompleted(70470) and not IsQuestCompleted(70471) and Core.Player.ClassLevel &gt; 97">
@@ -3919,7 +3919,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70479) and Core.Me.ClassLevel &lt; 99">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 99 before continuing with A Comforting Hand. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Comforting Hand you must be level 99. Please obtain level 99 and then restart the profile." />
       </If>
       <!-- 70479 - A Comforting Hand -->
       <If Condition="IsQuestCompleted(70478) and not IsQuestCompleted(70479) and Core.Player.ClassLevel &gt; 98">
@@ -4441,7 +4441,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(70489) and Core.Me.ClassLevel &lt; 100">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 100 before continuing with The Sanctuary of the Strong. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Sanctuary of the Strong you must be level 100. Please obtain level 100 and then restart the profile." />
       </If>
       <!-- 70489 - The Sanctuary of the Strong -->
       <If Condition="IsQuestCompleted(70488) and not IsQuestCompleted(70489) and Core.Player.ClassLevel &gt; 99">

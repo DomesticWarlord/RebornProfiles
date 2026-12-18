@@ -20,7 +20,7 @@
     </If>
     <If Condition="not IsQuestCompleted(69602)">
       <If Condition="not IsQuestCompleted(68815) and Core.Me.ClassLevel &lt; 70">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 70 before continuing with The Syrcus Trench. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Syrcus Trench you must be level 70. Please obtain level 70 and then restart the profile." />
       </If>
       <!-- 68815 - The Syrcus Trench -->
       <If Condition="IsQuestCompleted(68721) and not IsQuestCompleted(68815) and Core.Player.ClassLevel &gt; 69">
@@ -942,7 +942,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68836) and Core.Me.ClassLevel &lt; 71">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 71 before continuing with The Lightwardens. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Lightwardens you must be level 71. Please obtain level 71 and then restart the profile." />
       </If>
       <!-- 68836 - The Lightwardens -->
       <If Condition="IsQuestCompleted(68835) and not IsQuestCompleted(68836) and Core.Player.ClassLevel &gt; 70">
@@ -1012,7 +1012,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68838) and Core.Me.ClassLevel &lt; 72">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 72 before continuing with An Unwelcome Guest. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest An Unwelcome Guest you must be level 72. Please obtain level 72 and then restart the profile." />
       </If>
       <!-- 68838 - An Unwelcome Guest -->
       <If Condition="IsQuestCompleted(68837) and not IsQuestCompleted(68838) and Core.Player.ClassLevel &gt; 71">
@@ -1581,7 +1581,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68848) and Core.Me.ClassLevel &lt; 73">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 73 before continuing with The Key to the Castle. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Key to the Castle you must be level 73. Please obtain level 73 and then restart the profile." />
       </If>
       <!-- 68848 - The Key to the Castle -->
       <If Condition="IsQuestCompleted(68847) and not IsQuestCompleted(68848) and Core.Player.ClassLevel &gt; 72">
@@ -1973,7 +1973,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68858) and Core.Me.ClassLevel &lt; 74">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 74 before continuing with A Party Soon Divided. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Party Soon Divided you must be level 74. Please obtain level 74 and then restart the profile." />
       </If>
       <!-- 68858 - A Party Soon Divided -->
       <If Condition="IsQuestCompleted(68857) and not IsQuestCompleted(68858) and Core.Player.ClassLevel &gt; 73">
@@ -2531,7 +2531,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68869) and Core.Me.ClassLevel &lt; 75">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 75 before continuing with Into the Wood. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Into the Wood you must be level 75. Please obtain level 75 and then restart the profile." />
       </If>
       <!-- 68869 - Into the Wood -->
       <If Condition="IsQuestCompleted(68868) and not IsQuestCompleted(68869) and Core.Player.ClassLevel &gt; 74">
@@ -2903,7 +2903,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(68878) and Core.Me.ClassLevel &lt; 76">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 76 before continuing with Out of the Wood. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Out of the Wood you must be level 76. Please obtain level 76 and then restart the profile." />
       </If>
       <!-- 68878 - Out of the Wood -->
       <If Condition="IsQuestCompleted(68877) and not IsQuestCompleted(68878) and Core.Player.ClassLevel &gt; 75">
@@ -3416,7 +3416,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(69152) and Core.Me.ClassLevel &lt; 77">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 77 before continuing with A Convenient Distraction. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest A Convenient Distraction you must be level 77. Please obtain level 77 and then restart the profile." />
       </If>
       <!-- 69152 - A Convenient Distraction -->
       <If Condition="IsQuestCompleted(69151) and not IsQuestCompleted(69152) and Core.Player.ClassLevel &gt; 76">
@@ -3751,7 +3751,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(69169) and Core.Me.ClassLevel &lt; 78">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 78 before continuing with The Ladder. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Ladder you must be level 78. Please obtain level 78 and then restart the profile." />
       </If>
       <!-- 69169 - The Ladder -->
       <If Condition="IsQuestCompleted(69168) and not IsQuestCompleted(69169) and Core.Player.ClassLevel &gt; 77">
@@ -4182,7 +4182,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(69179) and Core.Me.ClassLevel &lt; 79">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 79 before continuing with Extinguishing the Last Light. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest Extinguishing the Last Light you must be level 79. Please obtain level 79 and then restart the profile." />
       </If>
       <!-- 69179 - Extinguishing the Last Light -->
       <If Condition="IsQuestCompleted(69178) and not IsQuestCompleted(69179) and Core.Player.ClassLevel &gt; 78">
@@ -4470,7 +4470,7 @@
         </If>
       </If>
       <If Condition="not IsQuestCompleted(69187) and Core.Me.ClassLevel &lt; 80">
-        <UserDialog IsBotContinueAllowed="False" DialogText="Reach level 80 before continuing with The Illuminated Land. Then restart this profile." />
+        <UserDialog IsBotContinueAllowed="False" DialogText="In order to accept the next Main Story Quest The Illuminated Land you must be level 80. Please obtain level 80 and then restart the profile." />
       </If>
       <!-- 69187 - The Illuminated Land -->
       <If Condition="IsQuestCompleted(69186) and not IsQuestCompleted(69187) and Core.Player.ClassLevel &gt; 79">
