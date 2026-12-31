@@ -4,7 +4,7 @@
   <Name>Heavensturn 2027</Name>
   <BehaviorDirectory />
   <Order>
-    <!-- Bringer of Dreams, Maker of Luck (70913) -->
+    <!-- Bringer of Dreams, Maker of Luck (70913). Mugen offers the Nepto Dragon second. Wait through step 4 before returning to the bugyo. -->
     <If Condition="not IsQuestCompleted(70913) and Core.Player.ClassLevel &gt;= 15">
       <If Condition="not HasQuest(70913)">
         <GetTo ZoneId="128" XYZ="17.1968, 45.656, 133.867" Fly="False" />
@@ -38,11 +38,12 @@
           <WaitTimer WaitTime="2" />
         </If>
       </While>
-      <!-- Mugen changes to actor 1054687 after the clients return. Reacquire after interruptions. -->
       <While Condition="GetQuestStep(70913) == 3">
         <GetTo ZoneId="128" XYZ="3.9086, 39.5176, 18.4786" Fly="False" />
-        <RunCode Name="Heavensturn70913Mugen" />
-        <WaitTimer WaitTime="2" />
+        <TalkTo NpcId="1054687" XYZ="3.9086, 39.5176, 18.4786" QuestId="70913" StepId="3" SelectStringOverride="1" />
+      </While>
+      <While Condition="GetQuestStep(70913) == 4">
+        <WaitWhile Condition="GetQuestStep(70913) == 4" />
       </While>
       <If Condition="GetQuestStep(70913) == 255">
         <If Condition="InventoryManager.FreeSlots &lt; 1">
@@ -60,192 +61,5 @@
     </If>
   </Order>
   <GrindAreas />
-  <CodeChunks>
-    <CodeChunk Name="Heavensturn70913Support" Type="Definition"><![CDATA[
-      // Read only the attached client's quest page. Stock RB's icon reader rejects
-      // standard EXD files, and a standalone profile cannot assume Farmer or Lumina.
-      private static string[] Heavensturn70913Text(string root, string language)
-      {
-          var suffix = language switch {
-              "Eng" => "en", "Jap" => "ja", "Ger" => "de", "Fre" => "fr",
-              "Chn" => "chs", "MainlandTraditional" => "cht", "TraditionalChinese" => "tc",
-              "Korean" => "ko", _ => throw new System.IO.InvalidDataException("Unknown client language")
-          };
-          string path = "exd/quest/053/fesnyx301_05377_0_" + suffix + ".exd";
-          // SqPack index2 uses the uncomplemented CRC of the lowercase full path.
-          uint hash = uint.MaxValue;
-          foreach (byte b in System.Text.Encoding.ASCII.GetBytes(path)) {
-              hash ^= b;
-              for (int bit = 0; bit < 8; bit++)
-                  hash = (hash >> 1) ^ ((hash & 1) == 0 ? 0u : 0xedb88320u);
-          }
-          string archive = System.IO.Path.Combine(root, "ffxiv", "0a0000.win32.");
-          byte[] index = System.IO.File.ReadAllBytes(archive + "index2");
-          int header = BitConverter.ToInt32(index, 12);
-          int first = BitConverter.ToInt32(index, header + 8);
-          int size = BitConverter.ToInt32(index, header + 12);
-          uint entry = 0;
-          for (int at = first; at < checked(first + size); at += 8) {
-              if (BitConverter.ToUInt32(index, at) != hash) continue;
-              if (entry != 0) throw new System.IO.InvalidDataException("Duplicate event page");
-              entry = BitConverter.ToUInt32(index, at + 4);
-          }
-          if (entry == 0 || (entry & 1) != 0) throw new System.IO.InvalidDataException("Missing or ambiguous event page " + suffix);
-          // Low bits select the data archive. Each standard block is stored raw
-          // (32000 sentinel) or as a separate deflate stream.
-          using var file = System.IO.File.OpenRead(archive + "dat" + ((entry >> 1) & 7));
-          using var input = new System.IO.BinaryReader(file);
-          long start = file.Position = (entry & ~15u) * 8L;
-          int length = input.ReadInt32();
-          if (input.ReadInt32() != 2) throw new System.IO.InvalidDataException("Unexpected SqPack file type");
-          int total = input.ReadInt32();
-          file.Position = start + 20;
-          int blocks = input.ReadInt32();
-          if (total <= 0 || total > 1048576 || blocks < 1 || blocks > 128) throw new System.IO.InvalidDataException("Invalid quest page size");
-          byte[] data = new byte[total];
-          int used = 0;
-          for (int i = 0; i < blocks; i++) {
-              file.Position = start + 24 + 8 * i;
-              file.Position = start + length + input.ReadUInt32() + 8;
-              int packed = input.ReadInt32(), count = input.ReadInt32();
-              if (packed == 32000) file.ReadExactly(data, used, count);
-              else {
-                  using var stream = new System.IO.Compression.DeflateStream(file, System.IO.Compression.CompressionMode.Decompress, true);
-                  stream.ReadExactly(data, used, count);
-              }
-              used += count;
-          }
-          int Big(int offset) => System.Net.IPAddress.NetworkToHostOrder(BitConverter.ToInt32(data, offset));
-          if (used != total || Big(0) != 0x45584446 || Big(8) < 8 || Big(8) > total - 32) throw new System.IO.InvalidDataException("Invalid EXDF");
-          // The event sheet has two string offsets after each six-byte row header.
-          // Match the key, never a row number or the displayed position.
-          string[] keys = { "TEXT_FESNYX301_05377_Q1_000_000", "TEXT_FESNYX301_05377_A1_000_001" };
-          var result = new string[2];
-          for (int at = 32; at < 32 + Big(8); at += 8) {
-              int row = Big(at + 4), text = row + 14;
-              string Read(int column) {
-                  int pos = checked(text + Big(row + 6 + column * 4));
-                  int end = Array.IndexOf(data, (byte)0, pos, checked(row + 6 + Big(row) - pos));
-                  return new System.Text.UTF8Encoding(false, true).GetString(data, pos, end - pos);
-              }
-              int match = Array.IndexOf(keys, Read(0));
-              if (match < 0) continue;
-              if (result[match] != null) throw new System.IO.InvalidDataException("Duplicate event text");
-              result[match] = Read(1);
-          }
-          if (Array.Exists(result, string.IsNullOrWhiteSpace)) throw new System.IO.InvalidDataException("Missing event text");
-          return result;
-      }
-
-      // The cutscene wrapper exposes only ClickSlot. Derive the selection from
-      // the current question and a unique localized label, never a fixed index.
-      private sealed class Heavensturn70913Choice : LlamaLibrary.RemoteWindows.RemoteWindow<Heavensturn70913Choice>
-      {
-          public Heavensturn70913Choice() : base("CutSceneSelectString") { }
-          internal static int Unique(string[] lines, string label)
-          {
-              if (lines == null || string.IsNullOrWhiteSpace(label)) return -1;
-              int found = -1;
-              for (int i = 0; i < lines.Length; i++) {
-                  if (lines[i] == null || !lines[i].Contains(label, StringComparison.Ordinal)) continue;
-                  if (found >= 0) return -1;
-                  found = i;
-              }
-              return found;
-          }
-          internal bool ClickLineContains(string[] text)
-          {
-              var values = Elements;
-              // RB cutscene question at 2, followed by three answer strings from 5.
-              if (values.Length != 8 || values[2].AtkValueType != ff14bot.Enums.AtkValueType.String) return false;
-              string Clean(string s) => (s ?? "").Replace("\u0002\u001d\u0001\u0003", "").Replace("\u00a0", "").Replace(" ", "");
-              if (Clean(values[2].AsUTF8String) != Clean(text[0])) return false;
-              var lines = new string[3];
-              for (int i = 0; i < lines.Length; i++) {
-                  if (values[5+i].AtkValueType != ff14bot.Enums.AtkValueType.String) return false;
-                  lines[i] = values[5+i].AsUTF8String;
-              }
-              int index = Unique(lines, text[1]);
-              if (index < 0 || !IsOpen) return false;
-              ff14bot.RemoteWindows.CutSceneSelectString.ClickSlot((uint)index);
-              return true;
-          }
-      }
-    ]]></CodeChunk>
-    <CodeChunk Name="Heavensturn70913Mugen"><![CDATA[
-      // Keep the whole conversation in one coroutine so stock TalkTo cannot
-      // consume the first answer while the localized choice is being resolved.
-      bool Active() => ff14bot.TreeRoot.IsRunning && !ff14bot.Behavior.CommonBehaviors.IsLoading &&
-          !Core.Me.InCombat && !Core.Me.IsDead && WorldManager.ZoneId == 128 &&
-          QuestLogManager.HasQuest(70913) && QuestLogManager.GetQuestStep(70913) == 3;
-      if (!Active()) return;
-      var path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Core.Memory.Process.MainModule.FileName), "sqpack");
-      // CurrentLanguage can be overridden to English. Use the underlying game language.
-      var fields = Array.FindAll(typeof(DataManager).GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic),
-          f => f.FieldType == typeof(ff14bot.Enums.Language));
-      string language = fields.Length == 1 ? fields[0].GetValue(null).ToString() : "";
-      var read = await Buddy.Coroutines.Coroutine.ExternalTask(System.Threading.Tasks.Task.Run(() => {
-          try { return Heavensturn70913Text(path, language); }
-          catch (Exception e) { return new string[] { e.Message }; }
-      }));
-      if (!Active()) return;
-      if (read.Length != 2) {
-          ff14bot.Helpers.Logging.Write("[Heavensturn 70913] Cannot read Mugen's answer. " + read[0]);
-          await Buddy.Coroutines.Coroutine.Sleep(5000);
-          return;
-      }
-      var npc = GameObjectManager.GetObjectByNPCId(1054687);
-      if (npc == null || !npc.IsValid || !npc.IsVisible || !npc.IsWithinInteractRange) return;
-      var owner = npc.ObjectId;
-      bool started = Core.Me.CurrentTarget != null && Core.Me.CurrentTarget.ObjectId == owner &&
-          (ff14bot.RemoteWindows.Talk.DialogOpen || ff14bot.RemoteWindows.SelectString.IsOpen ||
-           ff14bot.RemoteWindows.SelectIconString.IsOpen || ff14bot.RemoteWindows.CutSceneSelectString.IsOpen);
-      bool submitted = false;
-      var next = DateTime.MinValue;
-      var logAt = DateTime.MinValue;
-      while (Active()) {
-          bool scene = ff14bot.RemoteWindows.CutSceneSelectString.IsOpen;
-          bool plain = ff14bot.RemoteWindows.SelectString.IsOpen;
-          bool icon = ff14bot.RemoteWindows.SelectIconString.IsOpen;
-          var target = Core.Me.CurrentTarget;
-          bool correct = target != null && target.ObjectId == owner && target.NpcId == 1054687;
-          bool film = QuestLogManager.InCutscene;
-          if (ff14bot.RemoteWindows.SelectYesno.IsOpen || ff14bot.RemoteWindows.Shop.Open) return;
-          if (scene || plain || icon) {
-              if (!started || !(correct || (scene && film && target == null))) return;
-              if (!submitted && DateTime.UtcNow >= next) {
-                  bool clicked = false;
-                  if (scene && film && !plain && !icon)
-                      clicked = Heavensturn70913Choice.Instance.ClickLineContains(read);
-                  else if (!scene && plain != icon && correct) {
-                      var lines = plain ? ff14bot.RemoteWindows.SelectString.Lines() : ff14bot.RemoteWindows.SelectIconString.Lines();
-                      if (Heavensturn70913Choice.Unique(System.Linq.Enumerable.ToArray(lines), read[1]) >= 0)
-                          clicked = plain ? ff14bot.RemoteWindows.SelectString.ClickLineContains(read[1]) :
-                                            ff14bot.RemoteWindows.SelectIconString.ClickLineContains(read[1]);
-                  }
-                  if (clicked) {
-                      submitted = true;
-                      ff14bot.Helpers.Logging.Write("[Heavensturn 70913] Submitted Mugen A1_000_001.");
-                      next = DateTime.UtcNow.AddSeconds(3);
-                  } else if (DateTime.UtcNow >= logAt) {
-                      ff14bot.Helpers.Logging.Write("[Heavensturn 70913] Waiting for a unique Mugen choice. No default selected.");
-                      logAt = DateTime.UtcNow.AddSeconds(10);
-                  }
-              }
-          } else if (ff14bot.RemoteWindows.Talk.DialogOpen) {
-              if (!started || (!correct && !film)) return;
-              submitted = false;
-              ff14bot.RemoteWindows.Talk.Next();
-              next = DateTime.UtcNow.AddSeconds(3);
-          } else if (!film && DateTime.UtcNow >= next) {
-              if (started || !npc.IsValid || !npc.IsWithinInteractRange) return;
-              npc.Target();
-              npc.Interact();
-              started = true;
-              next = DateTime.UtcNow.AddSeconds(4);
-          }
-          await Buddy.Coroutines.Coroutine.Sleep(150);
-      }
-    ]]></CodeChunk>
-  </CodeChunks>
+  <CodeChunks />
 </Profile>
